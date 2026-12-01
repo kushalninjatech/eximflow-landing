@@ -1,0 +1,37 @@
+export const metadata = {
+  title: "Sub-processors",
+  description: "Third parties that process customer data on EximFlow's behalf, what they do and where they are located.",
+  alternates: { canonical: "/sub-processors" },
+};
+
+export const rows = [
+  ["[CONFIRM] Cloud infrastructure", "Application hosting, database and file storage", "All customer data", "India [CONFIRM: region]"],
+  ["[CONFIRM] AI model provider", "Reading documents and drafting messages; no training on customer data", "Message and document content, transiently", "[CONFIRM]"],
+  ["Vercel", "Marketing website hosting and delivery", "Website request metadata", "Global edge network"],
+  ["Neon", "Storage of demo and contact requests", "Name, work email, company, message", "[CONFIRM: region]"],
+  ["Resend", "Transactional and notification email", "Recipient email address, message content", "United States [CONFIRM]"],
+  ["Cloudflare", "Spam protection on website forms (Turnstile)", "IP address, browser signals", "Global"],
+  ["Plausible Analytics", "Cookieless website analytics", "Aggregated page views", "European Union"],
+];
+
+# Sub-processors
+
+Last updated: [LEGAL REVIEW]
+
+EximFlow uses the third parties below to process customer data on our behalf. Each is bound by a written contract with data protection terms at least as protective as our [Data Processing Agreement](/dpa).
+
+> **Draft for [LEGAL REVIEW].** Providers marked [CONFIRM] are still being finalised. Confirm names, purposes and locations before publication.
+
+<LegalTable
+  caption="Current sub-processors"
+  head={["Sub-processor", "Purpose", "Data processed", "Location"]}
+  rows={rows}
+/>
+
+## Services you connect
+
+When you connect Gmail, Outlook, WhatsApp Business, Tally or a carrier portal, data flows between EximFlow and that provider at your instruction. Those providers act under your own agreement with them and are not our sub-processors.
+
+## Changes
+
+We give customers at least [LEGAL REVIEW] days' notice before adding a new sub-processor. To receive notices, email [hello@eximflow.online](mailto:hello@eximflow.online) with the subject "Sub-processor updates".

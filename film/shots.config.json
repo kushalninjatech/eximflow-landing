@@ -1,0 +1,76 @@
+{
+  "$comment": "Frame pipeline config (scripts/frames.mjs). Per-shot values override the set defaults. staticP = progress used for the reduced-motion poster and static overlay composition. Budget notes: docs/plans/L1.md.",
+  "sets": {
+    "desktop": {
+      "suffix": "16x9",
+      "width": 1600,
+      "fps": 10,
+      "quality": 60,
+      "denoise": ""
+    },
+    "phone": {
+      "suffix": "9x16",
+      "width": 640,
+      "fps": 10,
+      "quality": 54,
+      "denoise": ""
+    }
+  },
+  "analysisWidth": 256,
+  "shots": [
+    {
+      "key": "sunrise",
+      "file": "01-sunrise",
+      "staticP": 0.02,
+      "trimStart": 0,
+      "trimEnd": 0
+    },
+    {
+      "key": "documents",
+      "file": "02-documents",
+      "staticP": 0.86,
+      "trimStart": 0,
+      "trimEnd": 0
+    },
+    {
+      "key": "port",
+      "file": "03-port",
+      "staticP": 0.8,
+      "trimStart": 0,
+      "trimEnd": 0
+    },
+    {
+      "key": "sail",
+      "file": "04-sail",
+      "staticP": 0.8,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "desktop": {
+        "fps": 8,
+        "width": 1152,
+        "quality": 46,
+        "denoise": "hqdn3d=6:4:8:6"
+      },
+      "phone": {
+        "fps": 6,
+        "width": 540,
+        "quality": 42,
+        "denoise": "hqdn3d=6:4:8:6"
+      }
+    },
+    {
+      "key": "clouds",
+      "file": "05-clouds",
+      "staticP": 0.9,
+      "trimStart": 0,
+      "trimEnd": 0
+    },
+    {
+      "key": "arrival",
+      "file": "06-arrival",
+      "staticP": 0.96,
+      "trimStart": 0,
+      "trimEnd": 0
+    }
+  ]
+}
