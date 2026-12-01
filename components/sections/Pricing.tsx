@@ -1,32 +1,44 @@
 import { pricing, type Tier, type TierId } from "@/content/pricing";
 import { Button } from "@/components/ui/Button";
 import { Check, Minus } from "./parts/Icons";
+import { Marked } from "./parts/Marked";
 import { PricingBilling } from "./parts/PricingBilling";
-import { SectionHeader, ri } from "./parts/SectionHeader";
+import { Kicker, display } from "./lower/Type";
 
-function Value({ v, dark = false }: { v: string | boolean; dark?: boolean }) {
+/*
+ * Pricing: the paper moment. One rate sheet on the navy page: three columns separated by hairlines,
+ * the comparison rows on the same sheet. Growth carries a cyan top rule and a "Recommended" stamp.
+ * The section root is exactly the height of the sheet so the fixed header turns light only over paper;
+ * the navy gap above it is a separate dark band.
+ */
+
+/** Column template shared by the tier row and the comparison table (desktop). */
+const cols = "lg:grid-cols-[26%_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]";
+const growthTint = "bg-white/70";
+
+function Value({ v }: { v: string | boolean }) {
   if (v === true)
     return (
       <>
-        <Check className={`size-4 ${dark ? "text-cyan" : "text-action"}`} strokeWidth={2} />
+        <Check className="size-[1.125rem] text-action" strokeWidth={2} />
         <span className="sr-only">{pricing.included}</span>
       </>
     );
   if (v === false)
     return (
       <>
-        <Minus className={`size-4 ${dark ? "text-white/45" : "text-ink/35"}`} />
+        <Minus className="size-[1.125rem] text-ink/35" />
         <span className="sr-only">{pricing.notIncluded}</span>
       </>
     );
   return <>{v}</>;
 }
 
-function Price({ tier, dark }: { tier: Tier; dark: boolean }) {
-  const amount = `text-[2.75rem] font-bold leading-none tracking-[-0.04em] ${dark ? "text-white" : "text-ink"}`;
-  const note = `text-[0.875rem] ${dark ? "text-white/70" : "text-muted"}`;
+function Price({ tier }: { tier: Tier }) {
+  const amount = "text-[clamp(2.5rem,1.9rem+1.6vw,3.25rem)] font-extrabold leading-none tracking-[-0.045em] text-ink";
+  const note = "text-[0.875rem] text-ink/75";
   return (
-    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+    <p className="flex min-h-[3.25rem] flex-wrap items-baseline gap-x-2 gap-y-1">
       <span className="group-data-[annual=true]/pricing:hidden">
         <span className={amount}>{tier.monthly}</span> <span className={note}>{tier.priceNote.monthly}</span>
       </span>
@@ -37,64 +49,52 @@ function Price({ tier, dark }: { tier: Tier; dark: boolean }) {
   );
 }
 
-function TierCard({ tier, i, level = "h3" }: { tier: Tier; i: number; level?: "h2" | "h3" }) {
+function TierColumn({ tier, level }: { tier: Tier; level: "h2" | "h3" }) {
   const Heading = level;
-  const dark = !!tier.recommended;
+  const rec = !!tier.recommended;
   return (
     <li
-      data-reveal
-      style={ri(i + 1)}
-      className={`relative flex flex-col rounded-card p-6 sm:p-8 ${
-        dark
-          ? "bg-navy text-white shadow-[0_40px_80px_-40px_rgb(15_21_32/0.7)] ring-1 ring-white/10 lg:-my-4 lg:py-12"
-          : "border border-ink/10 bg-white"
+      className={`relative flex flex-col border-t border-ink/12 px-6 pb-10 pt-10 sm:px-10 lg:border-l lg:border-t-0 lg:px-8 lg:pb-12 lg:pt-12 xl:px-10 ${
+        rec ? growthTint : ""
       }`}
     >
-      {dark && (
-        <>
-          <span aria-hidden className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-cyan to-transparent" />
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-card bg-[radial-gradient(80%_50%_at_50%_0%,rgb(10_210_238/0.16),transparent)]"
-          />
-        </>
-      )}
-      <div className="relative flex items-center justify-between gap-3">
-        <Heading className={`text-[1.375rem] font-semibold tracking-[-0.02em] ${dark ? "text-white" : "text-ink"}`}>{tier.name}</Heading>
-        {tier.recommended && (
-          <span className="rounded-full bg-gradient-to-r from-cyan to-blue px-2.5 py-1 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-navy-ink">
+      {rec && <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-cyan to-blue" />}
+      <div className="flex items-start justify-between gap-4">
+        <Heading className="text-[1.625rem] font-bold leading-none tracking-[-0.03em] text-ink">{tier.name}</Heading>
+        {rec && (
+          <span className="-mt-1 rotate-[-4deg] rounded-[5px] border-[1.5px] border-action/80 px-2 py-0.5 text-[0.8125rem] font-semibold tracking-[-0.005em] text-action">
             {pricing.recommendedLabel}
           </span>
         )}
       </div>
-      <p className={`relative mt-2 min-h-[3rem] text-[0.9375rem] leading-snug ${dark ? "text-white/70" : "text-muted"}`}>{tier.tagline}</p>
-      <div className="relative mt-6">
-        <Price tier={tier} dark={dark} />
+      <p className="mt-3 text-pretty text-[0.9375rem] leading-snug text-ink/70 lg:min-h-[2.75rem]">{tier.tagline}</p>
+      <div className="mt-8">
+        <Price tier={tier} />
       </div>
       <Button
         href={tier.cta.href}
-        variant={dark ? "light" : "ghost-light"}
+        variant={rec ? "primary" : "ghost-light"}
         size="lg"
         trackAs={`pricing-${tier.id}`}
-        className="relative mt-7 w-full"
+        className="mt-8 w-full"
       >
         {tier.cta.label}
       </Button>
-      <ul className={`relative mt-8 space-y-3 border-t pt-6 ${dark ? "border-white/10" : "border-ink/[0.08]"}`}>
+      <ul className="mt-9 space-y-3">
         {tier.highlights.map((h) => (
-          <li key={h} className={`flex items-start gap-3 text-[0.9375rem] ${dark ? "text-white/85" : "text-ink"}`}>
-            <Check className={`mt-0.5 size-4 shrink-0 ${dark ? "text-cyan" : "text-action"}`} strokeWidth={2} />
+          <li key={h} className="flex items-start gap-3 text-[0.9375rem] leading-snug text-ink">
+            <Check className="mt-0.5 size-4 shrink-0 text-action" strokeWidth={2} />
             {h}
           </li>
         ))}
       </ul>
-      {/* Phones and tablets: the full plan details live in the card. */}
-      <dl className={`relative mt-6 space-y-2.5 border-t pt-6 text-[0.875rem] lg:hidden ${dark ? "border-white/10" : "border-ink/[0.08]"}`}>
+      {/* Phones and tablets: the plan rows live in each column. */}
+      <dl className="mt-9 space-y-3 border-t border-ink/12 pt-7 text-[0.9375rem] lg:hidden">
         {pricing.rows.map((r) => (
-          <div key={r.label} className="flex items-start justify-between gap-4">
-            <dt className={dark ? "text-white/70" : "text-muted"}>{r.label}</dt>
-            <dd className={`flex items-center text-right font-medium ${dark ? "text-white" : "text-ink"}`}>
-              <Value v={r.values[tier.id]} dark={dark} />
+          <div key={r.label} className="flex items-start justify-between gap-6">
+            <dt className="text-ink/70">{r.label}</dt>
+            <dd className="flex items-center text-right font-medium text-ink">
+              <Value v={r.values[tier.id]} />
             </dd>
           </div>
         ))}
@@ -107,75 +107,93 @@ const ids: TierId[] = ["starter", "growth", "fleet"];
 
 export function PricingSection({ standalone = false }: { standalone?: boolean } = {}) {
   const c = pricing;
+  const Title = standalone ? "h1" : "h2";
   return (
-    <section
-      id="pricing"
-      data-header="light"
-      aria-labelledby="pricing-title"
-      className={`relative bg-white ${standalone ? "pb-24 pt-36 sm:pb-32 sm:pt-44" : "py-24 sm:py-32 lg:py-40"}`}
-    >
-      <div className="container-x">
-        <SectionHeader
-          id="pricing-title"
-          as={standalone ? "h1" : "h2"}
-          align="center"
-          eyebrow={c.eyebrow}
-          title={c.title}
-          lede={c.lede}
-        />
+    <>
+      {/* Navy gap above the sheet (keeps the header dark until the paper arrives). */}
+      <div
+        aria-hidden
+        data-header="dark"
+        className={`bg-navy-ink ${standalone ? "h-[calc(var(--header-h)+3rem)] sm:h-[calc(var(--header-h)+5rem)]" : "h-24 sm:h-32 lg:h-40"}`}
+      />
+      <section id="pricing" data-header="light" aria-labelledby="pricing-title" className="relative bg-navy-ink">
+        <div className="container-x">
+          <div
+            data-pricing
+            data-annual="false"
+            className="group/pricing relative overflow-hidden rounded-[6px] bg-paper text-ink shadow-[0_60px_140px_-50px_rgb(0_0_0/0.9),0_0_0_1px_rgb(255_255_255/0.06)]"
+          >
+            {/* Letterhead */}
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-ink/12 px-6 py-4 text-[0.8125rem] text-ink/75 sm:px-10">
+              <span className="font-medium text-ink/80">{c.sheetLabel}</span>
+              <span>{c.sheetMeta}</span>
+            </div>
 
-        <div data-reveal style={ri(3)} className="mt-10">
-          <PricingBilling labels={c.toggle}>
-            <ul className="mx-auto mt-12 grid max-w-[28rem] gap-4 lg:mt-16 lg:max-w-none lg:grid-cols-3 lg:items-stretch lg:gap-5">
-              {c.tiers.map((t, i) => (
-                <TierCard key={t.id} tier={t} i={i} level={standalone ? "h2" : "h3"} />
+            <header className="grid gap-x-12 gap-y-10 px-6 pb-14 pt-14 sm:px-10 sm:pb-16 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-end lg:pb-20 lg:pt-20">
+              <div>
+                <Kicker tone="light">{c.kicker}</Kicker>
+                <Title id="pricing-title" className={`${display} mt-6 max-w-[15ch] text-ink`}>
+                  {c.title}
+                </Title>
+              </div>
+              <div className="lg:pb-3">
+                <PricingBilling labels={c.toggle} />
+              </div>
+            </header>
+
+            <ul className={`grid border-t border-ink/12 ${cols}`}>
+              <li className="px-6 pb-2 pt-10 sm:px-10 lg:pb-12 lg:pt-12">
+                <p className="max-w-[24rem] text-pretty text-[1.125rem] leading-[1.55] text-ink/75">{c.lede}</p>
+              </li>
+              {c.tiers.map((t) => (
+                <TierColumn key={t.id} tier={t} level={standalone ? "h2" : "h3"} />
               ))}
             </ul>
 
-            <div className="mt-20 hidden lg:block">
-              <table className="w-full table-fixed border-collapse text-left text-[0.9375rem]">
-                <caption className="mb-6 text-left text-[1.5rem] font-bold tracking-[-0.03em] text-ink">{c.tableCaption}</caption>
-                <colgroup>
-                  <col className="w-[28%]" />
-                  <col />
-                  <col className="bg-[#f3f8fd]" />
-                  <col />
-                </colgroup>
-                <thead>
-                  <tr className="border-b border-ink/10">
-                    <th scope="col" className="py-4 pr-4 font-mono text-[0.75rem] font-medium uppercase tracking-[0.14em] text-muted">
-                      {c.featureLabel}
+            <table className="hidden w-full table-fixed border-collapse text-left text-[0.9375rem] lg:table">
+              <caption className="sr-only">{c.tableCaption}</caption>
+              <colgroup>
+                <col className="w-[26%]" />
+                <col />
+                <col className={growthTint} />
+                <col />
+              </colgroup>
+              <thead>
+                <tr className="border-t border-ink/12">
+                  <th scope="col" className="px-10 pb-4 pt-8 text-[0.8125rem] font-medium text-ink/75">
+                    {c.tableCaption}
+                  </th>
+                  {c.tiers.map((t) => (
+                    <th key={t.id} scope="col" className="border-l border-ink/12 px-8 pb-4 pt-8 text-[0.8125rem] font-medium text-ink/75 xl:px-10">
+                      {t.name}
                     </th>
-                    {c.tiers.map((t) => (
-                      <th key={t.id} scope="col" className="px-5 py-4 text-[1rem] font-semibold text-ink">
-                        {t.name}
-                      </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {c.rows.map((r) => (
+                  <tr key={r.label} className="border-t border-ink/[0.08]">
+                    <th scope="row" className="px-10 py-[1.125rem] font-medium text-ink">
+                      {r.label}
+                    </th>
+                    {ids.map((id) => (
+                      <td key={id} className="border-l border-ink/12 px-8 py-[1.125rem] text-ink xl:px-10">
+                        <span className="flex items-center">
+                          <Value v={r.values[id]} />
+                        </span>
+                      </td>
                     ))}
                   </tr>
-                </thead>
-                <tbody>
-                  {c.rows.map((r) => (
-                    <tr key={r.label} className="border-b border-ink/[0.07]">
-                      <th scope="row" className="py-4 pr-4 font-medium text-ink">
-                        {r.label}
-                      </th>
-                      {ids.map((id) => (
-                        <td key={id} className="px-5 py-4 text-ink">
-                          <span className="flex items-center">
-                            <Value v={r.values[id]} />
-                          </span>
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </PricingBilling>
-        </div>
+                ))}
+              </tbody>
+            </table>
 
-        <p className="mx-auto mt-10 max-w-[40rem] text-center text-[0.8125rem] leading-relaxed text-muted">{c.footnote}</p>
-      </div>
-    </section>
+            <p className="border-t border-ink/12 px-6 py-6 text-[0.8125rem] leading-relaxed text-ink/75 sm:px-10">
+              <Marked text={c.footnote} />
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

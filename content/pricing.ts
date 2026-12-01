@@ -19,10 +19,12 @@ export type Tier = {
 export type PricingRow = { label: string; values: Record<TierId, string | boolean> };
 
 export const pricing = {
-  eyebrow: "Pricing",
+  kicker: "Pricing",
+  sheetLabel: "EximFlow rate sheet",
+  sheetMeta: "Plans by active shipments",
   title: "Priced by shipments, not seats you never use.",
   lede: "Every plan includes the full approval rules, audit trail and India-region data storage.",
-  toggle: { monthly: "Monthly", annual: "Annual", label: "Bill annually", saving: "2 months free [CONFIRM]" },
+  toggle: { monthly: "Monthly", annual: "Annual", label: "Bill annually", saving: "2 months free [CONFIRM]", legend: "Billing" },
   recommendedLabel: "Recommended",
   tiers: [
     {
@@ -58,6 +60,7 @@ export const pricing = {
     },
   ] satisfies Tier[],
   tableCaption: "Compare plans",
+  highlightsLabel: "Highlights",
   featureLabel: "Plan includes",
   rows: [
     { label: "Active shipments", values: { starter: "Up to 15", growth: "Up to 60", fleet: "Unlimited" } },

@@ -36,7 +36,7 @@ export function Sunrise() {
               <Button href={cta.demo.href} variant="light" size="lg" trackAs="hero">
                 {cta.demo.label}
               </Button>
-              <Button href={cta.shipments.href} variant="ghost-dark" size="lg" trackAs="hero" className="backdrop-blur-md">
+              <Button href={cta.shipments.href} variant="ghost-dark" size="lg" trackAs="hero" className="bg-navy-ink/30">
                 {cta.shipments.label}
               </Button>
             </div>

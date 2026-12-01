@@ -1,6 +1,7 @@
 import { track } from "@/lib/analytics";
 import { filmBus } from "@/lib/filmBus";
 import { getLenis, scrollToTarget } from "@/lib/scroll";
+import { addTicker } from "@/lib/ticker";
 import { FrameStore } from "./frameStore";
 import { loadManifest, type Manifest, type SetName } from "./manifest";
 import { scramble } from "./scramble";
@@ -82,7 +83,9 @@ export class FilmEngine {
   private scrims: number[] = [];
   private ctx: CanvasRenderingContext2D | null = null;
   private cover: Cover | null = null;
-  private raf = 0;
+  private untick: (() => void) | null = null;
+  private lastF = -1;
+  private idleTicks = 0;
   private running = false;
   private dirty = true;
   private lastU = -1;
@@ -131,6 +134,7 @@ export class FilmEngine {
       .then((m) => {
         this.manifest = m;
         this.createStore();
+        this.resize(); // size the canvas backing store to the real frame set
         // Let the poster + H1 win LCP: warm up shot 1's keyframes when idle, load the rest once the
         // visitor interacts (scroll, wheel, touch, key, pointer).
         const warm = () => this.store?.start("warm");
@@ -177,7 +181,7 @@ export class FilmEngine {
     const slow = !!conn?.saveData || /(^|-)2g|3g/.test(conn?.effectiveType ?? "");
     const phone = this.set === "phone";
     this.store = new FrameStore(this.manifest, this.set, {
-      maxBitmaps: phone ? 16 : 28,
+      maxBitmaps: phone ? 22 : 36,
       maxFetches: slow ? 3 : 6,
       maxDecodes: phone ? 3 : 4,
       minStep: slow ? 2 : 1,
@@ -253,7 +257,7 @@ export class FilmEngine {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     // Size the backing store so the frame is drawn at (at most) its native resolution: anything larger
     // only upscales on the CPU. The compositor stretches the canvas to device pixels on the GPU instead.
-    const frame = this.store?.setOf(0) ?? { width: this.set === "phone" ? 640 : 1600, height: this.set === "phone" ? 1138 : 900 };
+    const frame = this.store?.setOf(0) ?? { width: this.set === "phone" ? 576 : 1440, height: this.set === "phone" ? 1024 : 810 };
     const coverCss = Math.max(this.cssW / frame.width, this.cssH / frame.height);
     const scale = Math.max(0.5, Math.min(dpr, 1 / coverCss));
     canvas.width = Math.max(1, Math.round(this.cssW * scale));
@@ -280,17 +284,14 @@ export class FilmEngine {
   private startLoop() {
     if (this.running) return;
     this.running = true;
-    const loop = () => {
-      if (!this.running) return;
-      this.tick();
-      this.raf = requestAnimationFrame(loop);
-    };
-    this.raf = requestAnimationFrame(loop);
+    // Shared ticker: runs right after Lenis has applied this frame's scroll.
+    this.untick = addTicker(() => this.tick(), 1);
   }
 
   private stopLoop() {
     this.running = false;
-    cancelAnimationFrame(this.raf);
+    this.untick?.();
+    this.untick = null;
     const s = filmBus.get();
     if (s.active) filmBus.set({ ...s, active: false });
   }
@@ -302,7 +303,19 @@ export class FilmEngine {
     const total01 = clamp(-rect.top / travel);
     const { shot, p, u } = locate(this.layout, this.lengths, total01);
     const moved = Math.abs(u - this.lastU) > 1e-5;
-    if (!moved && !this.dirty) return;
+    if (!moved && !this.dirty) {
+      // While the visitor pauses, decode around the playhead so the next move starts on decoded frames.
+      if (++this.idleTicks % 12 === 0 && this.store && this.lastShot >= 0) {
+        const set = this.store.setOf(this.lastShot);
+        if (set) {
+          const i = Math.round(clamp(localP(this.layout, this.lengths, this.lastShot, u)) * (set.frames - 1));
+          this.store.prefetch(this.lastShot, i, 1, 6);
+          this.store.prefetch(this.lastShot, i, -1, 4);
+        }
+      }
+      return;
+    }
+    this.idleTicks = 0;
     const dir = u >= this.lastU ? 1 : -1;
     this.lastU = u;
     this.lastTotal = total01;
@@ -330,32 +343,60 @@ export class FilmEngine {
 
   private draw(shot: number, p: number, dir: number) {
     const ctx = this.ctx;
-    const set = this.store?.setOf(shot);
-    if (!ctx || !this.store || !set) return;
+    const store = this.store;
+    const set = store?.setOf(shot);
+    if (!ctx || !store || !set) return;
     const { i0, i1, t } = framePosition(p, set.frames);
-    const target = t > 0.5 ? i1 : i0;
-    const got = this.store.get(shot, target);
-    this.store.prefetch(shot, target, dir);
-    if (!got) return;
 
-    const partner = BLEND && got.index === i0 && i1 !== i0 && t > 0.02 ? this.store.peek(shot, i1) : null;
-    const blendT = partner ? t : 0;
-    const key = `${shot}:${got.index}:${partner ? i1 : -1}:${blendT.toFixed(2)}:${ctx.canvas.width}x${ctx.canvas.height}`;
+    // Decode ahead in the scroll direction; further when scrolling fast.
+    const f = clamp(p) * (set.frames - 1);
+    const speed = this.lastF < 0 ? 0 : Math.abs(f - this.lastF);
+    this.lastF = f;
+    const span = Math.min(14, 4 + Math.round(speed * 6));
+    store.prefetch(shot, dir > 0 ? i1 : i0, dir, span);
+    // Cross shot boundaries before we reach them (shots are continuous takes).
+    if (dir > 0 && p > 0.85) store.prefetch(shot + 1, 0, 1, 3);
+    if (dir < 0 && p < 0.15 && shot > 0) {
+      const prev = store.setOf(shot - 1);
+      if (prev) store.prefetch(shot - 1, prev.frames - 1, -1, 3);
+    }
+
+    // Always crossfade the two neighbouring frames by the fractional position: no snap at t = 0.5.
+    const b0 = store.peek(shot, i0);
+    const b1 = i1 !== i0 ? store.peek(shot, i1) : null;
+    let base: ImageBitmap | null = b0;
+    let over: ImageBitmap | null = null;
+    let alpha = 0;
+    let keyIdx = i0;
+    if (b0 && b1 && BLEND) {
+      over = b1;
+      alpha = t;
+    } else if (!b0) {
+      // Missing exact frame: request it and show the nearest decoded one meanwhile.
+      const got = store.get(shot, t > 0.5 ? i1 : i0);
+      if (!got) return;
+      base = got.bitmap;
+      keyIdx = got.index;
+    } else if (i1 !== i0) {
+      store.get(shot, i1);
+    }
+    if (!base) return;
+
+    const key = `${shot}:${keyIdx}:${over ? i1 : -1}:${alpha.toFixed(3)}:${ctx.canvas.width}x${ctx.canvas.height}`;
     if (key === this.lastDraw) return;
     this.lastDraw = key;
 
     const W = ctx.canvas.width;
     const H = ctx.canvas.height;
-    if (!this.cover || this.cover.w === 0) this.cover = coverFit(set.width, set.height, W, H);
     const c = coverFit(set.width, set.height, W, H);
     this.cover = c;
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.globalAlpha = 1;
-    ctx.drawImage(got.bitmap, c.dx, c.dy, c.w, c.h);
-    if (partner) {
-      ctx.globalAlpha = blendT;
-      ctx.drawImage(partner, c.dx, c.dy, c.w, c.h);
+    ctx.drawImage(base, c.dx, c.dy, c.w, c.h);
+    if (over && alpha > 0.004) {
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(over, c.dx, c.dy, c.w, c.h);
       ctx.globalAlpha = 1;
     }
     if (!this.drewOnce) {

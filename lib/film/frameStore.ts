@@ -14,6 +14,8 @@ type ShotState = {
   blobs: (Blob | undefined)[];
   order: number[];
   cursor: number;
+  /** Frames the playhead needs now; fetched before the progressive order. */
+  urgent: number[];
   inflight: number;
   abort: AbortController;
   loaded: number;
@@ -39,6 +41,7 @@ export class FrameStore {
   private failed = new Set<string>();
   private current = 0;
   private fetches = 0;
+  private inflightSet = new Set<string>();
   private destroyed = false;
   private started = false;
   /** Before the visitor interacts, only the first shot's keyframes load (keeps first load light). */
@@ -56,6 +59,7 @@ export class FrameStore {
         blobs: new Array(set.frames),
         order: progressiveOrder(set.frames, opts.minStep),
         cursor: 0,
+        urgent: [],
         inflight: 0,
         abort: new AbortController(),
         loaded: 0,
@@ -112,6 +116,14 @@ export class FrameStore {
     if (exact) {
       this.touch(shot, i, exact);
       return { bitmap: exact, index: i };
+    }
+    // Not downloaded yet: put the playhead's neighbourhood at the front of the queue.
+    if (!s.blobs[i] && !this.warm) {
+      for (const j of [i, i + 1, i - 1, i + 2]) {
+        if (j >= 0 && j < s.set.frames && !s.blobs[j] && !s.urgent.includes(j)) s.urgent.push(j);
+      }
+      if (s.urgent.length > 8) s.urgent.splice(0, s.urgent.length - 8);
+      this.pump();
     }
     // Decode the nearest frame we have compressed, then fall back to the nearest decoded one meanwhile.
     const near = this.nearestBlob(s, i);
@@ -181,10 +193,17 @@ export class FrameStore {
           break;
         }
       }
+      // Urgent frames for the current shot jump the queue.
+      const cur = this.shots[this.current];
+      const urgent = cur?.urgent.shift();
+      if (urgent !== undefined) {
+        if (!cur.blobs[urgent] && !this.inflightSet.has(`${this.current}:${urgent}`)) this.fetchFrame(this.current, cur, urgent);
+        continue;
+      }
       if (picked < 0) return;
       const s = this.shots[picked];
       const idx = s.order[s.cursor++];
-      if (s.blobs[idx]) continue;
+      if (s.blobs[idx] || this.inflightSet.has(`${picked}:${idx}`)) continue;
       this.fetchFrame(picked, s, idx);
     }
   }
@@ -192,6 +211,7 @@ export class FrameStore {
   private async fetchFrame(shot: number, s: ShotState, i: number) {
     this.fetches++;
     s.inflight++;
+    this.inflightSet.add(`${shot}:${i}`);
     const signal = s.abort.signal;
     try {
       const res = await fetch(frameUrl(s.set, i), { signal });
@@ -209,6 +229,7 @@ export class FrameStore {
     } finally {
       this.fetches--;
       s.inflight--;
+      this.inflightSet.delete(`${shot}:${i}`);
       this.pump();
     }
   }

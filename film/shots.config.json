@@ -3,16 +3,16 @@
   "sets": {
     "desktop": {
       "suffix": "16x9",
-      "width": 1600,
-      "fps": 10,
-      "quality": 60,
+      "width": 1440,
+      "fps": 15,
+      "quality": 56,
       "denoise": ""
     },
     "phone": {
       "suffix": "9x16",
-      "width": 640,
-      "fps": 10,
-      "quality": 54,
+      "width": 576,
+      "fps": 12,
+      "quality": 52,
       "denoise": ""
     }
   },
@@ -46,15 +46,15 @@
       "trimStart": 0,
       "trimEnd": 0,
       "desktop": {
-        "fps": 8,
+        "fps": 12,
         "width": 1152,
-        "quality": 46,
+        "quality": 44,
         "denoise": "hqdn3d=6:4:8:6"
       },
       "phone": {
         "fps": 6,
         "width": 540,
-        "quality": 42,
+        "quality": 40,
         "denoise": "hqdn3d=6:4:8:6"
       }
     },

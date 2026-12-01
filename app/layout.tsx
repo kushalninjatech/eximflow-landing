@@ -11,7 +11,6 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: "600",
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {

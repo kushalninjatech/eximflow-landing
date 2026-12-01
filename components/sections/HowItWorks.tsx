@@ -1,49 +1,72 @@
+import type { CSSProperties } from "react";
 import { howItWorks } from "@/content/sections";
-import { ApproveDemo, ChecksDemo, HowDemoStyles, ReadsDemo, demoStage } from "./parts/HowDemos";
-import { PlayWhenVisible } from "./parts/PlayWhenVisible";
-import { SectionHeader, ri } from "./parts/SectionHeader";
+import { HowScroll } from "./story/HowScroll";
+import { HowFrame, HowShot } from "./story/HowWindow";
+import { howCss } from "./story/how-css";
 
-const demos = [ReadsDemo, ChecksDemo, ApproveDemo];
-
+/**
+ * "AI drafts. You approve." Desktop: a ~3-screen sticky story, steps on the left, one app window
+ * on the right that changes state with scroll. Phones, tablets and reduced motion: each step's
+ * text followed by its own window in the finished state.
+ */
 export function HowItWorks() {
   const c = howItWorks;
+  const [lead, ...rest] = c.title.split(". ");
   return (
     <section
       id="how-it-works"
-      data-header="light"
+      data-header="dark"
       aria-labelledby="how-title"
-      className="relative scroll-mt-0 overflow-hidden bg-paper py-24 outline-none sm:py-32 lg:py-40"
+      className="relative bg-navy-ink pb-24 pt-24 text-white outline-none sm:pb-32 sm:pt-32 xl:pb-16 xl:pt-20"
     >
-      <HowDemoStyles />
-      <div className="container-x">
-        <SectionHeader id="how-title" eyebrow={c.eyebrow} title={c.title} lede={c.lede} />
+      {/* soft leading edge so the page rises out of the last film frame instead of cutting it */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-40 h-40 bg-[linear-gradient(to_bottom,rgb(15_21_32/0),rgb(15_21_32/0.7)_60%,#0f1520)]" />
+      <style href="eximflow-how" precedence="default">
+        {howCss}
+      </style>
+      <HowScroll className="hiw relative">
+        <div className="hiw-stage mx-auto max-w-[1240px]">
+          <div className="min-w-0">
+            <h2
+              id="how-title"
+              className="text-[clamp(2.75rem,1rem+3.9vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.04em] [@media(min-width:1200px)_and_(max-height:820px)]:text-[clamp(2.75rem,0.5rem+4vw,4.5rem)]"
+            >
+              <span className="text-gradient">{lead}.</span>
+              <br />
+              {rest.join(". ")}
+            </h2>
+            <p className="mt-5 max-w-[30rem] text-pretty text-[1.125rem] leading-[1.55] text-white/72 lg:text-[1.1875rem]">{c.lede}</p>
 
-        <ol className="mt-14 grid gap-5 sm:mt-20 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {c.steps.map((step, i) => {
-            const Demo = demos[i];
-            return (
-              <li key={step.n} data-reveal style={ri(i + 1)} className={i === 2 ? "md:col-span-2 lg:col-span-1" : ""}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-card border border-ink/[0.07] bg-white shadow-[0_1px_2px_rgb(15_21_32/0.04),0_24px_60px_-36px_rgb(15_21_32/0.35)]">
-                  <PlayWhenVisible className={demoStage}>
-                    <div aria-hidden="true">
-                      <Demo />
-                    </div>
-                  </PlayWhenVisible>
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-[0.8125rem] font-medium text-[#0a6b7a]">{step.n}</span>
-                      <span aria-hidden className="h-px flex-1 bg-ink/10" />
-                    </div>
-                    <h3 className="mt-4 text-[1.5rem] font-bold leading-tight tracking-[-0.025em] text-ink">{step.title}</h3>
-                    <p className="mt-2.5 text-pretty text-[0.98rem] leading-relaxed text-muted">{step.body}</p>
+            <ol data-rail className="mt-12 lg:mt-10 [@media(min-width:1200px)_and_(max-height:820px)]:mt-7">
+              {c.steps.map((step, i) => (
+                <li key={step.n} data-i={i} className="hiw-step mt-14 first:mt-0">
+                  <div className="hiw-text relative pl-14 [@media(min-width:1200px)_and_(max-height:820px)]:pb-5!">
+                    {/* rail segment: fills with scroll while this step is active */}
+                    <span aria-hidden className="hiw-rail absolute bottom-0 left-[15px] top-[38px] w-0.5 rounded-full bg-white/10">
+                      <span
+                        className="hiw-fill absolute inset-0 origin-top rounded-full bg-[linear-gradient(180deg,#0ad2ee,#1586d2)] shadow-[0_0_10px_rgb(10_210_238/0.6)]"
+                        style={{ "--i": i } as CSSProperties}
+                      />
+                    </span>
+                    <span aria-hidden className="absolute left-0 top-0 grid size-[31px] place-items-center">
+                      <span className="hiw-num absolute inset-0 rounded-full border border-white/25" />
+                      <span className="hiw-num-on absolute inset-0 rounded-full border border-cyan bg-cyan/10 shadow-[0_0_18px_-2px_rgb(10_210_238/0.6)]" />
+                      <span className="hiw-num relative text-[0.875rem] font-semibold tabular-nums text-white">{step.n}</span>
+                    </span>
+                    <h3 className="hiw-t text-[1.5rem] font-semibold leading-[31px] tracking-[-0.02em] lg:text-[1.625rem]">{step.title}</h3>
+                    <p className="hiw-d mt-2 max-w-[34rem] text-pretty text-[1.0625rem] leading-[1.6] text-white/72 [@media(min-width:1200px)_and_(max-height:820px)]:text-[1rem]">
+                      {step.body}
+                    </p>
                     <p className="sr-only">{step.description}</p>
                   </div>
-                </article>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
+                  <HowShot i={i} />
+                </li>
+              ))}
+            </ol>
+          </div>
+          <HowFrame />
+        </div>
+      </HowScroll>
     </section>
   );
 }

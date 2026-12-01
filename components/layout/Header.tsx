@@ -9,7 +9,7 @@ import { track } from "@/lib/analytics";
 import { filmBus } from "@/lib/filmBus";
 import { scrollToTarget } from "@/lib/scroll";
 import { Button } from "@/components/ui/Button";
-import { Logo } from "@/components/ui/Logo";
+import { Wordmark } from "@/components/ui/Logo";
 
 type Theme = "film" | "dark" | "light";
 
@@ -115,7 +115,7 @@ export function Header() {
       >
         <div className="container-x flex h-full items-center gap-6">
           <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
-            <Logo variant={onDark ? "on-dark" : "on-light"} height={28} priority />
+            <Wordmark tone={onDark ? "dark" : "light"} size={34} className="max-sm:text-[20px]!" />
           </Link>
 
           <nav aria-label="Main" className="ml-4 hidden lg:block">
@@ -124,7 +124,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`rounded-full px-3 py-2 text-[0.9375rem] font-medium transition-colors min-[2200px]:text-lg ${
+                    className={`rounded-full px-3 py-2 text-base font-medium transition-colors min-[2200px]:text-lg ${
                       onDark ? "text-white/80 hover:text-white" : "text-ink/75 hover:text-ink"
                     }`}
                   >
@@ -219,7 +219,7 @@ export function Header() {
         className="fixed inset-0 z-[60] bg-navy-ink/96 backdrop-blur-xl lg:hidden"
       >
         <div className="container-x flex h-[var(--header-h)] items-center justify-between">
-          <Logo variant="on-dark" height={28} />
+          <Wordmark tone="dark" size={30} />
           <button
             type="button"
             onClick={() => setOpen(false)}

@@ -22,7 +22,7 @@ export function Arrival() {
               <Button href={cta.demo.href} variant="light" size="lg" trackAs="film-end">
                 {cta.demo.label}
               </Button>
-              <Button href={cta.shipments.href} variant="ghost-dark" size="lg" trackAs="film-end" className="backdrop-blur-md">
+              <Button href={cta.shipments.href} variant="ghost-dark" size="lg" trackAs="film-end" className="bg-navy-ink/30">
                 {cta.shipments.label}
               </Button>
             </div>

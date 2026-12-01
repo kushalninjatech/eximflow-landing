@@ -1,94 +1,90 @@
 import { productTour } from "@/content/sections";
-import { SectionHeader, ri } from "./parts/SectionHeader";
 import { TourController } from "./parts/TourController";
-import { AppChrome, TourImage, panes } from "./parts/TourMocks";
+import { Pin, TourWindow } from "./story/TourWindow";
+import { tourCss } from "./story/tour-css";
 
+/**
+ * Product tour: one big app window. A segmented control (ARIA tablist) switches between four
+ * panes; numbered rings on the window map to numbered callouts underneath. The window settles
+ * from a slight tilt the first time it scrolls into view.
+ */
 export function ProductTour() {
   const c = productTour;
   return (
-    <section id="product" data-header="light" aria-labelledby="product-title" className="relative bg-white py-24 sm:py-32 lg:py-40">
-      <div className="container-x">
-        <SectionHeader id="product-title" eyebrow={c.eyebrow} title={c.title} lede={c.lede} />
+    <section id="product" data-header="dark" aria-labelledby="product-title" className="relative overflow-x-clip bg-navy-ink py-24 text-white sm:py-32 lg:pb-40 lg:pt-28">
+      <style href="eximflow-tour" precedence="default">
+        {tourCss}
+      </style>
+      <div className="mx-auto max-w-[1280px] px-[clamp(1rem,0.4rem+3vw,2.5rem)]">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:items-end lg:gap-16">
+          <h2
+            id="product-title"
+            className="text-balance text-[clamp(2.75rem,1.2rem+5vw,6.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]"
+          >
+            {c.title}
+          </h2>
+          <p className="max-w-[30rem] text-pretty text-[1.125rem] leading-[1.55] text-white/72 lg:pb-2 lg:text-[1.25rem]">{c.lede}</p>
+        </div>
 
-        <TourController className="mt-14 sm:mt-20 lg:grid lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
-          {/* Desktop: one sticky app frame; panes crossfade as captions pass the middle of the viewport. */}
-          <div className="hidden lg:block">
-            <div
-              data-tour-frame
-              className="sticky top-[calc(var(--header-h)+2.5rem)] h-[min(36rem,calc(100svh-var(--header-h)-5rem))]"
-            >
-              <div aria-hidden className="absolute -inset-10 -z-10 rounded-[40px] bg-[radial-gradient(60%_60%_at_30%_30%,rgb(10_210_238/0.14),transparent_70%),radial-gradient(50%_50%_at_80%_80%,rgb(22_115_200/0.12),transparent_70%)] blur-2xl" />
-              <AppChrome>
-                {c.steps.map((step, i) => {
-                  const Pane = panes[i];
-                  return (
-                    <div
-                      key={step.id}
-                      data-tour-pane
-                      data-i={i}
-                      data-current={i === 0 ? "" : undefined}
-                      inert={i !== 0}
-                      className="absolute inset-0 translate-y-2 opacity-0 transition-[opacity,transform] duration-500 ease-out-expo data-current:translate-y-0 data-current:opacity-100"
-                    >
-                      {step.image ? <TourImage step={step} index={i} /> : <Pane />}
-                    </div>
-                  );
-                })}
-              </AppChrome>
+        <TourController className="mt-12 sm:mt-16">
+          <div
+            role="tablist"
+            aria-label={c.tabsLabel}
+            className="tour-tabs -mx-[clamp(1rem,0.4rem+3vw,2.5rem)] flex overflow-x-auto px-[clamp(1rem,0.4rem+3vw,2.5rem)] py-1 sm:mx-0 sm:px-0"
+          >
+            <div className="flex shrink-0 gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
+              {c.steps.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="tab"
+                  id={`tour-tab-${s.id}`}
+                  aria-controls={`tour-panel-${s.id}`}
+                  aria-selected={i === 0}
+                  tabIndex={i === 0 ? 0 : -1}
+                  className="h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-5 text-[0.9375rem] font-medium text-white/65 transition-colors duration-200 hover:text-white focus-visible:rounded-full! focus-visible:outline-offset-2 aria-selected:bg-white aria-selected:text-navy-ink sm:px-6 sm:text-[1rem]"
+                >
+                  {s.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Captions. On phones and tablets each caption carries its own pane below it. */}
-          <ol className="relative space-y-16 sm:space-y-20 lg:space-y-0">
-            <span aria-hidden className="absolute bottom-[12vh] left-0 top-[12vh] hidden w-px bg-line lg:block" />
-            {c.steps.map((step, i) => {
-              const Pane = panes[i];
-              return (
-                <li
-                  key={step.id}
-                  data-tour-step
-                  data-i={i}
-                  data-current={i === 0 ? "" : undefined}
-                  className="group/cap relative lg:flex lg:min-h-[72vh] lg:items-center lg:pl-10"
+          <div className="mt-6 sm:mt-8">
+            <div className="tour-panels">
+              {c.steps.map((s, i) => (
+                <div
+                  key={s.id}
+                  role="tabpanel"
+                  id={`tour-panel-${s.id}`}
+                  aria-labelledby={`tour-tab-${s.id}`}
+                  tabIndex={0}
+                  inert={i !== 0}
+                  data-on={i === 0 ? "" : undefined}
+                  className="tour-panel bg-navy-ink outline-offset-4"
                 >
-                  <span
-                    aria-hidden
-                    className="absolute left-0 top-1/2 hidden h-24 w-[2px] -translate-y-1/2 scale-y-0 bg-action transition-transform duration-500 ease-out-expo group-data-current/cap:scale-y-100 lg:block"
-                  />
-                  <div data-reveal style={ri(1)}>
-                    <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.16em] text-[#0a6b7a]">
-                      {String(i + 1).padStart(2, "0")} · {step.label}
-                    </p>
-                    <h3 className="mt-3 text-balance text-[1.625rem] font-bold leading-[1.12] tracking-[-0.03em] text-ink transition-colors duration-500 sm:text-[2rem] lg:text-muted lg:group-data-current/cap:text-ink">
-                      {step.title}
-                    </h3>
-                    <p className="mt-3 max-w-[32rem] text-pretty text-[1.0625rem] leading-relaxed text-muted">{step.body}</p>
-                    <ol className="mt-6 space-y-3">
-                      {step.points.map((pt, n) => (
-                        <li key={pt} className="flex items-start gap-3 text-[0.98rem] text-ink">
-                          <span className="mt-px grid size-6 shrink-0 place-items-center rounded-full border border-ink/15 font-mono text-[0.6875rem] font-medium text-ink transition-colors duration-500 lg:group-data-current/cap:border-action lg:group-data-current/cap:bg-action lg:group-data-current/cap:text-white">
-                            {n + 1}
-                          </span>
-                          <span className="pt-0.5">{pt}</span>
+                  <TourWindow step={s} index={i} />
+                  <div className="mt-10 grid gap-x-12 gap-y-8 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)]">
+                    <div>
+                      <h3 className="text-balance text-[1.5rem] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[1.75rem]">{s.title}</h3>
+                      <p className="mt-3 text-pretty text-[1.0625rem] leading-[1.6] text-white/72">{s.body}</p>
+                    </div>
+                    <ol className="grid gap-7 sm:grid-cols-3 sm:gap-6">
+                      {s.callouts.map((co, n) => (
+                        <li key={co.title} data-c={n + 1} className="flex gap-4 sm:block">
+                          <Pin n={n + 1} />
+                          <div className="sm:mt-4">
+                            <p className="text-[1.0625rem] font-semibold leading-snug text-white">{co.title}</p>
+                            <p className="mt-1.5 text-pretty text-[0.9875rem] leading-[1.6] text-white/72">{co.body}</p>
+                          </div>
                         </li>
                       ))}
                     </ol>
                   </div>
-                  <div data-reveal style={ri(2)} className="mt-8 lg:hidden">
-                    <div className="overflow-hidden rounded-card border border-ink/10 bg-white shadow-[0_2px_4px_rgb(15_21_32/0.04),0_30px_70px_-36px_rgb(15_21_32/0.45)]">
-                      <div aria-hidden className="flex items-center gap-1.5 border-b border-ink/[0.07] bg-[#f7f7f5] px-3.5 py-2.5">
-                        <span className="size-2 rounded-full bg-ink/15" />
-                        <span className="size-2 rounded-full bg-ink/15" />
-                        <span className="size-2 rounded-full bg-ink/15" />
-                        <span className="ml-2 font-mono text-[0.6875rem] text-muted">{step.label}</span>
-                      </div>
-                      {step.image ? <TourImage step={step} index={i} on /> : <Pane on />}
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+                </div>
+              ))}
+            </div>
+          </div>
         </TourController>
       </div>
     </section>

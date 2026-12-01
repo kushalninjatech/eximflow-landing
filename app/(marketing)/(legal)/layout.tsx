@@ -1,4 +1,4 @@
-import { footer, legal } from "@/content/sections";
+import { footer, legal } from "@/content/closing";
 import { LegalNav } from "@/components/sections/parts/LegalNav";
 
 const legalLinks = footer.columns.find((c) => c.title === "Legal")?.links ?? [];

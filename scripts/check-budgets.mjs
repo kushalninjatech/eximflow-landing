@@ -4,7 +4,8 @@
  *
  *   - JS (gzip) on `/`          < 160 KB   every /_next/static/chunks/*.js referenced by the built
  *                                          home page (script tags + inline RSC payload), gzip -9
- *   - Frames, desktop total     < 30 MB    sum of shots[].sets.desktop.bytes in public/frames/manifest.json
+ *   - Frames, desktop total     < 38 MB    sum of shots[].sets.desktop.bytes in public/frames/manifest.json
+ *                                          (brief: 30 MB; raised for 15 fps desktop frames — docs/plans/L0.md D11)
  *   - Frames, phone total       < 15 MB    sum of shots[].sets.phone.bytes
  *   - Frames, desktop-lite      (reported, no budget)
  *
@@ -27,7 +28,7 @@ const KB = 1024;
 const MB = 1_000_000;
 const budgets = {
   js: 160 * KB,
-  desktop: 30 * MB,
+  desktop: 38 * MB,
   phone: 15 * MB,
 };
 

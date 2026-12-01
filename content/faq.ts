@@ -3,7 +3,7 @@ import { site } from "./site";
 export type FaqItem = { q: string; a: string };
 
 export const faq = {
-  eyebrow: "FAQ",
+  kicker: "FAQ",
   title: "Straight answers.",
   lede: "What exporters ask us most. Anything else, write to us.",
   contactLabel: "Still have a question?",
