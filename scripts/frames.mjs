@@ -14,7 +14,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { interpolateKeyframes, luminance, trackPoint } from "./lib/analysis.mjs";
-import { cwebp, detectEncoders, encodeAvif, pool } from "./lib/encode.mjs";
+import { cwebp, detectEncoders, encodeAvif, encodeWebp, pool } from "./lib/encode.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const FILM = path.join(ROOT, "film");
@@ -123,10 +123,7 @@ async function analyse(input, shot, set, duration, src, aw) {
 async function poster(input, time, width, base) {
   const vf = `scale=${width}:-2:flags=lanczos`;
   await encodeAvif({ input, time, vf, crf: 34, out: `${base}.avif` });
-  const png = `${base}.tmp.png`;
-  await run("ffmpeg", ["-v", "error", "-y", "-ss", String(time), "-i", input, "-frames:v", "1", "-vf", vf, png]);
-  await cwebp(png, `${base}.webp`, { quality: 74 });
-  await rm(png, { force: true });
+  await encodeWebp({ input, time, width, quality: 74, out: `${base}.webp` });
 }
 
 async function main() {

@@ -60,6 +60,28 @@ export async function encodeAvif({ input, time, vf, crf, out }) {
   return true;
 }
 
+/**
+ * Encode one image (file path, or a video at `time` seconds) to WebP: ffmpeg's libwebp when this build
+ * has it, otherwise the standalone `cwebp` via a temporary PNG. `width` 0 keeps the size.
+ */
+export async function encodeWebp({ input, time, width = 0, quality, out }) {
+  const vf = width ? [`scale=${width}:-2:flags=lanczos`] : [];
+  if ((await detectEncoders()).libwebp) {
+    await run("ffmpeg", [
+      "-v", "error", "-y", ...(time !== undefined ? ["-ss", String(time)] : []), "-i", input, "-frames:v", "1",
+      ...(vf.length ? ["-vf", vf.join(",")] : []), "-c:v", "libwebp", "-quality", String(quality), out,
+    ]);
+    return;
+  }
+  const png = `${out}.tmp.png`;
+  await run("ffmpeg", ["-v", "error", "-y", ...(time !== undefined ? ["-ss", String(time)] : []), "-i", input, "-frames:v", "1", ...(vf.length ? ["-vf", vf.join(",")] : []), png]);
+  try {
+    await cwebp(png, out, { quality });
+  } finally {
+    await run("rm", ["-f", png]);
+  }
+}
+
 /** Encode a PNG to WebP with cwebp (`width` 0 keeps the size). */
 export function cwebp(png, out, { quality, width = 0, height = 0 }) {
   const args = ["-quiet", "-q", String(quality), "-preset", "photo"];

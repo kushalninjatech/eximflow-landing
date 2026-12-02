@@ -12,7 +12,7 @@
 import { mkdir, readdir, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
-import { cwebp, encodeAvif } from "./lib/encode.mjs";
+import { encodeAvif, encodeWebp } from "./lib/encode.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(ROOT, "public", "product");
@@ -64,7 +64,7 @@ async function main() {
       const base = path.join(OUT, `${shot.name}-${w}`);
       await rm(`${base}.avif`, { force: true });
       await encodeAvif({ input: png, vf: `scale=${w}:-2:flags=lanczos`, crf: 30, out: `${base}.avif` });
-      await cwebp(png, `${base}.webp`, { quality: 82, width: w });
+      await encodeWebp({ input: png, width: w, quality: 82, out: `${base}.webp` });
     }
     console.log(`✓ ${shot.name} ${width}×${height}@${scale}x`);
   }

@@ -48,7 +48,7 @@ export const filmDescription =
   "up through the clouds while payments and incentives are collected, and back down to arrival at the destination port.";
 
 export const sunrise = {
-  eyebrow: { text: "THE AI BACK OFFICE FOR EXPORTERS AND IMPORTERS", in: 0, out: 0.33 },
+  eyebrow: { text: "The AI back office for exporters and importers", in: 0, out: 0.33 },
   /** `breakAfter`: on wider screens the headline breaks after this word (two balanced lines). */
   h1: { words: ["Stop", "chasing", "documents,", "cut-offs", "and", "payments."], breakAfter: 2, in: 0, out: 0.35 },
   sub: {

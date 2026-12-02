@@ -80,8 +80,6 @@ const PHONE_SCRIM =
 export const h2Class =
   "ov-text-shadow font-bold tracking-display text-balance text-[clamp(2.1rem,1rem+3.6vw,5rem)] leading-[1.02] short:text-[clamp(1.6rem,1rem+2.4vw,2.6rem)]";
 
-export const eyebrowClass = "font-mono text-[0.72rem] uppercase tracking-[0.14em] text-cyan sm:text-xs";
-
 export function Dot({ tone }: { tone: "green" | "coral" | "cyan" | "amber" }) {
   const c = {
     green: "bg-[#34d399] shadow-[0_0_8px_rgb(52_211_153/0.8)]",

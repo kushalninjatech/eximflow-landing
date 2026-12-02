@@ -46,8 +46,8 @@ jobs:
         run: pnpm test
 
       # Source footage is not in git: generate synthetic frames so the film, manifest and budgets work.
-      - name: Install ffmpeg
-        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+      - name: Install ffmpeg and cwebp
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg webp
 
       - name: Placeholder frames
         run: pnpm frames:placeholder

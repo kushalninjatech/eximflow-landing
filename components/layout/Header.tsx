@@ -90,7 +90,7 @@ export function Header() {
 
   const bar =
     theme === "film"
-      ? "bg-gradient-to-b from-navy-ink/55 to-transparent"
+      ? "bg-transparent"
       : theme === "dark"
         ? "bg-navy-deep/80 backdrop-blur-xl border-b border-white/8"
         : "bg-white/80 backdrop-blur-xl border-b border-ink/8";
@@ -113,6 +113,13 @@ export function Header() {
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${bar}`}
         style={{ height: "var(--header-h)" }}
       >
+        {/* Over the film: one soft fade behind the bar *and* the chapter rail, so both stay readable on bright frames. */}
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(var(--header-h)+5.5rem)] bg-[linear-gradient(to_bottom,rgb(15_21_32/0.78),rgb(15_21_32/0.5)_55%,rgb(15_21_32/0))] transition-opacity duration-300 max-md:h-[calc(var(--header-h)+1.5rem)] ${
+            theme === "film" ? "opacity-100" : "opacity-0"
+          }`}
+        />
         <div className="container-x flex h-full items-center gap-6">
           <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
             <Wordmark tone={onDark ? "dark" : "light"} size={34} className="max-sm:text-[20px]!" />
@@ -140,7 +147,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={skipFilm}
-                className="hidden rounded-full px-3 py-2 font-mono text-xs uppercase tracking-wider text-white/60 transition-colors hover:text-white md:block"
+                className="hidden rounded-full px-3 py-2 text-[0.875rem] font-medium text-white/80 transition-colors hover:text-white md:block"
               >
                 Skip film ↓
               </button>
@@ -184,7 +191,7 @@ export function Header() {
               inFilm ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
           >
-            <ol ref={railRef} className="container-x grid grid-cols-6 gap-2 pt-1">
+            <ol ref={railRef} className="container-x grid grid-cols-6 gap-3 pt-1.5">
               {chapters.map((c, i) => (
                 <li key={c.id}>
                   <button
@@ -194,15 +201,18 @@ export function Header() {
                     aria-current={shot === i ? "step" : undefined}
                     className="group block w-full text-left"
                   >
-                    <span className="block h-[2px] overflow-hidden rounded-full bg-white/15">
+                    <span className="block h-[3px] overflow-hidden rounded-full bg-white/25">
                       <span data-fill className="block h-full origin-left scale-x-0 bg-gradient-to-r from-cyan to-blue" />
                     </span>
                     <span
-                      className={`mt-1.5 block font-mono text-[0.6875rem] uppercase tracking-wider transition-colors ${
-                        shot === i ? "text-white" : "text-white/45 group-hover:text-white/80"
+                      className={`mt-2 flex items-baseline gap-2 text-[0.8125rem] font-medium leading-none transition-colors [text-shadow:0_1px_10px_rgb(15_21_32/0.75)] ${
+                        shot === i ? "text-white" : "text-white/75 group-hover:text-white"
                       }`}
                     >
-                      {String(i + 1).padStart(2, "0")} {c.label}
+                      <span className={`font-mono text-[0.75rem] tabular-nums ${shot === i ? "text-cyan" : "text-white/60"}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {c.label}
                     </span>
                   </button>
                 </li>

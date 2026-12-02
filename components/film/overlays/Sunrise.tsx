@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { sunrise as c } from "@/content/film";
 import { cta } from "@/content/site";
-import { GlassChip, Ov, Scrim, eyebrowClass, scrim } from "./parts";
+import { GlassChip, Ov, Scrim, scrim } from "./parts";
 
 /** Shot 1 · Sunrise at sea — the hero. */
 export function Sunrise() {
@@ -12,7 +12,9 @@ export function Sunrise() {
       <div className="absolute inset-x-0 top-[calc(var(--header-h)+clamp(1.5rem,7vh,5.5rem))] px-4 phone:top-[calc(var(--header-h)+3svh)] short:top-[calc(var(--header-h)+0.5rem)]">
         <div className="mx-auto flex max-w-[1240px] flex-col items-center text-center phone:items-start phone:text-left">
           <Ov in={c.eyebrow.in} out={c.eyebrow.out} fx="blur">
-            <p className={`${eyebrowClass} hero-fade [--d:60ms]`} data-scramble data-text={c.eyebrow.text}>
+            {/* Category badge: readable sentence case on a solid pill (it sits over bright sky). */}
+            <p className="hero-fade inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-navy-ink/60 py-1.5 pl-2 pr-4 text-[0.9375rem] font-medium leading-none text-white shadow-[0_8px_30px_-12px_rgb(0_0_0/0.6)] [--d:60ms] phone:text-[0.8125rem]">
+              <span aria-hidden className="size-2.5 rounded-full bg-[linear-gradient(135deg,#12c8e6,#1586d2_55%,#f97d5b)] shadow-[0_0_10px_rgb(18_200_230/0.6)]" />
               {c.eyebrow.text}
             </p>
           </Ov>
