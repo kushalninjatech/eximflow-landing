@@ -35,7 +35,7 @@ export const faq = {
     },
     {
       q: "Where is my data stored?",
-      a: "Each workspace's data is kept in one data region [CONFIRM: regions offered], isolated per company and encrypted in transit and at rest. It is never used to train AI models, and every action on it is in your audit log. Details are on our security page.",
+      a: "Your workspace's data is stored in the region you choose, isolated per company and encrypted in transit and at rest. It is never used to train AI models, and every action on it is in your audit log. Details are on our security page.",
     },
     {
       q: "What does early access involve?",

@@ -159,7 +159,7 @@ function SuccessPanel({ state }: { state: Extract<LeadFormState, { status: "succ
   const steps =
     state.intent === "partner"
       ? [
-          "We read every application and reply within five working days. [CONFIRM]",
+          "We read every application and reply within five working days.",
           cal ? "Pick a slot for a 30-minute call now, or reply to our email." : "Reply to our email with a couple of times for a 30-minute call.",
           "If it is a fit, we set you up on EximFlow with your own trade and stay beside you.",
         ]

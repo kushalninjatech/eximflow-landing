@@ -83,7 +83,7 @@ export const security = {
     { title: "Never used to train AI models", body: "Your data is only used to do your work." },
     { title: "Roles and approval limits", body: "Each role sees and approves only its part, up to the limits the owner sets." },
     { title: "Full audit log", body: "Every change: who, when, what. Export it with everything else at any time." },
-    { title: "One data region per workspace", body: "Set per workspace and shown in settings. [CONFIRM: regions offered]" },
+    { title: "Your choice of data region", body: "Pick where your workspace's data lives; it is shown in settings." },
     { title: "SAML single sign-on planned", body: "Sign in with Google or Microsoft today." },
   ] satisfies SecurityFact[],
   sample: "Sample data",
@@ -111,7 +111,7 @@ export const securityPage = {
       "Only an owner or admin changes levels, and every change is itself logged. After a mistake, a level drops back to Always ask.",
     ],
     [
-      "Each workspace's data is kept in one data region, shown in Settings → Security [CONFIRM: regions offered and cloud provider].",
+      "Each workspace's data is stored in the region you choose, shown in Settings → Security.",
       "Each company's data is logically isolated; queries are always scoped to one company.",
       "Your data is never used to train AI models. It is only used to do your work.",
       "On exit, export everything and we delete it within [CONFIRM] days.",
@@ -133,7 +133,7 @@ export const securityPage = {
       id: "residency",
       title: "Data residency",
       body: [
-        "Production data and backups stay in the workspace's data region [CONFIRM: regions offered, e.g. India (Mumbai)].",
+        "Production data and backups stay in your workspace's region.",
         "Some sub-processors (for example email delivery or AI model providers) may process limited data outside that region under contractual safeguards. They are listed on the sub-processors page.",
       ],
     },

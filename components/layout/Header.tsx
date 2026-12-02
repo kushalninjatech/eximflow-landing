@@ -69,7 +69,7 @@ export function Header() {
       if (!items) return;
       for (let i = 0; i < items.length; i++) {
         const fill = (items[i] as HTMLElement).querySelector<HTMLElement>("[data-fill]");
-        if (fill) fill.style.transform = `scaleX(${i < s.shot ? 1 : i === s.shot ? s.p : 0})`;
+        if (fill) fill.style.transform = `scaleX(${i === s.shot ? s.p : 0})`;
       }
     });
   }, []);
@@ -201,8 +201,12 @@ export function Header() {
                     aria-current={shot === i ? "step" : undefined}
                     className="group block w-full text-left"
                   >
-                    {/* Every chapter line is brand blue; a bright cyan fill shows progress through the current one. */}
-                    <span className="block h-[3px] overflow-hidden rounded-full bg-blue shadow-[0_0_8px_rgb(21_134_210/0.55)]">
+                    {/* Like the numbers: only the current chapter's line is blue (a cyan fill shows progress through it). */}
+                    <span
+                      className={`block h-[3px] overflow-hidden rounded-full transition-colors duration-300 ${
+                        shot === i ? "bg-blue shadow-[0_0_8px_rgb(21_134_210/0.55)]" : "bg-white/30"
+                      }`}
+                    >
                       <span data-fill className="block h-full origin-left scale-x-0 bg-cyan shadow-[0_0_10px_rgb(10_210_238/0.8)]" />
                     </span>
                     <span
