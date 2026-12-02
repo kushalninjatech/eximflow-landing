@@ -1,14 +1,33 @@
 import { expect, test } from "@playwright/test";
 
-/** Must match app/sitemap.ts; the first test keeps the two in sync. */
-const routes = ["/", "/security", "/contact", "/privacy", "/terms", "/dpa", "/sub-processors"];
+/** Must match app/sitemap.ts (marketingRoutes, legalRoutes). */
+const marketing = ["/", "/security", "/contact"];
+const legal = [
+  "/legal",
+  "/terms",
+  "/dpa",
+  "/ai",
+  "/privacy",
+  "/cookies",
+  "/api-data-use",
+  "/data-deletion",
+  "/privacy-contacts",
+  "/acceptable-use",
+  "/messaging-terms",
+  "/refund-policy",
+  "/sub-processors",
+  "/legal/updates",
+];
+const routes = [...marketing, ...legal];
 
-test("sitemap.xml lists every public page", async ({ request }) => {
+test("sitemap.xml lists the marketing pages, plus the legal centre once its facts are filled in", async ({ request }) => {
   const res = await request.get("/sitemap.xml");
   expect(res.status()).toBe(200);
   const xml = await res.text();
-  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
-  expect(paths.sort()).toEqual([...routes].sort());
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname).sort();
+  const withoutLegal = [...marketing].sort();
+  const withLegal = [...marketing, ...legal].sort();
+  expect([JSON.stringify(withoutLegal), JSON.stringify(withLegal)]).toContain(JSON.stringify(paths));
 });
 
 test("robots.txt points at the sitemap", async ({ request }) => {

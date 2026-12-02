@@ -1,73 +1,606 @@
+import { company, commitments, retention, subProcessors } from "@/content/legal";
+
 export const metadata = {
-  title: "Data processing agreement",
+  title: "Data Processing Agreement",
   description:
-    "EximFlow's Data Processing Agreement: roles, processing details, security measures, sub-processors, transfers and breach notification under the DPDP Act 2023 and the GDPR.",
+    "EximFlow's Data Processing Agreement: how we process workspace data for customers, with the EU Standard Contractual Clauses, the UK Addendum, and schedules for India's DPDP Act, US state laws and other regions.",
   alternates: { canonical: "/dpa" },
 };
 
-# Data processing agreement
+export const Mail = ({ subject }) => (
+  <a
+    href={`mailto:${company.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`}
+    className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
+  >
+    {company.email}
+  </a>
+);
 
-Version: [LEGAL REVIEW] · Last updated: [LEGAL REVIEW]
+export const processorRows = subProcessors
+  .filter((s) => !s.website)
+  .map((s) => [s.ai ? `${s.name} — AI model provider` : s.name, s.purpose, s.data, s.location]);
 
-> **Draft for [LEGAL REVIEW].** This DPA forms part of the agreement between EximFlow and the Customer. It is written to meet Section 8 of the DPDP Act 2023 and Article 28 of the GDPR, and must be reviewed by counsel before use.
+export const retentionKeys = ["Workspace data", "Backups", "Security and access logs", "Copies held by AI"];
+export const retentionRows = retention
+  .filter((r) => retentionKeys.some((k) => r.data.startsWith(k)))
+  .map((r) => [r.data, r.period, r.basis]);
 
-## 1. Roles
+export const aiRetention = retention.find((r) => r.data.startsWith("Copies held by AI"))?.period;
 
-The Customer is the Data Fiduciary (controller) for personal data in the content it brings into EximFlow. EximFlow is the Data Processor and processes that data only on the Customer's documented instructions, which include the agreement, this DPA and the Customer's use and configuration of the service.
+# Data Processing Agreement
 
-## 2. Details of processing
+<DocDates />
 
-- **Subject matter:** providing the EximFlow service.
-- **Duration:** the term of the agreement plus the deletion period in section 9.
-- **Nature and purpose:** reading, extracting, storing, checking and drafting business communications and trade documents; tracking shipments; preparing follow-ups.
-- **Data subjects:** the Customer's users and its business contacts, such as buyers, suppliers, forwarders, customs brokers (CHAs), carriers and bank staff.
-- **Personal data:** names, business email addresses, phone numbers, job titles, signatures and other contact details contained in messages and documents.
-- **Sensitive data:** none intended. The Customer should not upload special categories of data. [LEGAL REVIEW]
+<InShort>
 
-## 3. EximFlow's obligations
+- You decide how your workspace data is used. You are the controller (under India's DPDP Act, the Data Fiduciary), and EximFlow processes the data only to provide the service and on your instructions.
+- We never sell your data or use it to train AI models. AI model providers process content transiently and may not train on it.
+- We tell you about a personal data breach within {commitments.breachNoticeHours} hours, and give {commitments.subprocessorNoticeDays} days' notice of new sub-processors, with a right to object.
+- When your subscription ends, you have {commitments.exportWindowDays} days to export your data. We then delete it within {commitments.deletionAfterExportDays} days.
+- The EU Standard Contractual Clauses, the UK Addendum and schedules for India, the United States and other regions are part of this DPA. You do not need to sign anything else.
 
-EximFlow will:
+This summary is for convenience only. The full text below governs.
 
-1. process personal data only on documented instructions, and tell the Customer if it believes an instruction breaks applicable law;
-2. ensure staff with access are bound by confidentiality;
-3. apply the technical and organisational measures in Annex 1;
-4. use sub-processors only as set out in section 5;
-5. assist the Customer with data principal or data subject requests, impact assessments and consultations with regulators;
-6. notify the Customer of a personal data breach without undue delay and in any case within [LEGAL REVIEW] hours of becoming aware of it, with the information the Customer needs to meet its own notification duties to the Data Protection Board of India or other authorities.
+</InShort>
 
-## 4. Customer's obligations
+This Data Processing Agreement ("DPA") is between {company.legalName} ("EximFlow", "we", "us") and the customer that has accepted the EximFlow [Terms of Service](/terms) ("Customer", "you"). It forms part of the agreement between EximFlow and the Customer for the EximFlow service (the "Agreement"), and applies whenever EximFlow processes Customer Personal Data to provide the service.
 
-The Customer confirms it has a valid basis, including any required notice and consent, for the personal data it brings into EximFlow, and that its instructions comply with applicable law.
+EximFlow has signed this DPA by publishing it. The Customer enters into it, including the Standard Contractual Clauses and schedules it refers to, by accepting the Agreement; no separate signature is needed. A countersigned copy is available on request from <Mail subject="Data Processing Agreement" />.
 
-## 5. Sub-processors
+## 1. Definitions
 
-The Customer gives general authorisation for EximFlow to use the sub-processors listed on the [sub-processors page](/sub-processors). EximFlow will give at least [LEGAL REVIEW] days' notice of a new sub-processor, during which the Customer may object on reasonable data protection grounds. EximFlow remains responsible for its sub-processors.
+Capitalised terms not defined here have the meanings given in the Agreement. In this DPA:
 
-## 6. Transfers
+- **"Applicable Data Protection Law"** means every law on the protection of personal data that applies to the processing of Customer Personal Data under the Agreement. Depending on where the Customer and the data subjects are, this includes the EU General Data Protection Regulation 2016/679 ("GDPR"); the UK GDPR and the Data Protection Act 2018; the Swiss Federal Act on Data Protection ("FADP"); India's Digital Personal Data Protection Act 2023, the Digital Personal Data Protection Rules 2025 and the Information Technology Act 2000 and rules made under it; the California Consumer Privacy Act ("CCPA") and other US state privacy laws; and the laws listed in Schedule 3.
+- **"Workspace Data"** means the data the Customer and its users bring into, connect to or create in the EximFlow service, including emails, messages, documents, contacts, records, and the content EximFlow's features produce from them.
+- **"Customer Personal Data"** means personal data in Workspace Data that EximFlow processes on the Customer's behalf.
+- **"Controller", "processor", "data subject", "personal data", "processing" and "supervisory authority"** have the meanings given in the GDPR. Where other laws apply, they include the equivalent terms in those laws, such as "Data Fiduciary", "Data Processor" and "Data Principal" (India), "business", "service provider" and "consumer" (CCPA), and "data intermediary" (Singapore).
+- **"Personal Data Breach"** means a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, Customer Personal Data processed by EximFlow or its sub-processors. It includes a "personal data breach" as defined in India's DPDP Act: any unauthorised processing, or accidental disclosure, acquisition, sharing, use, alteration, destruction or loss of access to personal data, that compromises its confidentiality, integrity or availability.
+- **"Sub-processor"** means a third party engaged by EximFlow that processes Customer Personal Data. An **"AI Model Provider"** is a sub-processor that provides the AI models used by EximFlow's AI features.
+- **"SCCs"** means the standard contractual clauses annexed to European Commission Implementing Decision (EU) 2021/914 of 4 June 2021.
+- **"UK Addendum"** means the International Data Transfer Addendum to the EU Commission Standard Contractual Clauses, version B1.0, issued by the UK Information Commissioner and in force from 21 March 2022, as revised by the Information Commissioner from time to time.
+- **"Restricted Transfer"** means a transfer of Customer Personal Data, including by remote access, that Applicable Data Protection Law permits only with a transfer mechanism such as the SCCs.
 
-Customer data is stored in an India region. Any transfer outside India complies with Section 16 of the DPDP Act and any restrictions notified under it. Where the GDPR applies, transfers use Standard Contractual Clauses or another valid mechanism. [LEGAL REVIEW]
+## 2. Scope and roles
 
-## 7. Audits
+1. **Customer as controller.** For Customer Personal Data, the Customer is the controller (under India's DPDP Act, the Data Fiduciary) and EximFlow is its processor (the Data Processor). The Customer decides why and how Customer Personal Data is processed.
+2. **Customer as processor.** Where the Customer processes Customer Personal Data on behalf of another controller, for example a freight forwarder or customs broker handling an exporter's documents, EximFlow acts as the Customer's sub-processor. The Customer confirms that its controller has authorised EximFlow's appointment and the Customer's instructions, and the Customer remains EximFlow's single point of contact.
+3. **EximFlow's own data.** This DPA does not cover personal data EximFlow processes as a controller, such as the data we use for sign-in, account management, billing, support and our website. Our [Privacy Policy](/privacy) covers that data. Section 16 sets out the limited purposes for which EximFlow may use information about the service for its own purposes.
+4. **Compliance.** Each party will comply with the Applicable Data Protection Law that applies to it in performing the Agreement.
 
-EximFlow will make available the information reasonably necessary to demonstrate compliance with this DPA, including third-party reports where available, and allow audits on reasonable notice no more than once a year. [LEGAL REVIEW]
+## 3. Details of the processing
 
-## 8. Liability
+The subject matter, nature and purpose of the processing, the types of personal data and the categories of data subjects are set out in [Annex I](#annex-i-description-of-the-processing). EximFlow processes Customer Personal Data for the duration of the Agreement and then for the periods in section 12.
 
-Liability under this DPA is subject to the limitations in the agreement. [LEGAL REVIEW]
+## 4. Instructions
 
-## 9. Return and deletion
+1. EximFlow processes Customer Personal Data only on the Customer's documented instructions, including with regard to transfers, unless the law requires otherwise. In that case EximFlow will inform the Customer of the legal requirement before processing, unless the law prohibits this on important grounds of public interest.
+2. The Customer's documented instructions are: the Agreement and this DPA; the Customer's use and configuration of the service, including its approval rules and autonomy levels, connected accounts, user roles, data region and deletion actions; and any other written instructions the parties agree. Instructions outside the scope of the Agreement require EximFlow's agreement and may be subject to reasonable fees agreed in advance.
+3. EximFlow will tell the Customer promptly if, in its opinion, an instruction infringes Applicable Data Protection Law, and may suspend the affected processing until the Customer confirms or changes the instruction.
+4. EximFlow will not sell Customer Personal Data, use it for advertising, or use it to train, fine-tune or improve any AI model.
 
-On termination, the Customer may export its data for [LEGAL REVIEW] days. EximFlow then deletes it, including from backups within [LEGAL REVIEW] days, unless law requires retention.
+## 5. Customer responsibilities
 
-## Annex 1: Technical and organisational measures
+The Customer is responsible for:
 
-- Logical isolation of each customer company's data; all queries scoped to one company.
-- Encryption in transit (TLS 1.2+) and at rest. [LEGAL REVIEW]
-- Role-based access, single sign-on and logged access for EximFlow staff.
-- Messages and documents are treated as data, never as instructions; outgoing actions are limited to those the Customer's rules allow.
-- A full audit trail of reads, drafts, approvals and sends.
-- Backups, monitoring and incident response procedures. [LEGAL REVIEW]
+1. having a lawful basis, and giving every notice and obtaining every consent required, for the Customer Personal Data it brings into the service, including data about its buyers, suppliers, forwarders and other counterparties (for example the notices required by Articles 13 and 14 of the GDPR and section 5 of India's DPDP Act);
+2. obtaining the opt-ins required to message people on WhatsApp or by SMS, and following our [Messaging terms](/messaging-terms);
+3. the accuracy, quality and legality of Customer Personal Data and of its instructions;
+4. its own settings and use of the service, including user access, roles, approval rules, two-step sign-in, and the security of its users' credentials and connected accounts; and
+5. not bringing special categories of personal data or other highly sensitive data into the service unless it is needed for the Customer's trade activities and the Customer has a lawful basis for it.
 
-## Annex 2: Sub-processors
+## 6. Confidentiality
 
-See the current list on the [sub-processors page](/sub-processors).
+1. EximFlow ensures that everyone it authorises to process Customer Personal Data, including employees and contractors, is bound by written confidentiality obligations or an appropriate statutory duty of confidentiality, and processes Customer Personal Data only as needed to provide the service.
+2. EximFlow personnel do not access Workspace Data except (a) to provide support the Customer has asked for, with the Customer's permission; (b) where necessary to investigate or respond to a security incident; or (c) where the law requires it. Access is limited to what the task needs, and every access is logged.
+
+## 7. Security
+
+1. EximFlow implements and maintains the technical and organisational measures in [Annex II](#annex-ii-technical-and-organisational-measures). They are designed to protect Customer Personal Data against Personal Data Breaches and to ensure a level of security appropriate to the risk, as Article 32 of the GDPR and Rule 6 of India's DPDP Rules require.
+2. EximFlow may update these measures as technology and threats change, provided the overall level of security does not decrease.
+3. The Customer is responsible for reviewing the security information EximFlow makes available, including on the [Security](/security) page, and for deciding that the measures meet its needs.
+
+## 8. Sub-processors
+
+1. **General authorisation.** The Customer gives EximFlow general written authorisation to engage sub-processors. The sub-processors listed on the [sub-processors page](/sub-processors), which forms Annex III, are authorised.
+2. **EximFlow's obligations.** EximFlow will (a) assess each sub-processor's security and privacy practices before engaging it; (b) engage each sub-processor under a written contract that imposes data protection obligations no less protective than this DPA, to the extent relevant to the service the sub-processor provides; and (c) remain fully liable to the Customer for each sub-processor's performance of those obligations.
+3. **Notice of new sub-processors.** EximFlow will notify the Customer at least {commitments.subprocessorNoticeDays} days before a new sub-processor begins processing Customer Personal Data, by updating the sub-processors page and emailing everyone who has subscribed to updates. Any Customer can subscribe by emailing <Mail subject="Sub-processor updates" /> with the subject "Sub-processor updates".
+4. **Right to object.** During the notice period, the Customer may object to a new sub-processor in writing on reasonable grounds relating to data protection. The parties will discuss the objection in good faith, and EximFlow may offer a change to the service or its configuration that avoids processing by that sub-processor. If EximFlow cannot reasonably do so, the Customer may end the affected part of the service by written notice, and EximFlow will refund any prepaid fees for the period after the end date.
+5. **Urgent replacement.** If EximFlow must replace a sub-processor urgently to protect Customer Personal Data or to keep the service running, for example because of a security failure or because the sub-processor stops providing its service, it may do so straight away and will notify the Customer as soon as possible. The right to object then applies from that notice.
+6. **Copies.** On request, EximFlow will provide a copy of a sub-processor's data protection terms. Commercial and confidential information may be removed first.
+7. **Services the Customer connects.** Providers of services the Customer connects to EximFlow, such as its email, WhatsApp Business or accounting software accounts, are not EximFlow's sub-processors. The Customer's own agreements with them govern their processing.
+
+Schedule 3 adds terms for Kenya and Saudi Arabia.
+
+## 9. AI features
+
+1. AI Model Providers are sub-processors and are identified as such in Annex III.
+2. AI Model Providers process Customer Personal Data only to return results to EximFlow for the Customer's use, and are contractually prohibited from using it to train or improve their models.
+3. **Retention by AI Model Providers:** {aiRetention}.
+4. EximFlow does not use Customer Personal Data, or any input to or output of its AI features, to train, fine-tune or improve any AI model, its own or a third party's.
+5. Inputs to and outputs of AI features are Workspace Data, and are Customer Personal Data to the extent they contain personal data.
+6. AI features prepare content for people to review. Messages are sent and actions taken only as the Customer's approval rules allow. Text in emails, messages and documents is treated as information, never as instructions to the service.
+7. AI Model Providers may process content outside the Customer's chosen data region. Their locations are shown in Annex III, and section 14 applies.
+
+The [AI Addendum](/ai) sets out further terms for AI features.
+
+## 10. Assistance
+
+1. **Requests from data subjects.** The service lets the Customer find, export, correct and delete Customer Personal Data. If EximFlow receives a request from a data subject about Customer Personal Data, it will not respond itself, except to tell the requester to contact the Customer, and will forward the request to the Customer promptly where the requester has identified the Customer. EximFlow will give the Customer reasonable further help with requests it cannot handle using the service, taking into account the nature of the processing.
+2. **Assessments and consultations.** EximFlow will give the Customer the information and reasonable help it needs for its data protection impact assessments, transfer impact assessments, privacy impact assessments and prior consultations with supervisory authorities relating to the processing under this DPA.
+3. **Regulators.** EximFlow will cooperate with supervisory authorities as Applicable Data Protection Law requires, and will tell the Customer about any inquiry relating to Customer Personal Data unless the law prohibits it.
+4. **Cost.** This assistance is provided without additional charge, unless it is excessive or unusual in volume or nature. In that case EximFlow may charge reasonable costs agreed with the Customer in advance.
+
+## 11. Personal data breaches
+
+1. **Notice.** EximFlow will notify the Customer without undue delay, and in any event within {commitments.breachNoticeHours} hours, after becoming aware of a Personal Data Breach. Notice goes to the Customer's account owners and to any security contact the Customer has given EximFlow.
+2. **Content.** The notice will describe, as far as then known: (a) the nature of the breach, including the categories and approximate number of data subjects and records concerned; (b) when and where it happened and when it was discovered; (c) its likely consequences; (d) the measures taken or proposed to address it and mitigate its effects; (e) steps affected people can take to protect themselves; and (f) a contact who can provide more information. Where EximFlow cannot provide all of this at once, it will provide it in phases without undue delay.
+3. **Response.** EximFlow will promptly take reasonable steps to contain, investigate and remedy the breach, and will cooperate with the Customer and give it the information it reasonably needs to meet its own obligations, including notices to supervisory authorities and data subjects.
+4. **The Customer's notifications.** The Customer decides whether to notify supervisory authorities and data subjects of a breach affecting Customer Personal Data. EximFlow will not notify them on the Customer's behalf unless the Customer asks it to or the law requires it.
+5. **No admission.** Notifying or responding to a breach is not an acknowledgement of fault or liability.
+6. **Unsuccessful attempts.** Unsuccessful attempts and activities that do not compromise the security of Customer Personal Data, such as pings, port scans and blocked sign-in attempts, are not Personal Data Breaches.
+7. **CERT-In.** As an Indian company, EximFlow reports cyber security incidents to the Indian Computer Emergency Response Team (CERT-In) within six hours of noticing them, as the CERT-In Directions of 28 April 2022 under section 70B(6) of the Information Technology Act 2000 require. This duty is EximFlow's own and cannot be transferred. Making such a report is not a breach of this DPA or of confidentiality, and EximFlow includes in it only the information CERT-In requires.
+8. **Deadlines the notice supports.** The notice period is set so that the Customer can meet the regulatory deadlines below, among others. Each law decides when its deadline starts.
+
+<LegalTable
+  caption="Regulatory breach-notification deadlines supported by EximFlow's notice"
+  head={["Law", "Customer's deadline"]}
+  rows={[
+    ["GDPR and UK GDPR", "Notify the supervisory authority without undue delay and, where feasible, within 72 hours of becoming aware of the breach"],
+    ["India: DPDP Act and Rules", "Inform the Data Protection Board and each affected Data Principal without delay; send the Board a detailed report within 72 hours"],
+    ["Brazil: LGPD", "Notify the ANPD and data subjects within three business days"],
+    ["Saudi Arabia: PDPL", "Notify SDAIA within 72 hours"],
+    ["Singapore: PDPA", "Notify the PDPC within three calendar days of assessing that the breach is notifiable"],
+    ["Kenya: Data Protection Act 2019", "Notify the Data Commissioner within 72 hours"],
+  ]}
+/>
+
+## 12. Return and deletion
+
+1. **During the subscription.** The Customer can export Customer Personal Data, and delete items, connected accounts or its whole workspace, at any time using the service. Deleted data is removed from active systems, and backups containing it are overwritten within {commitments.backupRetentionDays} days.
+2. **When the Agreement ends.** The Customer may export Customer Personal Data for {commitments.exportWindowDays} days in commonly used formats. After that period, EximFlow deletes it within {commitments.deletionAfterExportDays} days, and backups containing it are overwritten within {commitments.backupRetentionDays} days. The Customer may ask EximFlow to delete its data sooner.
+3. **Return.** If the Customer cannot export its data using the service, EximFlow will, on a request made during the export period, return it in a structured, commonly used and machine-readable format.
+4. **Retention required by law.** EximFlow keeps Customer Personal Data after these periods only where the law requires it: for example, security logs, which Indian law requires EximFlow to keep for 180 days, and logs of processing that India's DPDP Rules require to be kept for at least one year (Schedule 1, paragraph 1.8). Retained data stays protected under this DPA, is isolated from active use, and is deleted when the period ends.
+5. **Confirmation.** On written request, EximFlow will confirm deletion in writing.
+
+<LegalTable caption="Retention of workspace data" head={["Data", "Retention", "Reason"]} rows={retentionRows} />
+
+## 13. Audits and information
+
+1. **Information.** EximFlow will make available to the Customer the information reasonably necessary to demonstrate compliance with this DPA and Article 28 of the GDPR. This includes this DPA, the [Security](/security) page, the sub-processor list, written answers to a reasonable security questionnaire once a year, and, under confidentiality, summaries of independent security assessments or certifications EximFlow holds at the time.
+2. **Audits.** If that information is not enough to demonstrate compliance, if a supervisory authority requires it, or after a Personal Data Breach affecting the Customer, the Customer may audit EximFlow's compliance with this DPA, itself or through an independent auditor bound by confidentiality who is not a competitor of EximFlow. Audits:
+   - require at least 30 days' written notice, unless a supervisory authority requires a shorter period;
+   - take place no more than once in any 12 months, except after a Personal Data Breach or where a supervisory authority requires;
+   - follow a scope agreed in advance, take place during business hours and remotely where possible, and do not disrupt the service or give access to other customers' data; and
+   - are at the Customer's expense.
+3. **Results.** Audit results are EximFlow's confidential information, and may be shared with supervisory authorities as the law requires.
+4. **Audits under transfer clauses.** Audits and information requests under the SCCs (Clause 8.9), the UK Addendum and the clauses in Schedule 3 are carried out in accordance with this section.
+
+## 14. International transfers
+
+### 14.1 Where data is processed
+
+- Workspace Data, including backups, is stored in the data region the Customer chooses.
+- EximFlow operates from India. When EximFlow personnel in India access Customer Personal Data, for example to provide support the Customer has asked for, that access is a transfer to India.
+- Sub-processors process Customer Personal Data in the locations shown in Annex III. Some, including AI Model Providers, may process it outside the Customer's chosen region.
+- EximFlow ensures that each Restricted Transfer, including each onward transfer to a sub-processor, is covered by a valid transfer mechanism.
+
+### 14.2 Transfers from the European Economic Area
+
+For Restricted Transfers of Customer Personal Data subject to the GDPR, the SCCs apply between the Customer as data exporter and EximFlow as data importer. They form part of this DPA, and the parties are treated as having signed them, with their Annexes, on the date the Customer accepts the Agreement. They apply as follows:
+
+1. Module Two (controller to processor) applies where the Customer is a controller, and Module Three (processor to processor) where the Customer is a processor.
+2. Clause 7 (docking clause) applies.
+3. Clause 9(a): Option 2 (general written authorisation) applies, and the period for prior notice of changes is {commitments.subprocessorNoticeDays} days, as in section 8.
+4. Clause 11(a): the optional language does not apply.
+5. Clause 13: the competent supervisory authority is as set out in Annex I.C.
+6. Clause 17: Option 1 applies, and the SCCs are governed by the law of Ireland.
+7. Clause 18(b): disputes are resolved before the courts of Ireland.
+8. Annexes I, II and III of the SCCs are Annexes I, II and III of this DPA.
+9. Under Module Three, the Customer will pass on to its controller the notices and information EximFlow provides under the SCCs.
+10. If there is a conflict between this DPA and the SCCs, the SCCs prevail.
+
+Where the GDPR applies directly to EximFlow's processing under Article 3(2), the parties rely on the SCCs until the European Commission adopts clauses for that situation, and EximFlow will then update this DPA to use them.
+
+### 14.3 Transfers from the United Kingdom
+
+For Restricted Transfers subject to the UK GDPR, the UK Addendum applies and forms part of this DPA, completed as follows:
+
+- **Table 1:** the parties, their details and key contacts are as set out in Annex I.A.
+- **Table 2:** the Addendum EU SCCs are the SCCs as applied by section 14.2, including the modules and options selected there.
+- **Table 3:** the Appendix Information is set out in Annexes I, II and III.
+- **Table 4:** neither party may end the UK Addendum under its Section 19.
+
+### 14.4 Transfers from Switzerland
+
+For Restricted Transfers subject to the FADP, the SCCs apply as in section 14.2, with these changes:
+
+1. the Swiss Federal Data Protection and Information Commissioner is the competent supervisory authority, to the extent the transfer is governed by the FADP;
+2. references to the GDPR are to be read as references to the FADP, to the extent the transfer is governed by the FADP; and
+3. the term "Member State" in Clause 18(c) does not prevent data subjects whose habitual residence is in Switzerland from bringing claims there.
+
+### 14.5 Onward transfers to sub-processors
+
+EximFlow puts the SCCs (Module Three), the UK Addendum or another valid transfer mechanism in place with each sub-processor that receives Customer Personal Data in a Restricted Transfer, unless the transfer is covered by an adequacy decision. EximFlow does not rely on the EU–US Data Privacy Framework alone.
+
+### 14.6 Other regions
+
+Transfer terms for India, the United States and other regions are in Schedules 1 to 3.
+
+### 14.7 Changes to transfer mechanisms
+
+If a transfer mechanism used under this DPA is invalidated, amended or replaced, EximFlow may adopt another valid mechanism, such as revised clauses or an adequacy decision, and will tell the Customer. If no valid mechanism is available, the Customer may suspend the affected transfer and end the affected part of the service, and EximFlow will refund any prepaid fees for the period after the end date.
+
+## 15. Requests from public authorities
+
+If EximFlow receives a legally binding request from a public authority, including a court, for access to Customer Personal Data, it will:
+
+1. tell the Customer promptly, unless the law prohibits it, and where it is prohibited, use its best efforts to obtain a waiver;
+2. try to redirect the authority to request the data from the Customer;
+3. review the legality of the request, and challenge it where, after careful assessment, there are reasonable grounds to consider it unlawful;
+4. disclose only the minimum data the request requires; and
+5. keep a record of the request and its response, and share it with the Customer where permitted.
+
+EximFlow does not voluntarily give any public authority access to Customer Personal Data.
+
+## 16. EximFlow's own purposes
+
+EximFlow may use information about the Customer's use of the service, which may include limited Customer Personal Data, as an independent controller only for:
+
+1. billing and account management;
+2. security, and preventing fraud and abuse of the service;
+3. complying with the law; and
+4. producing aggregated, de-identified statistics about how the service is used, which contain no content from Workspace Data and do not identify the Customer or any person.
+
+EximFlow will not use Customer Personal Data for any other purpose of its own, including advertising, sale or training AI models. Our [Privacy Policy](/privacy) describes this processing.
+
+## 17. Liability
+
+1. Each party's liability arising out of or in connection with this DPA, including the SCCs and other transfer clauses to the extent the law allows, is subject to the limitations and exclusions of liability in the Agreement.
+2. Nothing in this DPA limits either party's liability to data subjects under the third-party beneficiary provisions of the SCCs or other transfer clauses, or any liability that cannot be limited by law.
+
+## 18. Precedence and general terms
+
+1. **Order of precedence.** If there is a conflict, the following order applies: (a) the SCCs, the UK Addendum and the other transfer clauses referred to in Schedule 3; (b) the Schedule for the relevant region; (c) the body of this DPA and its Annexes; (d) the [AI Addendum](/ai); and (e) the [Terms of Service](/terms). A separately signed agreement that expressly amends this DPA prevails over it.
+2. **Duration.** This DPA continues for as long as EximFlow processes Customer Personal Data, including after the Agreement ends.
+3. **Changes.** EximFlow may update this DPA to reflect changes in law, regulator guidance, transfer mechanisms or the service. An update will not reduce the overall level of protection for Customer Personal Data. Material changes are announced at least {commitments.termsChangeNoticeDays} days before they take effect, as described on [Legal updates](/legal/updates), unless the law requires a change sooner.
+4. **Governing law.** This DPA is governed by the law that governs the Agreement, except that the SCCs, the UK Addendum and other transfer clauses are governed by the law they specify.
+5. **Severability.** If any provision of this DPA is invalid or unenforceable, the rest remains in effect, and the provision applies to the greatest extent the law allows.
+6. **Contact.** Questions about this DPA can be sent to <Mail subject="Data Processing Agreement" />. For matters under India's DPDP Act, see Schedule 1, paragraph 1.16.
+7. **Signature.** Signed for {company.legalName} by {company.signatory}. The Customer signs by accepting the Agreement.
+
+## Annex I: Description of the processing
+
+### A. List of parties
+
+**Data exporter**
+
+- **Name, address and contact:** the Customer, as identified in its EximFlow account or order form.
+- **Role:** controller (Module Two) or processor (Module Three).
+- **Activities relevant to the transfer:** use of the EximFlow service under the Agreement.
+- **Signature and date:** by accepting the Agreement, on the date of acceptance.
+
+**Data importer**
+
+- **Name:** {company.legalName}
+- **Address:** {company.registeredAddress}
+- **Contact:** {company.grievanceOfficer.name}, Grievance Officer, {company.grievanceOfficer.email}
+- **EU representative:** {company.euRepresentative}
+- **UK representative:** {company.ukRepresentative}
+- **Role:** processor (Module Two) or sub-processor (Module Three).
+- **Activities relevant to the transfer:** providing the EximFlow service under the Agreement.
+- **Signature and date:** signed by publication of this DPA, effective on the date the Customer accepts the Agreement.
+
+### B. Description of the processing and transfer
+
+**Categories of data subjects**
+
+- The Customer's users: its employees and contractors who use EximFlow.
+- The Customer's business contacts and their staff, including buyers, suppliers, freight forwarders, customs brokers, shipping lines and other carriers, banks, insurers and inspection companies.
+- Other individuals named in the messages and documents the Customer brings into EximFlow.
+
+**Categories of personal data**
+
+- Identification and contact details: names, job titles, employers, email addresses, phone numbers and postal addresses.
+- Communications: the content and metadata (such as senders, recipients and dates) of emails, WhatsApp messages and other messages.
+- Trade document content: invoices, packing lists, bills of lading, letters of credit, certificates, shipping bills and similar documents, including names, signatures and business identifiers such as tax numbers and importer-exporter codes.
+- Bank and payment details: account numbers, IBAN and SWIFT codes, and payment instructions.
+- Users' roles, settings, approval limits and activity in the workspace, such as audit trail entries.
+- Inputs to and outputs of AI features that contain any of the above.
+
+**Sensitive data**
+
+EximFlow is not designed to process special categories of personal data. Trade and compliance documents may occasionally contain such data or other sensitive data, such as passport copies in know-your-customer documents, and bank and payment details are sensitive personal data under India's SPDI Rules. All such data receives the protections in Annex II, including encryption, access restricted by role, and logging of access.
+
+**Frequency of the transfer:** continuous, for the duration of the Agreement.
+
+**Nature of the processing:** hosting and storage; receiving and synchronising emails and messages from connected accounts; reading, extracting and classifying data from messages and documents, including by optical character recognition; checking documents for consistency; preparing replies, messages and documents for review using AI features; sending messages and taking actions the Customer approves or its rules allow; search; backup; and support.
+
+**Purpose of the processing:** to provide, secure and support the EximFlow service for the Customer under the Agreement.
+
+**Retention:** for the duration of the Agreement, then as set out in section 12.
+
+**Transfers to sub-processors:** to the sub-processors in Annex III, for the purposes, data and locations shown there, for the duration of the Agreement.
+
+### C. Competent supervisory authority
+
+The competent supervisory authority is determined by Clause 13 of the SCCs:
+
+- where the Customer is established in the EU, the supervisory authority of the Member State where it is established;
+- where the Customer is not established in the EU but has appointed a representative under Article 27(1) of the GDPR, the supervisory authority of the Member State where the representative is established; and
+- otherwise, the supervisory authority of the Member State where the data subjects concerned are located.
+
+For transfers under the UK Addendum, it is the UK Information Commissioner, and for transfers subject to the FADP, the Swiss Federal Data Protection and Information Commissioner.
+
+## Annex II: Technical and organisational measures
+
+EximFlow maintains the measures below. The [Security](/security) page describes the customer-facing controls in more detail.
+
+### 1. Encryption
+
+- TLS 1.2 or higher for all data in transit.
+- Encryption at rest for databases, file storage and backups.
+- Connection tokens for linked email and messaging accounts encrypted with keys held in a managed key management service, and revocable by the Customer at any time.
+- Secrets and keys kept in managed secret storage, never in source code.
+
+### 2. Access control
+
+- **Customer controls:** a role for each user, approval limits, two-step sign-in that owners can require for everyone (with an authenticator app or a passkey), inactivity time-outs, and signing out of any device.
+- **EximFlow controls:** access to production systems is limited to named personnel who need it, protected by multi-factor authentication, granted on a least-privilege basis and removed promptly when no longer needed.
+- Access by EximFlow personnel to Workspace Data is off by default, allowed only as section 6.2 permits, limited in time and scope, and logged.
+
+### 3. Isolation and data residency
+
+- Each customer's data is logically isolated, and every query is scoped to one customer.
+- Workspace Data and backups are stored in the data region the Customer chooses, which is shown in its settings.
+- Production data is not used in development or test environments.
+
+### 4. Logging, monitoring and review
+
+- An audit trail of every read, check, approval, edit and send in the workspace, with user, time and source. Entries cannot be edited from the app, and the Customer can export them.
+- Infrastructure and security logs, monitored with alerts for suspicious activity and reviewed regularly.
+- System clocks synchronised with a reliable time source.
+- Security logs kept for at least 180 days, and processing logs for at least one year where India's DPDP Rules require.
+
+### 5. Continuity and backups
+
+- Automated, encrypted backups, overwritten within {commitments.backupRetentionDays} days.
+- Documented recovery procedures, with restores tested regularly.
+
+### 6. AI features and outgoing actions
+
+- Text in emails, messages and documents is treated as data, never as instructions. Requests in messages to change bank details, recipients or rules are flagged for a person.
+- Outgoing actions are limited to those the Customer's approval rules allow. Moving money, changing bank details, filing with a government system and the first message to a new recipient always need a person.
+- AI Model Providers are used through paid business services whose terms prohibit training on customer content.
+
+### 7. Secure development and vulnerability management
+
+- Code review before changes reach production, and automated checks for vulnerable dependencies.
+- Security updates applied promptly, according to severity.
+- Periodic penetration testing, and a responsible disclosure programme with safe harbour for good-faith research (see [Security](/security)).
+
+### 8. People
+
+- Confidentiality obligations for all personnel and contractors.
+- Security and privacy training when people join, and regularly afterwards.
+- Access removed promptly when someone leaves or changes role.
+
+### 9. Incident response
+
+- A documented incident response process covering detection, containment, investigation, notification and follow-up.
+- Notice to the Customer as set out in section 11, and reports to CERT-In within six hours as Indian law requires.
+
+### 10. Sub-processor management
+
+- Security and privacy review before a sub-processor is engaged, written contracts with data protection obligations, and periodic review.
+
+### 11. Physical security
+
+- EximFlow does not operate its own data centres. Workspace Data is hosted by the cloud infrastructure provider listed in Annex III, whose facilities have independently audited physical security controls.
+
+### 12. Data minimisation and retention
+
+- Data is kept only for the periods in section 12 and deleted on that schedule.
+
+## Annex III: Sub-processors
+
+The Customer authorises the sub-processors on the [sub-processors page](/sub-processors) under section 8. That page shows the current list and any notified changes, and prevails over the snapshot below.
+
+<LegalTable caption="Sub-processors for workspace data" head={["Sub-processor", "Purpose", "Data processed", "Location"]} rows={processorRows} />
+
+## Schedule 1: India (DPDP Act 2023 and DPDP Rules 2025)
+
+### 1.1 When this Schedule applies
+
+This Schedule applies to Customer Personal Data whose processing is governed by India's Digital Personal Data Protection Act 2023 (the "DPDP Act") and the Digital Personal Data Protection Rules 2025 (the "DPDP Rules"). Terms such as Data Fiduciary, Data Principal, Data Processor, personal data breach and Board have the meanings given in the DPDP Act. Each obligation applies from the date the provision it relates to comes into force.
+
+### 1.2 Roles and the contract required by section 8(2)
+
+1. The Customer is the Data Fiduciary and EximFlow is its Data Processor. This DPA is the valid contract under which the Customer engages EximFlow, as section 8(2) of the DPDP Act requires.
+2. EximFlow processes personal data only to provide the service to the Customer, on the Customer's instructions. It does not decide the purpose or means of the processing.
+3. The Customer remains responsible under section 8(1) of the DPDP Act for processing carried out on its behalf. EximFlow will give the Customer the information and help it reasonably needs to meet that responsibility.
+4. Where the Customer is itself a Data Processor for another Data Fiduciary, EximFlow acts as its sub-processor, and the Customer confirms that its Data Fiduciary has authorised this.
+
+### 1.3 Personal data of people outside India
+
+Under section 17(1)(d) of the DPDP Act, Chapter II (except sections 8(1) and 8(5)), Chapter III and section 16 of the Act do not apply where a person based in India processes personal data of Data Principals outside India under a contract with a person outside India. Where the Customer is outside India and Customer Personal Data concerns Data Principals outside India, those provisions therefore do not apply to EximFlow's processing of it. EximFlow nevertheless applies the security safeguards in Annex II, and the rest of this DPA, to that data. Personal data of Data Principals in India remains fully within this Schedule, wherever the Customer is.
+
+### 1.4 Notice, consent and legitimate uses
+
+1. As Data Fiduciary, the Customer is responsible for: giving Data Principals the notice required by section 5 of the DPDP Act and Rule 3, with the option to read it in English or any language in the Eighth Schedule to the Constitution; obtaining consent, or relying on a legitimate use under section 7; and keeping proof of notice and consent, as section 6(10) requires.
+2. When the Customer tells EximFlow that a Data Principal has withdrawn consent, or deletes the relevant data in the service, EximFlow will stop processing that personal data within a reasonable time, as section 6(6) requires, unless processing it without consent is required or authorised by law.
+
+### 1.5 Reasonable security safeguards
+
+EximFlow takes reasonable security safeguards to prevent personal data breaches, as section 8(5) of the DPDP Act requires. Annex II includes at least the measures listed in Rule 6(1) of the DPDP Rules:
+
+<LegalTable
+  caption="DPDP Rule 6(1) safeguards and where this DPA meets them"
+  head={["Rule 6(1)", "Requirement", "Where it is met"]}
+  rows={[
+    ["(a)", "Securing personal data through encryption, obfuscation, masking or virtual tokens", "Annex II, part 1"],
+    ["(b)", "Controlling access to the computer resources used for processing", "Annex II, parts 2 and 3"],
+    ["(c)", "Visibility of access through logs, monitoring and review", "Annex II, part 4"],
+    ["(d)", "Measures for continued processing after a compromise, including backups", "Annex II, part 5"],
+    ["(e)", "Retaining logs and personal data for one year to detect, investigate and remedy unauthorised access", "Paragraph 1.8 of this Schedule; Annex II, part 4"],
+    ["(f)", "Security provisions in the contract between Data Fiduciary and Data Processor", "Section 7 and Annex II, passed on to sub-processors under section 8"],
+    ["(g)", "Appropriate technical and organisational measures", "Annex II as a whole"],
+  ]}
+/>
+
+### 1.6 Personal data breaches
+
+1. EximFlow notifies the Customer of a personal data breach as section 11 sets out, within {commitments.breachNoticeHours} hours of becoming aware of it, so that the Customer can inform the Board and each affected Data Principal without delay, as section 8(6) of the DPDP Act and Rule 7 require.
+2. EximFlow's notice and updates will include what EximFlow knows of the information the Customer needs for:
+   - **its intimation to each affected Data Principal:** a description of the breach, including its nature, extent, timing and location; its likely consequences; the mitigation measures taken or being taken; the safety measures the Data Principal can take; and a contact person; and
+   - **its intimation to the Board:** a description of the breach without delay and, within 72 hours of becoming aware of it (or any longer period the Board allows), the facts, circumstances and reasons for the breach, the mitigation measures, any findings about the person who caused it, the remedial measures to prevent it happening again, and a report on the intimations given to Data Principals.
+3. EximFlow will not inform the Board or Data Principals of a breach of Customer Personal Data on the Customer's behalf unless the Customer asks it to in writing or the law requires it.
+4. EximFlow's own reports to CERT-In are described in section 11.7.
+
+### 1.7 CERT-In Directions
+
+EximFlow complies with the CERT-In Directions of 28 April 2022 under section 70B(6) of the Information Technology Act 2000. It reports cyber security incidents to CERT-In within six hours of noticing them, keeps logs of its ICT systems for a rolling 180 days, synchronises system clocks with a reliable time source, and maintains a designated point of contact for CERT-In. Where the Customer has its own duty to report the same incident, EximFlow will give it the information it reasonably needs to do so.
+
+### 1.8 Retention of processing logs
+
+1. Where Rule 8(3) of the DPDP Rules applies to the Customer, EximFlow retains the logs of the processing it carries out for the Customer, and the associated traffic data, for at least one year from the date of the processing, for the purposes in the Seventh Schedule to the DPDP Rules. This applies even if the related personal data has been deleted under section 12. EximFlow then deletes the logs, unless the law requires longer retention.
+2. If the Customer needs EximFlow to retain personal data itself for that period, to meet Rule 6(1)(e) or Rule 8(3), the Customer will instruct EximFlow in writing, and EximFlow will retain it for the period the Customer specifies.
+3. Logs and data retained under this paragraph are protected by Annex II and are not used for any other purpose.
+
+### 1.9 Erasure
+
+When the Customer instructs it to, including when the Customer tells EximFlow that the specified purpose is no longer being served or that consent has been withdrawn, EximFlow will erase the relevant personal data and cause its sub-processors to erase it, as section 8(7) of the DPDP Act requires. This is subject to paragraph 1.8 and to any retention the law requires. The Customer can also erase data directly in the service.
+
+### 1.10 Rights of Data Principals and grievances
+
+1. If EximFlow receives a request from a Data Principal to exercise rights under sections 11 to 14 of the DPDP Act about Customer Personal Data (access, correction, completion, updating, erasure, grievance redressal or nomination), it will forward the request to the Customer promptly and will not respond itself, except to tell the requester to contact the Customer.
+2. EximFlow will help the Customer respond within the period the Customer has published under Rule 14(3), which may not exceed 90 days.
+3. EximFlow will help the Customer resolve grievances about processing under this DPA through the grievance redressal mechanism the Customer must provide under section 13 of the DPDP Act.
+
+### 1.11 Children and persons with disability
+
+EximFlow is a business service. It is not designed to process personal data of children, or of persons with disability who have a lawful guardian, where section 9 of the DPDP Act requires verifiable consent of a parent or guardian. The Customer will not use the service for such processing without EximFlow's prior written agreement.
+
+### 1.12 Significant Data Fiduciaries
+
+If the Customer is notified as a Significant Data Fiduciary under section 10 of the DPDP Act, EximFlow will give it reasonable help with its Data Protection Impact Assessments and periodic audits under Rule 13. If the Customer must keep specified personal data in India under Rule 13(4), it will tell EximFlow, and the parties will agree in good faith how the service will meet that requirement.
+
+### 1.13 Transfers outside India
+
+1. EximFlow will not transfer personal data to a country or territory outside India that the Central Government has restricted by notification under section 16(1) of the DPDP Act, and will meet any requirement the Central Government sets under Rule 15 for making personal data available to a foreign State or its entities.
+2. Customer Personal Data is stored in the data region the Customer chooses. Where that region is outside India, or a sub-processor in Annex III processes data outside India, the Customer instructs that transfer through its choice of region and its use of the service.
+3. If a notification under section 16 restricts a location used by a sub-processor, EximFlow will stop transferring the affected personal data there, or tell the Customer promptly and agree with it how to proceed.
+4. If a sectoral law requires the Customer's data to stay in India, the Customer will tell EximFlow before bringing that data into the service.
+
+### 1.14 Information Technology Act 2000 and SPDI Rules 2011
+
+For as long as section 43A of the Information Technology Act 2000 and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules 2011 (the "SPDI Rules") apply, EximFlow maintains reasonable security practices and procedures, as Rule 8 of the SPDI Rules requires, for the sensitive personal data or information it processes for the Customer, such as bank account and payment details. EximFlow processes that information under its contract with the Customer, and the Customer remains responsible for the notices and consents the SPDI Rules require of the body corporate that collects it.
+
+### 1.15 The Board and other authorities
+
+EximFlow will cooperate with the Data Protection Board of India and other authorities in any inquiry about processing it carries out for the Customer, and will tell the Customer about the inquiry unless the law prohibits it.
+
+### 1.16 Contact
+
+EximFlow's contact for questions about processing under this Schedule is its Grievance Officer, {company.grievanceOfficer.name}, at {company.grievanceOfficer.email}. Our [Privacy contacts](/privacy-contacts) page lists all our privacy contacts.
+
+## Schedule 2: United States
+
+### 2.1 When this Schedule applies
+
+This Schedule applies to Customer Personal Data that is "personal information" or "personal data" under the CCPA and its regulations (California Code of Regulations, title 11, division 6), or under another US state comprehensive privacy law (together, "US State Privacy Laws"). For that data, EximFlow is a "service provider" under the CCPA and a "processor" under the other US State Privacy Laws, and the Customer is a "business" or "controller".
+
+### 2.2 Service provider terms under the CCPA
+
+EximFlow:
+
+1. will not sell or share Customer Personal Data, as "sell" and "share" are defined in the CCPA;
+2. processes Customer Personal Data only for the limited and specified business purposes of providing, securing and supporting the service described in Annex I, and as the CCPA otherwise permits a service provider to do;
+3. will not retain, use or disclose Customer Personal Data for any other purpose, including any commercial purpose, or outside the direct business relationship between EximFlow and the Customer, except as the CCPA permits;
+4. will not combine Customer Personal Data with personal information it receives from or on behalf of anyone else, or collects from its own interactions with consumers, except as the CCPA permits a service provider to do;
+5. will comply with the obligations that apply to it under the CCPA, and provide the same level of privacy protection as the CCPA requires of businesses;
+6. gives the Customer the right to take reasonable and appropriate steps to ensure that EximFlow uses Customer Personal Data consistently with the Customer's obligations under the CCPA, including through the information and audits in section 13;
+7. will notify the Customer promptly if it determines that it can no longer meet its obligations under the CCPA, and gives the Customer the right, on notice, to take reasonable and appropriate steps to stop and remediate unauthorised use of Customer Personal Data;
+8. will help the Customer respond to consumer requests under the CCPA, as section 10 describes, and will act on requests the Customer passes to it;
+9. will engage subcontractors to process Customer Personal Data only under written contracts with terms at least as protective as this Schedule, notified under section 8; and
+10. certifies that it understands and will comply with these restrictions.
+
+### 2.3 Other US State Privacy Laws
+
+For Customer Personal Data subject to other US State Privacy Laws, such as those of Colorado, Connecticut, Texas and Virginia, EximFlow will: process it only on the Customer's instructions; ensure that each person processing it is subject to a duty of confidentiality; delete or return it at the end of the services as section 12 describes; make available the information needed to demonstrate compliance, and allow and contribute to reasonable assessments, as section 13 describes; give the Customer notice of and an opportunity to object to sub-processors, and bind them by written contract to the same obligations, as section 8 describes; and help the Customer with its data protection assessments and breach obligations.
+
+### 2.4 Automated decisions and risk assessments
+
+EximFlow's AI features prepare content and carry out the actions the Customer's rules allow. They are not designed to make significant decisions about consumers, such as decisions about employment, credit or access to essential goods or services. EximFlow will give the Customer the information it reasonably needs for any risk assessment, cybersecurity audit or assessment of automated decision-making technology that the CCPA regulations require of it.
+
+## Schedule 3: Other regions
+
+This Schedule adds terms for Customer Personal Data subject to the laws below, in addition to the body of this DPA. Where it refers to standard contractual clauses issued by a regulator, those clauses apply in the regulator's approved text without changes, completed with the information in Annexes I to III, and prevail over this DPA if they conflict with it. EximFlow provides a completed copy on request.
+
+### 3.1 Brazil
+
+For processing subject to the Lei Geral de Proteção de Dados Pessoais (Law No. 13,709/2018, "LGPD"):
+
+1. The Customer is the controller (controlador) and EximFlow is the processor (operador). EximFlow processes Customer Personal Data according to the Customer's lawful instructions, as Article 39 of the LGPD requires.
+2. For international transfers from Brazil to EximFlow, the standard contractual clauses approved by ANPD Resolution CD/ANPD No. 19 of 23 August 2024 apply between the Customer, as exporter and controller, and EximFlow, as importer and processor, and form part of this DPA.
+3. EximFlow's breach notice under section 11 is set so that the Customer can notify the ANPD and data subjects within three business days, as ANPD Resolution CD/ANPD No. 15/2024 requires.
+4. EximFlow will help the Customer respond to requests from data subjects under Article 18 of the LGPD, including requests to review decisions based solely on automated processing under Article 20. EximFlow's AI features prepare content for review by the Customer's users and are not designed to make such decisions.
+5. The Customer is responsible for the notices about international transfers that the LGPD and Resolution 19/2024 require it to give, in Portuguese.
+
+### 3.2 Saudi Arabia
+
+For processing subject to the Personal Data Protection Law (Royal Decree No. M/19 of 9/2/1443H, as amended) and its Implementing Regulations ("PDPL"):
+
+1. The Customer is the controller and EximFlow is the processor. EximFlow processes Customer Personal Data only in accordance with this DPA and the Customer's instructions.
+2. Where the PDPL requires a transfer of Customer Personal Data outside the Kingdom to be covered by standard contractual clauses, the clauses issued by the Saudi Data and Artificial Intelligence Authority (SDAIA) for transfers from a controller to a processor apply between the Customer and EximFlow and form part of this DPA. EximFlow uses SDAIA's processor-to-processor clauses with its sub-processors.
+3. The Customer's general authorisation in section 8 is its prior approval of the sub-processors in Annex III. The notice and objection process in section 8 applies to new sub-processors.
+4. EximFlow will help the Customer carry out the transfer risk assessment the PDPL requires, and will keep records of the processing it performs for the Customer for as long as the PDPL requires.
+5. EximFlow's breach notice under section 11 is set so that the Customer can notify SDAIA within 72 hours.
+
+### 3.3 United Arab Emirates
+
+For processing subject to Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data ("UAE PDPL"):
+
+1. The Customer is the controller and EximFlow is the processor. EximFlow processes Customer Personal Data only in accordance with this DPA and the Customer's instructions, applies the measures in Annex II, keeps a record of the processing it performs for the Customer, and notifies the Customer of breaches as section 11 describes so that the Customer can notify the competent authority.
+2. Where Customer Personal Data is transferred outside the UAE to a country without an adequate level of protection, it is transferred under this DPA, which binds EximFlow and its sub-processors to apply the UAE PDPL's requirements, as Article 23 of the UAE PDPL permits.
+3. When the executive regulations of the UAE PDPL are issued, the parties will make any changes to this DPA they require, within the period they allow.
+
+### 3.4 Dubai International Financial Centre and Abu Dhabi Global Market
+
+Where the Customer is established in the DIFC or the ADGM, or the processing is otherwise subject to the DIFC Data Protection Law (DIFC Law No. 5 of 2020) or the ADGM Data Protection Regulations 2021:
+
+1. EximFlow processes Customer Personal Data as the Customer's processor in accordance with this DPA, which contains the terms those laws require in a processor contract.
+2. Transfers of Customer Personal Data from the DIFC or the ADGM to EximFlow are made under the standard contractual clauses issued by the DIFC Commissioner of Data Protection or the ADGM Office of Data Protection, as applicable, which form part of this DPA.
+3. On request, EximFlow will give the Customer the information it needs about EximFlow's AI features to meet its obligations under Regulation 10 of the DIFC Data Protection Regulations, including their purposes, the outputs they produce, the human-defined limits on their operation and the safeguards applied.
+
+### 3.5 Kenya
+
+For processing subject to the Data Protection Act 2019 and the regulations made under it:
+
+1. EximFlow notifies the Customer of a personal data breach without delay, and in any event within 48 hours of becoming aware of it, as section 43(2) of the Act requires, so that the Customer can notify the Data Commissioner within 72 hours.
+2. The Customer's acceptance of this DPA is its specific prior written authorisation of each sub-processor in Annex III, for the location, data and purpose shown there. EximFlow will not let a new sub-processor process Customer Personal Data subject to the Act until the Customer has authorised it in writing; a reply to EximFlow's notice under section 8 is enough. If the Customer does not authorise it, section 8.4 applies as if the Customer had objected.
+3. Transfers of Customer Personal Data out of Kenya are made under the safeguards in this DPA, and EximFlow will give the Customer the information it needs to show the Data Commissioner that appropriate safeguards are in place, as section 48 of the Act requires.
+
+### 3.6 Singapore
+
+For processing subject to the Personal Data Protection Act 2012 ("PDPA"):
+
+1. EximFlow processes Customer Personal Data as a data intermediary on behalf of the Customer under this DPA, which is a written contract for the purposes of the PDPA.
+2. EximFlow protects Customer Personal Data with the measures in Annex II (the Protection Obligation), keeps it only as section 12 describes (the Retention Limitation Obligation), and notifies the Customer of a data breach without undue delay as section 11 describes, so that the Customer can assess it and, where notifiable, notify the PDPC within three calendar days.
+3. Where Customer Personal Data is transferred outside Singapore, this DPA binds EximFlow and its sub-processors to provide a standard of protection comparable to that under the PDPA, as the Transfer Limitation Obligation and the Personal Data Protection Regulations 2021 require.
+
+### 3.7 Canada and Quebec
+
+For processing subject to the Personal Information Protection and Electronic Documents Act (PIPEDA) or a provincial private-sector privacy law, including Quebec's Act respecting the protection of personal information in the private sector:
+
+1. EximFlow processes Customer Personal Data only to carry out the mandate the Customer gives it under the Agreement, and provides a comparable level of protection through this DPA. The Customer remains accountable for the data.
+2. Customer Personal Data may be processed in India and in the other locations shown in Annex III, where it may be accessible to courts, law enforcement and national security authorities under local law. The Customer is responsible for telling individuals this where the law requires.
+3. For data subject to Quebec law, EximFlow will: (a) use it only to carry out the mandate, and not keep it after the mandate ends except as section 12 allows; (b) notify the Customer's person in charge of the protection of personal information without delay of any violation or attempted violation of the confidentiality of that data; (c) allow the Customer to verify compliance as section 13 describes; and (d) give the Customer the information it needs for the privacy impact assessment the Quebec Act requires before personal information is communicated outside Quebec.
+
+### 3.8 Australia
+
+For processing subject to the Privacy Act 1988 (Cth):
+
+1. EximFlow will handle Customer Personal Data consistently with the Australian Privacy Principles (other than APP 1), so that the Customer meets APP 8.1 when it discloses the data to EximFlow outside Australia.
+2. EximFlow will help the Customer assess a suspected eligible data breach within the 30 days the Act allows.
+3. On request, EximFlow will give the Customer the information it needs about EximFlow's AI features for the disclosures about automated decisions it must make under APP 1.7 to 1.9.

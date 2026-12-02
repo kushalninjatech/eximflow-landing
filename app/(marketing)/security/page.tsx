@@ -164,14 +164,22 @@ export default function SecurityPage() {
                     <p className="mt-3 text-[1.0625rem] leading-relaxed text-ink/75">
                       <Marked text={p.disclosure.body} />
                     </p>
-                    <p className="mt-5 flex flex-wrap items-center gap-2">
+                    <p className="mt-3 text-[1.0625rem] leading-relaxed text-ink/75">
+                      <span className="font-semibold text-ink">{p.disclosure.safeHarbourTitle}.</span> {p.disclosure.safeHarbour}
+                    </p>
+                    <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <a
                         href={`mailto:${p.disclosure.email}`}
                         className="font-mono text-[0.9375rem] text-ink underline decoration-ink/30 underline-offset-[5px] hover:decoration-ink"
                       >
                         {p.disclosure.email}
                       </a>
-                      <Marked text={p.disclosure.emailNote} />
+                      <a
+                        href={p.disclosure.securityTxt.href}
+                        className="font-mono text-[0.9375rem] text-ink underline decoration-ink/30 underline-offset-[5px] hover:decoration-ink"
+                      >
+                        {p.disclosure.securityTxt.label}
+                      </a>
                     </p>
                   </section>
                 </div>

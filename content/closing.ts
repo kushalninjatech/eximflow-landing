@@ -44,6 +44,7 @@ export const footer = {
         { label: "Terms", href: "/terms" },
         { label: "DPA", href: "/dpa" },
         { label: "Sub-processors", href: "/sub-processors" },
+        { label: "Legal centre", href: "/legal" },
       ],
     },
   ],
@@ -56,8 +57,3 @@ export const footer = {
   rights: "All rights reserved.",
 } as const;
 
-/** Legal page chrome (side nav label + note). */
-export const legal = {
-  navLabel: "Legal",
-  note: "Drafts pending legal review. Questions about these documents: hello@eximflow.online.",
-} as const;

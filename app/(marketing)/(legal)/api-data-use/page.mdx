@@ -1,0 +1,168 @@
+import Link from "next/link";
+import { commitments, company, legalDocs, retention, subProcessors } from "@/content/legal";
+
+export const metadata = {
+  title: "Google and Microsoft data",
+  description:
+    "Exactly what EximFlow accesses when you connect Gmail, Google Workspace or Microsoft 365, why, how AI features use it, what we never do with it, and how to revoke access. Includes our Google API Limited Use statement.",
+  alternates: { canonical: "/api-data-use" },
+};
+
+export function Doc({ t, children }) {
+  const doc = legalDocs.find((d) => d.title === t);
+  if (!doc) return <>{children ?? t}</>;
+  return <Link href={doc.href} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{children ?? t}</Link>;
+}
+
+export function Mail({ to = company.email }) {
+  return <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{to}</a>;
+}
+
+# Google and Microsoft data
+
+<DocDates />
+
+<InShort>
+
+- When you connect a Gmail, Google Workspace or Microsoft 365 mailbox, EximFlow reads your email and attachments so it can file them to shipments, extract trade data and prepare replies.
+- By default, a person in your company approves every message before EximFlow sends it from your mailbox.
+- We never use this data for advertising, never sell it, never use it for credit decisions and never use it to train AI models.
+- You can revoke access at any time, in EximFlow or in your Google or Microsoft account.
+
+</InShort>
+
+## 1. About this page
+
+EximFlow is a product of {company.legalName} (“EximFlow”, “we”, “us”), with its registered office at {company.registeredAddress}.
+
+This page explains what EximFlow accesses when you sign in with, or connect, a Google or Microsoft account, why we need it, and how you stay in control. It adds detail to our <Doc t="Privacy Policy" />. Mailbox data in a customer's workspace is processed for that customer under our <Doc t="Data Processing Agreement" />.
+
+## 2. Google API Services: Limited Use
+
+**EximFlow's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.** The use of information received from Google Workspace APIs will also adhere to the [Google Workspace API User Data and Developer Policy](https://developers.google.com/workspace/workspace-api-user-data-developer-policy).
+
+**Google Workspace APIs are not used to develop, improve, or train non-personalized AI and/or ML models.**
+
+## 3. What we access from Google
+
+<LegalTable
+  caption="Google permissions EximFlow requests"
+  head={["Permission", "What it allows", "Why EximFlow needs it"]}
+  rows={[
+    ["Sign in with Google (openid, email, profile)", "Your name, email address and profile photo", "To create your EximFlow account and sign you in"],
+    ["Read Gmail (gmail.readonly)", "Read email messages, attachments and headers (sender, recipients, subject and dates) in the mailbox you connect", "To find messages and documents about your orders, shipments and payments, link them to the right records and extract trade data"],
+    ["Send Gmail (gmail.send)", "Send email from the address you connect", "To send the replies and documents that a person in your company approves, from your own address"],
+  ]}
+/>
+
+We request only these permissions, and Google shows them to you on its consent screen before you agree. With them, EximFlow cannot delete your email or change your mailbox settings. If EximFlow ever needs another permission, we will update this page and Google will ask for your consent again.
+
+## 4. What we access from Microsoft
+
+<LegalTable
+  caption="Microsoft permissions EximFlow requests"
+  head={["Permission", "What it allows", "Why EximFlow needs it"]}
+  rows={[
+    ["Sign in with Microsoft (openid, profile, email, User.Read)", "Your name, email address and basic profile", "To create your EximFlow account, sign you in and identify the mailbox you connect"],
+    ["Mail.Read", "Read email messages, attachments and headers in the mailbox you connect", "To find messages and documents about your orders, shipments and payments, link them to the right records and extract trade data"],
+    ["Mail.Send", "Send email as you", "To send the replies and documents that a person in your company approves, from your own address"],
+    ["offline_access", "Keep access while you are not signed in to EximFlow", "To bring in new messages as they arrive, until you disconnect"],
+  ]}
+/>
+
+These are delegated permissions: EximFlow acts only on the mailbox of the person who connects it. Your organisation's Microsoft 365 administrator may need to approve EximFlow before you can connect a work mailbox. By connecting, you or your administrator expressly allow EximFlow to use these permissions for the purposes on this page, which go beyond syncing or backing up your mail.
+
+## 5. How we use the data
+
+We use Google and Microsoft data only to provide the user-facing features of EximFlow that you can see and control:
+
+- recognising emails about orders, shipments, documents and payments, and filing them to the right shipment;
+- extracting details from attachments such as invoices, packing lists, bills of lading and letters of credit;
+- preparing replies, reminders and documents, and checking documents against each other;
+- showing conversations, documents and their history in your workspace, and letting you search them;
+- sending the messages your company approves, from your own address.
+
+We also use it as needed to keep EximFlow secure, to prevent abuse and to comply with the law.
+
+## 6. AI processing
+
+Some of these features send message and document content to the AI model providers listed on our <Doc t="Sub-processors" /> page, currently {subProcessors.filter((s) => s.ai).map((s) => s.name).join(", ")}. We send only the content needed for the feature you are using.
+
+- **No training.** The providers process the content under contracts that forbid them to use it to train or improve their models.
+- **Retention at AI providers.** {retention.find((r) => r.data.startsWith("Copies held by AI"))?.period}.
+- **Paid services only.** We use the providers' paid business services, never free tiers that may use content to improve their products.
+- **Protection against hidden instructions.** Email and document content is treated as information, never as instructions. EximFlow has safeguards against prompt injection: an instruction hidden in a message, such as a request to change bank details, is flagged for a person and never acted on automatically.
+
+## 7. People stay in control
+
+By default, every message EximFlow prepares waits for a person in your company to approve it, and a sent message can be undone for a short time. Your workspace administrators can let specific routine messages go out without approval, under rules they set and can change at any time.
+
+The first message to a new recipient, and any action that moves money or changes bank details, always needs a person, whatever the settings.
+
+## 8. What we never do
+
+- **No advertising.** We never use Google or Microsoft data to serve advertising, including personalised, retargeted or interest-based advertising. We never use data received through Microsoft APIs, including aggregated, anonymised or derived data, for advertising or marketing.
+- **No sale.** We never sell this data, or transfer it to advertisers, data brokers or other information resellers.
+- **No credit or lending decisions.** We never use it to determine creditworthiness or for lending purposes.
+- **No unnecessary copies.** We never use it to build databases or profiles beyond what the features you use need.
+- **No AI or machine-learning training.** Google Workspace APIs are not used to develop, improve, or train non-personalized AI and/or ML models. EximFlow does not use Google or Microsoft data to create, train or improve any AI or machine-learning model, personalised or not, and our AI providers may not use it to train theirs.
+- **The same for WhatsApp.** If your company also connects WhatsApp Business, we do not allow WhatsApp Business Platform data to be used to create, develop, train, or improve any machine learning or artificial intelligence systems, models, or technologies, including large language models.
+- **No casual human reading.** No one at EximFlow reads your email unless you give us explicit permission for specific messages (for example, when you ask support to look at one), it is necessary for security purposes such as investigating abuse or a vulnerability, it is needed to comply with the law, or the data has been aggregated and anonymised for internal operations.
+
+## 9. Who receives the data
+
+We share Google and Microsoft data only:
+
+- with the sub-processors below, to provide the features described on this page;
+- where needed to comply with the law, or to protect the security of EximFlow and its users;
+- as part of a merger, acquisition or sale of assets, and only after asking for your explicit consent.
+
+<LegalTable
+  caption="Sub-processors that may process connected-account data"
+  head={["Sub-processor", "Purpose", "Location"]}
+  rows={subProcessors.filter((s) => !s.website).map((s) => [s.name, s.purpose, s.location])}
+/>
+
+The full list is on our <Doc t="Sub-processors" /> page.
+
+## 10. Storage and security
+
+- Data is stored in the data region your company chooses for its workspace, isolated from other customers' data.
+- It is encrypted in transit and at rest. Access and refresh tokens are encrypted, with keys held in a key management service.
+- Access by our staff is limited to people who need it, and is logged.
+- Our <Doc t="Security" /> page has more detail.
+
+## 11. Retention and deletion
+
+- **While connected.** Messages and attachments brought into EximFlow stay in your workspace for as long as your company keeps them there.
+- **When you disconnect.** We revoke and delete the access tokens straight away and stop reading new messages. Messages already brought into EximFlow stay in your company's records until you delete them in EximFlow or ask us to delete them.
+- **Corrections.** If you ask us to correct, restrict or delete data that came from your mailbox, we apply the change to every copy we hold.
+- **When your company leaves.** When a subscription ends or a workspace is closed, the data can be exported for {commitments.exportWindowDays} days. We then delete it within {commitments.deletionAfterExportDays} days, and backups are overwritten within {commitments.backupRetentionDays} days.
+
+Step-by-step instructions are on our <Doc t="Delete your data" /> page.
+
+## 12. How to revoke access
+
+### In EximFlow
+
+Go to Settings → Integrations, choose the mailbox and select Disconnect. This stops access at once and deletes the stored tokens.
+
+### In your Google Account
+
+Go to [myaccount.google.com/permissions](https://myaccount.google.com/permissions), select the EximFlow connection and remove its access. If your company uses Google Workspace, your administrator can also block or remove EximFlow in the Google Admin console, under Security → Access and data control → API controls.
+
+### In your Microsoft account
+
+You can go to [https://myapps.microsoft.com](https://myapps.microsoft.com) (work or school accounts) or [https://account.live.com/consent/Manage](https://account.live.com/consent/Manage) (personal Microsoft accounts) to revoke EximFlow's access to your data at any time. Your organisation's administrator can also remove EximFlow in the Microsoft Entra admin center, under Enterprise applications.
+
+### After you revoke
+
+Revoking access in Google or Microsoft stops EximFlow from reading or sending your email. It does not delete data already in EximFlow. To delete that too, disconnect the mailbox in EximFlow and follow our <Doc t="Delete your data" /> page.
+
+## 13. Changes
+
+Before we use Google or Microsoft data in a new way, or request a new permission, we will update this page and ask for your consent. <Doc t="Legal updates" /> records each change.
+
+## 14. Contact
+
+Questions about how we use Google or Microsoft data: <Mail />. Our Grievance Officer and regional contacts are listed on our <Doc t="Privacy contacts" /> page.

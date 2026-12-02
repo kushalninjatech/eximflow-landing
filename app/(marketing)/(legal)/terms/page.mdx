@@ -1,75 +1,531 @@
+import { company, commitments } from "@/content/legal";
+
 export const metadata = {
-  title: "Terms of service",
-  description: "The terms that govern use of the EximFlow website and service.",
+  title: "Terms of Service",
+  description:
+    "The agreement between your organisation and EximFlow: accounts, approvals, AI features, connected platforms, fees, liability, data export and governing law.",
   alternates: { canonical: "/terms" },
 };
 
-# Terms of service
+export const Mail = ({ to = company.email }) => (
+  <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+    {to}
+  </a>
+);
 
-Effective date: [LEGAL REVIEW] · Last updated: [LEGAL REVIEW]
+# Terms of Service
 
-> **Draft for [LEGAL REVIEW].** These terms are a working draft and must be reviewed by counsel before publication. An order form or master agreement signed with a customer takes precedence over these terms.
+<DocDates />
 
-## 1. Agreement
+<InShort>
 
-These terms are an agreement between [LEGAL REVIEW: legal entity] ("EximFlow", "we") and the company that signs up for the service ("Customer", "you"). By using EximFlow you confirm that you are authorised to accept them for your company.
+- EximFlow is a service for businesses. You accept these terms for your organisation, and your organisation is responsible for its users.
+- EximFlow prepares work and your people decide. Nothing is sent until a user approves it, and your organisation is responsible for what it sends.
+- Your data and everything EximFlow produces for you belong to you. We never use your content to train AI models.
+- Subscriptions renew until you cancel, and cancelling is as easy as signing up. Each side's liability is capped at the fees paid in the previous 12 months, with listed exceptions.
+- Indian law governs these terms. Disputes are heard in {company.venueCity}.
 
-## 2. Accounts
+This summary is for convenience and is not part of the terms.
 
-You are responsible for your users, their login credentials and the approval rules you configure. Tell us promptly at [hello@eximflow.online](mailto:hello@eximflow.online) if you suspect unauthorised access.
+</InShort>
 
-## 3. The service, and your approvals
+## 1. About these terms
 
-EximFlow reads your business email, WhatsApp Business messages and documents, drafts and checks export documents and messages, tracks shipments and prepares follow-ups. It acts only within the rules you set.
+### 1.1 Who the agreement is between
 
-- Outgoing messages and filings are sent only when you approve them, or when you have explicitly allowed that kind of action.
-- You remain responsible for the accuracy of documents you approve, file or send, including shipping bills, invoices, certificates and incentive claims.
-- EximFlow does not provide legal, customs, tax or financial advice.
+These terms are between your organisation ("Customer", "you") and {company.legalName} ("EximFlow", "we", "us"), a company registered in India (CIN {company.cin}) with its registered office at {company.registeredAddress}. They govern your use of the EximFlow service, its applications and related support (the "Service").
 
-## 4. Your data
+### 1.2 Accepting these terms
 
-You own your data. You grant us a limited right to process it only to provide and support the service, as set out in the [Data Processing Agreement](/dpa). We do not use your documents or messages to train shared AI models.
+You accept these terms when you click to accept them, sign an order form that refers to them, or use the Service. The person who accepts confirms that they have authority to bind the organisation named on the account. If you do not have that authority, do not accept these terms or use the Service.
 
-## 5. Acceptable use
+### 1.3 Business use only
 
-You will not use EximFlow to break any law (including export control, sanctions and anti-money-laundering laws), to send spam, to infringe others' rights, or to attempt to access other customers' data or disrupt the service.
+EximFlow is offered only to businesses and other organisations, for their business purposes. It is not offered for personal, family or household use. Every user must be at least 18 years old.
 
-## 6. Third-party services
+### 1.4 Documents that make up the agreement
 
-EximFlow connects to services such as Gmail, Outlook, WhatsApp Business, Tally and carrier websites at your request. Your use of those services is governed by their own terms, and we are not responsible for their availability.
+The following documents form part of your agreement with us (together, the "Agreement"):
 
-## 7. Fees and payment
+- these Terms of Service;
+- the [AI Addendum](/ai);
+- the [Data Processing Agreement](/dpa) ("DPA");
+- the [Acceptable Use Policy](/acceptable-use);
+- the [Messaging terms](/messaging-terms);
+- the [Refunds and cancellation policy](/refund-policy); and
+- any order form or online checkout that sets out your plan ("Order Form").
 
-Fees are set out in your order form ([PRICE]). Fees are exclusive of applicable taxes such as GST or VAT. Invoices are payable within [LEGAL REVIEW] days.
+If documents conflict, they apply in this order: (a) an Order Form signed by both parties, for the specific points it changes; (b) the DPA, for the processing of personal data; (c) the AI Addendum, for AI Features; (d) these Terms of Service; (e) the other policies listed above. Terms printed on your purchase orders or supplier forms do not apply, even if we accept the order.
 
-## 8. Term and termination
+### 1.5 Electronic agreement
 
-Subscriptions renew for the same period unless either party gives notice before renewal. Either party may terminate for material breach not cured within [LEGAL REVIEW] days of notice. On termination you may export your data for [LEGAL REVIEW] days, after which we delete it.
+The Agreement is formed electronically and is valid under section 10A of the Information Technology Act, 2000. No physical signature is needed.
 
-## 9. Confidentiality
+## 2. Definitions
 
-Each party will protect the other's confidential information with reasonable care and use it only to perform under these terms.
+- **AI Features** means features of the Service that use AI models to read, classify, extract, summarise, compose or suggest content.
+- **Authorised User** means an individual you allow to use the Service under your account, such as your employees, contractors or representatives.
+- **Autonomy Setting** means a setting with which your administrator allows a defined type of action, for defined recipients, to proceed without approval of each individual item.
+- **Connected Account** means an email, messaging, accounting or other third-party account you link to the Service, such as Gmail, Microsoft 365, WhatsApp Business or Tally.
+- **Customer Data** means all data that you or your Authorised Users submit to the Service or that the Service receives from your Connected Accounts, including messages, documents, contacts and records, together with all Outputs.
+- **Desk** means a part of the Service focused on one area of work, such as documents, shipments or payments, that uses AI Features to prepare work for your review.
+- **Output** means content the Service produces for you, including prepared messages and documents, extracted data, summaries, alerts and suggestions.
+- **Third-Party Service** means any product or service not provided by us, including Connected Accounts, payment processors and AI model providers' platforms.
+- **Workspace** means your organisation's environment within the Service.
 
-## 10. Warranties and disclaimers
+## 3. The Service
 
-We will provide the service with reasonable skill and care. Except as stated here, the service is provided "as is", and AI-generated drafts may contain errors, which is why approval rules exist. [LEGAL REVIEW]
+### 3.1 Your right to use the Service
 
-## 11. Limitation of liability
+Subject to the Agreement and payment of fees, we grant you a non-exclusive, non-transferable right, during your subscription term, for your Authorised Users to use the Service for your internal business operations.
 
-[LEGAL REVIEW: liability cap, for example fees paid in the 12 months before the claim, and exclusion of indirect and consequential loss.]
+### 3.2 What the Service does
 
-## 12. Indemnity
+EximFlow is a back office for exporters and importers. It reads the email and WhatsApp Business messages you connect, extracts data from trade documents, prepares replies and documents, and tracks shipments, cut-offs and payments. Desks prepare work; your Authorised Users review and approve it, as set out in Section 6.
 
-[LEGAL REVIEW]
+### 3.3 Data region
 
-## 13. Governing law and disputes
+Where the Service offers a choice of data region, we store Customer Data at rest in the region you choose. Some processing, such as AI processing and support access, may take place in other countries. The locations are listed on our [Sub-processors](/sub-processors) page and covered by the DPA.
 
-These terms are governed by the laws of India. Courts at [LEGAL REVIEW: Mumbai] have exclusive jurisdiction, subject to any arbitration clause agreed in your order form.
+### 3.4 Changes to the Service
 
-## 14. Changes
+We improve the Service over time and may add, change or remove features. We will not materially reduce the core functionality of a paid subscription during its current term. If we do, you may terminate the affected subscription and receive a pro-rata refund of prepaid fees for the unused period.
 
-We may update these terms with at least [LEGAL REVIEW] days' notice for material changes. Continued use after that date means you accept the updated terms.
+### 3.5 Preview features
 
-## 15. Contact
+We may offer features labelled as beta, preview or early access. They are optional, provided "as is", may change or be withdrawn at any time, and are not covered by the warranty in Section 15.2 or any service-level commitment.
 
-[hello@eximflow.online](mailto:hello@eximflow.online)
+### 3.6 Support
+
+We provide support by email at <Mail />. Your Order Form may describe additional support.
+
+### 3.7 What EximFlow is not
+
+EximFlow is software. It does not provide legal, customs, tax, trade-compliance, banking or financial advice. We are not a customs broker, freight forwarder, carrier, bank or payment service, and we are not a party to your contracts with buyers, suppliers, carriers, banks or anyone else.
+
+## 4. Accounts and users
+
+### 4.1 Administrators
+
+You will appoint at least one administrator. Administrators control who can use your Workspace, their permissions, Connected Accounts and Autonomy Settings.
+
+### 4.2 Responsibility for Authorised Users
+
+You are responsible for your Authorised Users and for everything done under your account, as if done by you. You will make sure your Authorised Users comply with the Agreement.
+
+### 4.3 Sign-in security
+
+Each Authorised User must have their own login, keep it confidential and not share it. We recommend multi-factor authentication for every user and for every Connected Account. Tell us promptly at <Mail /> if you suspect unauthorised access to your account.
+
+### 4.4 Accurate information
+
+You will give us accurate organisation, contact and billing details and keep them up to date. We may ask you to verify your organisation's identity, and we may decline or suspend an account we cannot verify.
+
+## 5. Your responsibilities
+
+### 5.1 Lawful basis and notices
+
+You are responsible for Customer Data and for having every right, permission and lawful basis needed to give it to us and to have us process it. This includes personal data about your counterparties, such as buyers, suppliers, freight forwarders, customs brokers, banks, inspection agencies and their staff.
+
+You will give the people whose data you process through EximFlow any notice the law requires. Examples include notices under Article 14 of the GDPR and notices under India's Digital Personal Data Protection Act, 2023. For Customer Data, you are the controller (Data Fiduciary) and we act as your processor (Data Processor), as set out in the DPA.
+
+### 5.2 Messaging consent
+
+When you send messages through EximFlow, you are the sender. You must follow the [Messaging terms](/messaging-terms), including:
+
+- **WhatsApp:** collect opt-in that names your business before you message anyone, honour every opt-out, use approved message templates outside the 24-hour customer service window, and follow the WhatsApp Business Messaging Policy and Commerce Policy;
+- **SMS:** where you send SMS through the Service, complete any sender registration the law requires, such as DLT registration of your entity, headers and templates in India, and collect the consent that applies;
+- **Email:** comply with anti-spam laws and do not send unsolicited bulk email.
+
+### 5.3 Your settings and master data
+
+You are responsible for the accuracy of the information and settings you configure, including your company details, bank details, HS codes, Incoterms, price lists, contacts, approval rules and Autonomy Settings.
+
+### 5.4 Trade compliance
+
+You are responsible for complying with the export, import, customs, sanctions, export control, foreign exchange, tax and other laws that apply to your business and your shipments. You are responsible for every filing, declaration and document made in your name.
+
+### 5.5 Acceptable use
+
+You will follow the [Acceptable Use Policy](/acceptable-use).
+
+## 6. Human approval and what leaves your company
+
+### 6.1 Nothing is sent without approval
+
+The Service prepares work. Nothing leaves your Workspace, whether an email, a WhatsApp message, a document, a filing or an instruction to a third party, until an Authorised User approves it. Approval is given either for the individual item or in advance through an Autonomy Setting your administrator has turned on. By default, every outgoing action needs individual approval.
+
+### 6.2 Autonomy Settings
+
+Your administrator may allow defined types of action to proceed for defined recipients without approval of each item. An Autonomy Setting is your instruction, given in advance, and actions taken under it are treated as approved by you. Administrators can change or switch off an Autonomy Setting at any time. The change applies to every action that has not yet been sent.
+
+### 6.3 Actions that always need individual approval
+
+Whatever your settings, the following are never automatic. Each one needs an Authorised User to approve that specific item:
+
+- any payment, any other movement of money, or any instruction to pay;
+- any change to bank or payment details, whether yours or a counterparty's;
+- any filing or submission to a government authority, customs or other regulator;
+- the first message to a recipient your Workspace has not contacted through EximFlow before.
+
+### 6.4 Undo window
+
+After an item is approved, the Service holds it for a short undo window, shown in the product, during which an Authorised User can cancel it. Once an item has left the Service, we cannot recall it.
+
+### 6.5 Your responsibility for what is sent
+
+Approval, whether individual or through an Autonomy Setting, is your organisation's act. You are responsible for the content of everything sent from your Workspace, for its recipients and for any commitment it makes, including prices, quantities, delivery dates, payment terms, bank details and declarations. Review Outputs before you approve them, and check facts, figures and documents against your own records.
+
+### 6.6 Filings and regulated documents
+
+Where the Service prepares data or documents for shipping bills, bills of entry, certificates of origin, letter of credit presentations, export incentive claims, e-invoices or other regulated documents, it assists your staff. You remain responsible for checking them and for anything you file or present. We are not liable for penalties, discrepancies, rejected claims, demurrage, detention or delay arising from documents or data you approved, except to the extent caused by our breach of the Agreement.
+
+## 7. Payment fraud and bank-detail changes
+
+Fraudsters often target exporters and importers by impersonating a buyer, supplier, forwarder or bank and asking for payment to new bank details. This is known as business email compromise. EximFlow highlights messages and documents that change bank or payment details, and it never applies such a change automatically. It cannot detect every fraud, and it cannot confirm that a request is genuine.
+
+- Before you pay, or approve a change of bank details, confirm the new details through a channel you already trust, such as a phone number you hold on file. Never use contact details given in the message that asks for the change.
+- Do not rely on EximFlow alone to confirm who sent a message or whether a document is authentic.
+- We will never ask you for your password or for a one-time code. If you receive a message that claims to be from EximFlow and asks for payment to new bank details, contact us at <Mail /> before acting.
+
+We are not liable for payments you make or approve to fraudulent accounts, except to the extent caused by our breach of our security obligations under the Agreement.
+
+## 8. AI Features
+
+### 8.1 The AI Addendum
+
+The [AI Addendum](/ai) forms part of these terms. It explains how AI Features work and prevails over these terms for AI Features.
+
+### 8.2 No training on your data
+
+We do not use Customer Data to train or improve any AI model, and our AI model providers are contractually prohibited from doing so. This applies to every plan and does not depend on any setting.
+
+### 8.3 Check AI Outputs
+
+AI Outputs can be wrong, incomplete or out of date. Factual assertions in Outputs should not be relied upon without independently checking their accuracy. You must make sure your Authorised Users know this.
+
+### 8.4 AI model providers
+
+Our AI model providers process Customer Data as our sub-processors. They are listed on the [Sub-processors](/sub-processors) page.
+
+## 9. Connected Accounts and third-party services
+
+### 9.1 Your choice, their terms
+
+You choose which Connected Accounts to link. Your use of each Third-Party Service is governed by your own agreement with its provider, and you must comply with those terms. We are not responsible for Third-Party Services, their availability or their changes.
+
+A provider may change, restrict or withdraw access to its platform. That can limit or stop features of the Service that depend on it. We will tell you promptly. If a core feature becomes permanently unavailable for this reason, you may terminate the affected subscription and receive a pro-rata refund of prepaid fees for the unused period.
+
+### 9.2 Your authorisation to access Connected Accounts
+
+You expressly and specifically authorise us to access the Connected Accounts you link and, to provide the Service, to read, retrieve, store, organise and analyse their content and to send messages and documents from them once approved under Section 6. This authorisation goes beyond syncing or backup. It covers only what is needed to provide the Service, and it ends when you disconnect the account.
+
+### 9.3 Google
+
+Our use and transfer to any other app of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. Our [Google and Microsoft data](/api-data-use) page gives details.
+
+### 9.4 Microsoft
+
+Microsoft Corporation and its affiliates ("Microsoft") are not parties to the Agreement. To the fullest extent permitted by law, Microsoft and its suppliers disclaim all warranties, express or implied, in connection with your use of Microsoft services and APIs through EximFlow, and disclaim all liability for any damages, whether direct, indirect, incidental, special or consequential, arising from that use. Microsoft does not provide support for EximFlow. You can revoke EximFlow's access to a Microsoft account at any time at [myapps.microsoft.com](https://myapps.microsoft.com) (work or school accounts) or [account.live.com/consent/Manage](https://account.live.com/consent/Manage) (personal accounts).
+
+### 9.5 WhatsApp Business
+
+You connect your own WhatsApp Business account, accept Meta's terms for the WhatsApp Business Platform, and are the business that Meta's terms refer to. We act as your technology provider. We process your WhatsApp data only on your direction and to provide the Service, and we keep it separate from other customers' data.
+
+You must comply with Meta's WhatsApp Business terms, the WhatsApp Business Messaging Policy and the WhatsApp Commerce Policy. Meta's restrictions on WhatsApp data also apply to you:
+
+- you must not use, or allow anyone to use, WhatsApp data obtained through EximFlow to create, develop, train or improve any AI or machine learning model, except as Meta's terms expressly allow;
+- you must not sell, license or share that data, including in anonymous, aggregate or derived form, except as Meta's terms allow.
+
+Meta may charge for messages, and those charges are payable as described in your plan or directly to Meta. Meta may limit or suspend a phone number, template or account under its own policies. We are not responsible for those decisions.
+
+### 9.6 Other services
+
+Other services you connect or reach through EximFlow, such as Tally, carrier, port and customs portals, and banking platforms, are governed by their providers' terms. Data you send to those services is handled under those terms.
+
+### 9.7 Payment processors
+
+Payments are processed by third-party payment processors, such as Razorpay and Stripe, under their own terms. We do not store full card numbers.
+
+## 10. Fees, billing and taxes
+
+### 10.1 Fees
+
+Fees are those shown at checkout or in your Order Form for the plan you choose. Unless stated otherwise, fees are charged in advance for each subscription term and are based on the plan purchased, not on actual use. Usage-based charges apply only where your plan states them.
+
+### 10.2 Automatic renewal
+
+Subscriptions renew automatically for the same length of term unless cancelled before the renewal date. For annual plans, we email your administrators a reminder before renewal. You can cancel at any time from your billing settings, as described in the [Refunds and cancellation policy](/refund-policy).
+
+### 10.3 Payment methods and e-mandates
+
+You authorise us and our payment processors to charge your payment method on file at the start of each term. For recurring payments by Indian cards or UPI, the Reserve Bank of India's e-mandate rules apply:
+
+- you authenticate the mandate with an additional factor when you set it up;
+- your bank, card issuer or UPI app sends you a pre-debit notification at least 24 hours before each charge;
+- a charge above the limit RBI sets for recurring debits without further authentication needs your approval each time;
+- you can view, change or cancel the mandate at any time through your bank, card issuer or UPI app, or by cancelling your subscription in EximFlow.
+
+### 10.4 Invoices
+
+Where you pay by invoice, invoices are payable within 30 days of the invoice date, in the currency stated on the invoice, unless your Order Form says otherwise.
+
+### 10.5 Taxes
+
+Fees do not include taxes.
+
+- **Customers in India:** we charge GST at the applicable rate. Give us your GSTIN so that you can claim input tax credit.
+- **Customers outside India:** where our supply qualifies as an export of services under Indian GST law, we do not charge Indian GST. You are responsible for any taxes that apply in your country, such as VAT or GST under the reverse-charge mechanism.
+- **Withholding tax:** if the law requires you to withhold tax from a payment to us, you may do so, provided you pay the withheld amount to the tax authority on time and give us the withholding certificate (in India, Form 16A) promptly so we can claim credit. If you do not, you will pay us the amount withheld. For customers outside India, we will provide a tax residency certificate on request so you can apply any reduced treaty rate.
+
+### 10.6 Late payment and billing disputes
+
+If an undisputed amount is overdue, we will remind you. If it remains unpaid 14 days after that reminder, we may suspend the Service under Section 11. If you dispute a charge in good faith, tell us within 30 days of the invoice or charge date. We will work with you to resolve it, and you will pay any undisputed part when due.
+
+### 10.7 Price changes
+
+We may change fees for future terms. We will tell you at least {commitments.termsChangeNoticeDays} days before the renewal at which a new price applies. Prices do not change during a paid term. If you do not agree to a new price, you can cancel before the renewal.
+
+### 10.8 Refunds
+
+Refunds are governed by the [Refunds and cancellation policy](/refund-policy). Except as stated there or in these terms, fees are non-refundable.
+
+## 11. Suspension
+
+### 11.1 When we may suspend
+
+We may suspend all or part of the Service if:
+
+- an undisputed amount remains overdue after the notice described in Section 10.6;
+- your use poses a security risk to the Service or to others, or your account appears to be compromised;
+- you materially breach the Acceptable Use Policy or the Messaging terms;
+- the law, a court or a regulator requires it, or a platform provider such as Meta, Google or Microsoft requires us to restrict access to its platform; or
+- continuing would breach applicable sanctions or export control law.
+
+### 11.2 How we suspend
+
+We limit any suspension to what is needed. We give notice in advance where reasonably possible, and otherwise as soon as possible afterwards. We restore the Service promptly once the cause is resolved. Suspension does not delete Customer Data. Where suspension results from your breach, fees continue to apply during the suspension.
+
+## 12. Intellectual property
+
+### 12.1 Your data and Outputs
+
+As between you and us, you own Customer Data, including Outputs. We claim no ownership of them. Outputs produced for you may be similar to outputs produced for other customers, and similar outputs produced for others do not belong to you.
+
+### 12.2 Licence to provide the Service
+
+You grant us a worldwide, non-exclusive, royalty-free licence to host, copy, process, transmit and display Customer Data only as needed to provide, secure and support the Service, to prevent abuse, to comply with the law, and as described in the DPA. This licence does not permit us to train AI models on Customer Data. It ends when Customer Data is deleted under Section 19.
+
+### 12.3 Our intellectual property
+
+We and our licensors own the Service, including its software, AI instructions and configurations, templates, workflows, documentation and improvements. The Agreement grants you no rights other than those it expressly states.
+
+### 12.4 Usage data
+
+We collect technical and usage information about how the Service is used, such as feature use, performance and errors. We use it to operate, secure and improve the Service. Where we use it beyond operating your account, we use it only in aggregated or de-identified form that does not identify you or your users and does not contain the content of Customer Data.
+
+### 12.5 Feedback
+
+If you send us suggestions or feedback, we may use them freely without obligation to you. We will not identify you as their source without your consent.
+
+### 12.6 Restrictions
+
+You will not, and will not allow anyone to:
+
+- copy, modify or create derivative works of the Service;
+- reverse engineer, decompile or disassemble the Service, except to the extent the law allows despite this restriction;
+- resell, sublicense or make the Service available to anyone other than your Authorised Users;
+- circumvent usage limits, security measures or access controls; or
+- use the Service to build a competing product.
+
+## 13. Confidentiality
+
+### 13.1 What is confidential
+
+"Confidential Information" means non-public information that one party discloses to the other and that is marked confidential or should reasonably be understood to be confidential. Your Confidential Information includes Customer Data. Ours includes non-public information about the Service, its security and our pricing. Information is not confidential if it is or becomes public without breach of the Agreement, was known to the recipient before disclosure, is developed independently, or is lawfully received from someone else without a duty of confidence.
+
+### 13.2 How it is protected
+
+The recipient will use Confidential Information only to perform the Agreement or exercise its rights under it. It will disclose Confidential Information only to its employees, contractors, professional advisers and sub-processors who need to know it and are bound by duties at least as protective as these. It will protect Confidential Information with at least reasonable care.
+
+### 13.3 Disclosure required by law
+
+If the law requires a party to disclose Confidential Information, it will tell the other party first where the law allows, disclose only what is required, and cooperate with reasonable steps to protect the information. Reports we must make to authorities by law, such as incident reports to CERT-In, are not a breach of this section.
+
+### 13.4 How long it lasts
+
+These duties continue for three years after the Agreement ends. For trade secrets and Customer Data, they continue for as long as the information remains confidential or is held by the recipient.
+
+## 14. Data protection and security
+
+### 14.1 The DPA
+
+The [DPA](/dpa) forms part of the Agreement and governs the personal data we process on your behalf. Personal data we process for our own purposes, such as account and billing data, is covered by our [Privacy Policy](/privacy).
+
+### 14.2 Security
+
+We maintain the technical and organisational security measures described in the DPA and on our [Security](/security) page. We will not materially reduce them during your subscription.
+
+### 14.3 Incidents
+
+We will notify you of a personal data breach affecting Customer Data without undue delay, and in any event within {commitments.breachNoticeHours} hours of becoming aware of it, as set out in the DPA.
+
+### 14.4 Access by our staff
+
+Our staff access the content of Customer Data only to provide support you ask for, with your permission; to investigate security incidents or abuse; or where the law requires it.
+
+## 15. Warranties and disclaimers
+
+### 15.1 Mutual warranties
+
+Each party warrants that it has authority to enter into the Agreement and will comply with the laws that apply to it in performing the Agreement.
+
+### 15.2 Our warranty
+
+We warrant that, during your subscription term, the Service will perform materially as described in our documentation. If it does not, tell us and we will use reasonable efforts to fix it. If we cannot fix it within 30 days of your notice, either party may terminate the affected subscription, and we will refund prepaid fees for the unused period. This is your remedy for a breach of this warranty. The warranty does not cover preview features, free use or trials, misuse, or problems caused by Third-Party Services.
+
+### 15.3 Disclaimers
+
+Except as expressly stated in the Agreement, and to the extent permitted by law, the Service and Outputs are provided "as is" and "as available". We disclaim all implied warranties, including warranties of merchantability, fitness for a particular purpose, title and non-infringement, and any warranty that the Service will be uninterrupted or error-free. In particular, we do not warrant:
+
+- that AI Outputs or extracted data are accurate, complete or suitable for your purpose;
+- that use of the Service will ensure compliance with customs, export control, sanctions, tax, banking or other laws, or with the terms of a letter of credit;
+- the availability or behaviour of Third-Party Services, including email and messaging platforms and AI model providers;
+- that any message will be delivered or read; or
+- that the Service will detect fraud.
+
+## 16. Limitation of liability
+
+### 16.1 Liability cap
+
+Except for the claims listed in Section 16.3, each party's total liability arising out of or relating to the Agreement, whether in contract, tort (including negligence) or otherwise, will not exceed the total fees paid and payable by you for the Service in the 12 months before the event giving rise to the liability.
+
+### 16.2 Excluded losses
+
+Except for the claims listed in Section 16.3, neither party is liable for indirect, incidental, special, consequential, exemplary or punitive damages, or for loss of profits, revenue, business, goodwill or anticipated savings, even if it was told they were possible.
+
+### 16.3 Exceptions
+
+The cap in Section 16.1 and the exclusions in Section 16.2 do not apply to:
+
+- your obligation to pay fees;
+- a party's obligations under Section 17 (Indemnities);
+- a party's breach of Section 13 (Confidentiality), other than a security incident affecting Customer Data, which remains subject to Section 16.1;
+- your breach of Section 12.6 (Restrictions) or of the Acceptable Use Policy;
+- fraud, gross negligence or wilful misconduct; or
+- any liability that cannot be limited or excluded by law.
+
+### 16.4 Allocation of risk
+
+The fees reflect this allocation of risk. These limits apply even if a remedy fails of its essential purpose.
+
+## 17. Indemnities
+
+### 17.1 By us
+
+We will defend you against any third-party claim alleging that the Service, as provided by us and used in accordance with the Agreement, infringes that third party's intellectual property rights. We will pay the damages and costs finally awarded against you, or agreed by us in settlement.
+
+This does not apply to claims arising from Customer Data; from Outputs to the extent they reflect content you supplied; from combining the Service with anything we did not provide; from changes not made by us; from Third-Party Services; or from use after we told you to stop.
+
+If the Service is, or we believe it may be, subject to such a claim, we may change it so that it does not infringe, obtain a licence for you to continue using it, or terminate the affected subscription and refund prepaid fees for the unused period. This section states our entire liability for intellectual property infringement claims.
+
+### 17.2 By you
+
+You will defend us against any third-party claim, including a claim by a regulator to the extent the law permits, arising from:
+
+- Customer Data, including a claim that you lacked the rights, consent or lawful basis to provide it;
+- messages, documents or other content sent from your Workspace, whether approved individually or under an Autonomy Setting, and the commitments they make;
+- your breach of the Acceptable Use Policy, the Messaging terms or a Third-Party Service's terms; or
+- your dealings with your buyers, suppliers and other counterparties.
+
+You will pay the damages and costs finally awarded against us, or agreed by you in settlement.
+
+### 17.3 Procedure
+
+The party seeking protection will notify the other promptly. Delay excuses the other party only to the extent it is prejudiced by it. The defending party controls the defence and settlement, but may not settle in a way that admits fault or imposes an obligation on the other party without its consent. The other party will cooperate reasonably, at the defending party's cost, and may take part with its own counsel at its own cost.
+
+## 18. Term and termination
+
+### 18.1 Term
+
+The Agreement starts when you accept it and continues until all your subscriptions have ended. Each subscription runs for the term shown at checkout or in your Order Form and renews under Section 10.2.
+
+### 18.2 Cancelling
+
+You may cancel a subscription at any time. Cancellation takes effect at the end of the current paid term, as described in the [Refunds and cancellation policy](/refund-policy).
+
+### 18.3 Termination for cause
+
+Either party may terminate the Agreement by written notice if the other party:
+
+- materially breaches it and does not cure the breach within 30 days of written notice; or
+- becomes insolvent, enters liquidation, administration or a corporate insolvency resolution process, or makes an arrangement with its creditors.
+
+We may also terminate immediately by written notice if you use the Service in breach of sanctions or export control law, for fraud or for other unlawful trade, or if the law or a platform provider requires it.
+
+### 18.4 Refunds on termination
+
+If you terminate for our breach, we will refund prepaid fees for the unused period. If we terminate for your breach, you remain responsible for fees accrued up to the termination date.
+
+### 18.5 Effect of termination
+
+When the Agreement ends, your right to use the Service ends, and any unpaid fees become due. Each party will return or delete the other's Confidential Information, except that Customer Data is handled under Section 19. Sections 9.4, 12, 13, 15.3, 16, 17, 19, 21 and 22, and any other provision that by its nature should continue, survive termination.
+
+## 19. Data export and deletion
+
+- **During your subscription,** you can export Customer Data at any time using the export tools in the Service, or by asking us.
+- **After your subscription ends,** you have {commitments.exportWindowDays} days to export Customer Data. After that period we delete it from our live systems within {commitments.deletionAfterExportDays} days. Copies in backups are overwritten within {commitments.backupRetentionDays} days.
+- **Records we must keep by law,** such as billing records, security logs required by CERT-In directions and, where it applies, processing logs required under India's DPDP Rules, are kept only for the required period and only for that purpose.
+- **Disconnecting a Connected Account** stops our further access to it, and we revoke and delete the stored access tokens.
+- **Earlier deletion:** you can ask us to delete Customer Data sooner. Our [Delete your data](/data-deletion) page explains how.
+
+## 20. Changes to these terms
+
+We may update these terms. For changes that are material and adverse to you, we will notify your administrators by email and in the product at least {commitments.termsChangeNoticeDays} days before the change takes effect for you. For new customers, changes apply when they are published. Changes required by law, or needed to address a security risk, may take effect sooner, with as much notice as is practicable.
+
+If you object to a material adverse change, you may terminate the affected subscription by notice before the change takes effect, and we will refund prepaid fees for the unused period. Otherwise, the updated terms apply from their effective date. We summarise every change on our [Legal updates](/legal/updates) page. An Order Form signed by both parties can be changed only in writing signed by both parties.
+
+## 21. Governing law and disputes
+
+### 21.1 Governing law
+
+The Agreement is governed by the laws of India, without regard to conflict-of-laws rules.
+
+### 21.2 Resolving disputes informally
+
+Before starting proceedings, a party will give the other written notice of the dispute. Senior representatives of both parties will try in good faith to resolve it within 30 days of that notice.
+
+### 21.3 Customers in India
+
+If you are established in India, the courts at {company.venueCity} have exclusive jurisdiction over any dispute arising out of or relating to the Agreement.
+
+### 21.4 Customers outside India
+
+If you are established outside India, any dispute arising out of or relating to the Agreement, including about its existence, validity or termination, will be finally resolved by arbitration under the Arbitration and Conciliation Act, 1996. The seat and venue of arbitration is {company.venueCity}, India. The tribunal will consist of a sole arbitrator appointed by agreement of the parties or, failing agreement, in accordance with that Act. The arbitration will be conducted in English. The award is final and binding and may be enforced in any court of competent jurisdiction.
+
+### 21.5 Urgent relief
+
+Either party may seek urgent interim relief from a competent court to protect its intellectual property or Confidential Information.
+
+## 22. General
+
+- **Assignment.** Neither party may assign the Agreement without the other's written consent, which will not be unreasonably withheld. Either party may assign it without consent, on notice, to an affiliate or to a successor in a merger, acquisition or sale of substantially all of its relevant business.
+- **Subcontractors.** We may use subcontractors and sub-processors to provide the Service. We remain responsible for their performance under the Agreement.
+- **Force majeure.** Neither party is liable for failure or delay caused by events beyond its reasonable control, such as natural disasters, war, terrorism, civil unrest, government action, epidemics, failures of the internet or telecommunications networks, and outages of third-party platforms or AI model providers that the party did not cause. This does not excuse payment obligations. If such an event prevents performance for more than 30 days, either party may terminate the affected subscription, and we will refund prepaid fees for the unused period.
+- **Notices.** We send notices to your administrators' email addresses or in the product. You send notices to <Mail />. Legal notices may also be sent to our registered office. A notice takes effect when received.
+- **Sanctions and export controls.** Each party will comply with the sanctions and export control laws that apply to it. You confirm that neither you nor any Authorised User is a person targeted by sanctions of the United Nations Security Council or the Government of India or, where they apply to you or to the transaction, of the United States, the European Union or the United Kingdom, and that you will not use or allow use of the Service from a country or territory subject to comprehensive sanctions.
+- **Anti-bribery.** Each party will comply with the Prevention of Corruption Act, 1988 and other anti-bribery laws that apply to it.
+- **Independent parties.** The parties are independent contractors. The Agreement creates no partnership, joint venture or employment relationship.
+- **Publicity.** We will not use your name or logo to identify you as a customer without your consent.
+- **Entire agreement.** The Agreement is the entire agreement between the parties about its subject matter and replaces any earlier agreements or understandings about it.
+- **Severability and waiver.** If a provision is found unenforceable, it is limited to the minimum extent necessary, and the rest of the Agreement remains in effect. A failure to enforce a provision is not a waiver of it.
+- **No third-party rights.** No one other than the parties has rights under the Agreement.
+- **Language.** The Agreement is written in English. If it is translated, the English version prevails.
+
+## 23. Contact and grievances
+
+Questions about these terms: <Mail />.
+
+If you have a grievance about the Service, contact our Grievance Officer, {company.grievanceOfficer.name}, at <Mail to={company.grievanceOfficer.email} />. We acknowledge grievances within {commitments.grievanceAckHours} hours and resolve them within {commitments.grievanceResolveDays} days. Our [Privacy contacts](/privacy-contacts) page lists our other contacts.
+
+Legal notices by post: {company.legalName}, {company.registeredAddress}.

@@ -1,0 +1,223 @@
+import { company, commitments } from "@/content/legal";
+
+export const metadata = {
+  title: "AI Addendum",
+  description:
+    "How AI features work in EximFlow, who processes your data, our commitment never to train AI models on it, human approval, accuracy and prohibited uses.",
+  alternates: { canonical: "/ai" },
+};
+
+export const Mail = ({ to = company.email }) => (
+  <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+    {to}
+  </a>
+);
+
+# AI Addendum
+
+<DocDates />
+
+<InShort>
+
+- EximFlow uses AI to read your messages and documents, pull out the details, and prepare replies, documents and reminders for your team.
+- What you put in and what AI produces are your data. We never use them to train AI models, ours or anyone else's.
+- A person at your company approves what is sent. Payments, bank-detail changes, government filings and first contact with a new recipient are never automatic.
+- AI can be wrong. Check facts, figures and documents before you rely on them.
+- AI features must not be used for prohibited or high-risk purposes, such as scoring individuals' creditworthiness or making hiring decisions.
+
+This summary is for convenience and is not part of the Addendum.
+
+</InShort>
+
+## 1. About this Addendum
+
+This AI Addendum forms part of the [Terms of Service](/terms) between your organisation ("Customer", "you") and {company.legalName} ("EximFlow", "we", "us"), registered office {company.registeredAddress}. It applies to your use of AI Features.
+
+If this Addendum conflicts with the Terms of Service, this Addendum prevails for AI Features. The [Data Processing Agreement](/dpa) ("DPA") prevails on the processing of personal data. Capitalised terms not defined here have the meaning given in the Terms of Service.
+
+## 2. How AI works in EximFlow
+
+This section explains, in plain language, what happens when EximFlow uses AI.
+
+1. **Something arrives.** An email, a WhatsApp message or a document reaches a Connected Account you have linked, or a user uploads a file.
+2. **AI reads it.** EximFlow sends the relevant content, with instructions written by us, to an AI model run by one of our AI Providers. The model works out what the item is, such as a purchase order, a booking confirmation or a payment advice. It extracts details such as parties, quantities, amounts, HS codes, Incoterms, vessel and cut-off dates, and letter of credit terms.
+3. **A Desk prepares the work.** EximFlow matches the details to your shipments and records. The relevant Desk prepares what should happen next, such as a reply, a document, a reminder or a task. It flags anything that looks inconsistent or unusual, such as a changed bank account.
+4. **A person decides.** Your team reviews, edits and approves the work, or rejects it.
+5. **EximFlow sends and records.** After approval and the undo window, EximFlow sends the item from your own Connected Account. It records who approved what, and when.
+
+What AI in EximFlow does not do:
+
+- move money, change bank details, file with a government authority, or contact a new recipient without a person approving that specific item;
+- learn from your data by training a model;
+- share your data or what it learns from your data with other customers.
+
+## 3. Definitions
+
+- **AI Features** means features of the Service that use AI models to read, classify, extract, summarise, compose or suggest content, including the Desks.
+- **AI Provider** means a third party whose AI models we use to provide AI Features.
+- **Input** means any content that is sent to an AI model in order to provide AI Features, including messages, documents, records and user instructions.
+- **Output** means content an AI model returns and that the Service produces from it, including prepared messages and documents, extracted data, summaries, alerts and suggestions.
+
+## 4. Inputs and Outputs are your data
+
+Inputs and Outputs are Customer Data. As between you and us, you own them. We process them only to provide the Service, as set out in the Terms of Service and the DPA. Outputs are not unique: an AI model may produce similar output for other customers, and similar output produced for others does not belong to you.
+
+## 5. AI Providers
+
+### 5.1 Who they are
+
+We use AI models from third-party AI Providers through their business application programming interfaces. Each AI Provider is our sub-processor under the DPA. They are listed, with an AI tag and their processing locations, on our [Sub-processors](/sub-processors) page.
+
+### 5.2 Business terms only
+
+We use AI Providers only under business terms that bind them to process your data on our instructions and prohibit them from training on it. We never send Customer Data to free or consumer versions of AI services.
+
+### 5.3 Changes
+
+We may change AI Providers or models to maintain or improve quality. We give at least {commitments.subprocessorNoticeDays} days' notice of a new sub-processor, with a right to object, as set out in the DPA. A change of model or provider never reduces the commitments in this Addendum.
+
+### 5.4 Where AI processing happens
+
+AI processing may take place outside the data region you choose for storage. The processing location of each AI Provider is stated on the [Sub-processors](/sub-processors) page.
+
+## 6. No training on your data
+
+**We do not use Customer Data, including Inputs and Outputs, to train, retrain, fine-tune or otherwise improve any AI or machine learning model, whether ours, an AI Provider's or anyone else's.** Our contracts with AI Providers prohibit them from using your data to train or improve their models.
+
+This commitment applies to every plan. It does not depend on any setting, and there is nothing to opt out of. It continues after your subscription ends. We will not change this section to permit training on Customer Data.
+
+In particular:
+
+- data obtained through Google Workspace APIs, including Gmail and Google Drive, is not used to develop, improve or train generalised or non-personalised AI or machine learning models;
+- data obtained through the WhatsApp Business Platform is never used to create, develop, train or improve any AI or machine learning model.
+
+**Context within your Workspace.** To prepare new work for you, EximFlow may use your own earlier records, such as past shipments, approved replies and corrections, as context. This context is retrieved at the time of each request. It stays within your Workspace, is never used for another customer, and does not change any model.
+
+**Usage data.** We may count how AI Features are used, such as the number of documents processed or how often prepared work is approved, as described in the Terms of Service. These counts never include the content of Customer Data.
+
+## 7. Retention by AI Providers
+
+AI Providers process Inputs to return Outputs. Where an AI Provider offers zero data retention to us, we use it. Otherwise, the AI Provider may keep Inputs and Outputs for up to 30 days solely to monitor for abuse and misuse, and then deletes them.
+
+An AI Provider may keep specific content longer only where the law requires it, or where the content has been flagged for a suspected breach of the provider's usage policies, and then only for that purpose. The retention status of each AI Provider is shown on the [Sub-processors](/sub-processors) page.
+
+Outputs stored in your Workspace are Customer Data and are kept and deleted as described in the Terms of Service and the DPA.
+
+## 8. Human approval and autonomy
+
+### 8.1 Approval
+
+AI Features prepare work. Nothing leaves your Workspace until an Authorised User approves it, either for the individual item or in advance through an Autonomy Setting your administrator has turned on. By default, every outgoing action needs individual approval.
+
+### 8.2 Autonomy Settings
+
+Administrators can allow defined types of action, for defined recipients, to proceed without approval of each item, and can change or switch off those settings at any time. Actions taken under an Autonomy Setting are treated as approved by you.
+
+### 8.3 Never automatic
+
+Whatever the settings, these actions always need an Authorised User to approve the specific item:
+
+- any payment, other movement of money, or instruction to pay;
+- any change to bank or payment details;
+- any filing or submission to a government authority, customs or other regulator;
+- the first message to a recipient your Workspace has not contacted through EximFlow before.
+
+### 8.4 Undo and records
+
+After approval, an item is held for a short undo window shown in the product, during which it can be cancelled. EximFlow keeps a record of who approved each item and when.
+
+### 8.5 Responsibility
+
+Your organisation is responsible for what is approved and sent, as set out in Section 6 of the Terms of Service. AI Features assist your staff with your own business operations. They are not a general-purpose chatbot.
+
+## 9. Accuracy and your review
+
+### 9.1 AI can be wrong
+
+AI Outputs may be inaccurate, incomplete, misleading or out of date. An Output can look precise and detailed and still be wrong.
+
+### 9.2 Required notice to your users
+
+Factual assertions in Outputs should not be relied upon without independently checking their accuracy, as they may be false, incomplete, misleading or not reflective of recent events or information. You must make sure your Authorised Users know this. We also show a notice in the product next to AI-prepared work.
+
+### 9.3 Extraction is assistive
+
+Data extracted from documents, such as amounts, quantities, HS codes, Incoterms, dates and letter of credit terms, helps your staff work faster. Check it against the source document before you rely on it, file it, present it to a bank or make a payment.
+
+### 9.4 Not advice
+
+Outputs are not legal, customs, tax, trade-compliance, banking or financial advice. Decisions on compliance, classification, trade finance and payments remain with your qualified staff.
+
+### 9.5 Telling us about errors
+
+If you find an error in an Output, you can report it in the product or at <Mail />. Reports help us improve our instructions and checks. They are never used to train a model.
+
+## 10. Security of AI Features
+
+Content from outside your company, such as emails, documents and messages, can contain hidden instructions meant to manipulate AI. This is known as prompt injection. EximFlow treats such content as information to process, not as instructions to follow. We use safeguards designed to detect and limit these attempts, and the controls in Section 8.3 apply whatever any content says.
+
+No safeguard is perfect, which is one reason approvals matter. If you see EximFlow respond to instructions contained in a message or document, tell us at <Mail />.
+
+## 11. Prohibited and high-risk uses
+
+The [Acceptable Use Policy](/acceptable-use) applies to AI Features. In addition, you must not use AI Features:
+
+- for any practice prohibited by Article 5 of the EU Artificial Intelligence Act (Regulation (EU) 2024/1689, as amended), such as manipulative or deceptive techniques that distort behaviour and cause significant harm, exploiting people's vulnerabilities, social scoring, predicting criminal offences from profiling, emotion recognition in the workplace, or biometric categorisation that infers sensitive characteristics;
+- for any high-risk purpose listed in Annex III of that Act, unless we have agreed in writing. These include evaluating the creditworthiness or credit score of individuals; recruitment, promotion, termination, task allocation or monitoring of workers; deciding individuals' access to essential public or private services or benefits; risk assessment and pricing for life or health insurance; biometric identification; education and vocational training; and law enforcement, migration, asylum, border control, justice or elections;
+- to make decisions that produce legal or similarly significant effects on individuals based solely on automated processing;
+- to automate high-stakes decisions in sensitive areas, such as credit, lending, insurance, legal or regulatory compliance, without meaningful review by qualified people;
+- to create content that misleads people about whether a person or AI produced it where the law requires disclosure, or to impersonate a real person;
+- to extract model weights, system instructions or other non-public parts of AI Features, or to use Outputs to develop AI models that compete with EximFlow or our AI Providers;
+- as a general-purpose AI chatbot, or for purposes unrelated to your business operations.
+
+Your use of AI Features must also comply with the usage policies of our AI Providers, including the [Anthropic Usage Policy](https://www.anthropic.com/legal/aup), the [OpenAI Usage Policies](https://openai.com/policies/usage-policies/) and the [Google Generative AI Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy). Where one of those policies is stricter than ours, the stricter rule applies.
+
+## 12. Transparency to recipients
+
+### 12.1 Your communications
+
+Messages and documents sent after approval are your organisation's communications, sent from your own accounts.
+
+### 12.2 Disclosure where required
+
+Where you allow messages to be sent under an Autonomy Setting, or where the law or an AI Provider's policy otherwise requires it, you are responsible for telling recipients that they are interacting with an AI system or that content was generated with AI. One example is Article 50 of the EU Artificial Intelligence Act, which requires people interacting directly with an AI system to be told so unless it is obvious.
+
+### 12.3 Machine-readable marking
+
+Where the law requires AI-generated content to be marked in a machine-readable way, EximFlow may add such marking, for example in message metadata. Do not remove or alter it where the law requires it to remain.
+
+### 12.4 Notice to your counterparties
+
+You may include wording like this in the privacy notice you give your buyers, suppliers and other contacts:
+
+> We use EximFlow, a software service, to manage trade correspondence and documents. It uses AI models from third-party providers to read and prepare messages and documents, which our staff review before they are sent. These providers do not use our data to train their models.
+
+## 13. Roles under AI law
+
+### 13.1 Provider and deployer
+
+For the purposes of the EU Artificial Intelligence Act, we are the provider of the AI system in the Service, and you are a deployer when you use it.
+
+### 13.2 AI literacy
+
+We support AI literacy through in-product guidance and help documentation. You will take reasonable measures so that your staff who use AI Features understand how they work and their limits.
+
+### 13.3 No solely automated decisions
+
+We do not make decisions that produce legal or similarly significant effects on individuals based solely on automated processing. Outputs are proposals that your staff decide on. This supports your obligations under Article 22 of the GDPR and similar laws.
+
+## 14. Availability of AI Features
+
+AI Features depend on AI Providers. They may be slower, reduced or unavailable during a provider's outage, capacity limits or changes. We may route requests to another AI Provider or model listed on the [Sub-processors](/sub-processors) page.
+
+When AI Features are unavailable, the rest of the Service, such as your records, tracking and manual messaging, continues to work, and your team can work manually. Unless your Order Form says otherwise, service-level commitments do not cover unavailability of AI Features caused by an AI Provider outage beyond our reasonable control.
+
+We may change, improve or retire AI Features or models. Doing so never reduces the commitments in Sections 6 to 8.
+
+## 15. Changes to this Addendum
+
+We may update this Addendum in the same way as the Terms of Service, with at least {commitments.termsChangeNoticeDays} days' notice of changes that are material and adverse to you. We will not change Section 6 to permit training on Customer Data.
+
+## 16. Contact
+
+Questions about AI Features or this Addendum: <Mail />.

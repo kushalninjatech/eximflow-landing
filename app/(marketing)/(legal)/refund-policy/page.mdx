@@ -1,0 +1,168 @@
+import { company, commitments } from "@/content/legal";
+
+export const metadata = {
+  title: "Refunds and cancellation",
+  description:
+    "How EximFlow subscriptions, trials, renewals, e-mandates, cancellations and refunds work, and how the service is delivered.",
+  alternates: { canonical: "/refund-policy" },
+};
+
+export const Mail = ({ to = company.email }) => (
+  <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+    {to}
+  </a>
+);
+
+# Refunds and cancellation
+
+<DocDates />
+
+<InShort>
+
+- Subscriptions renew automatically until you cancel. You can cancel online at any time, as easily as you signed up.
+- We remind you before a trial converts to a paid plan and before an annual plan renews. With an e-mandate, your bank also notifies you at least 24 hours before each charge.
+- After you cancel, you keep access until the end of the period you paid for, and then have {commitments.exportWindowDays} days to export your data.
+- You can get a refund in the situations listed in Section 7. Refunds always go back to the original payment method.
+- EximFlow is delivered online. Nothing is shipped.
+
+This summary is for convenience and is not part of the policy.
+
+</InShort>
+
+## 1. About this policy
+
+This policy forms part of the [Terms of Service](/terms) between your organisation ("Customer", "you") and {company.legalName} ("EximFlow", "we", "us"), registered office {company.registeredAddress}. It applies to subscriptions bought online and to subscriptions under an order form. If an order form signed by both parties sets different billing or cancellation terms, the order form applies to those points.
+
+EximFlow is sold to businesses for business use. Nothing in this policy limits any right you have under a law that cannot be excluded by contract.
+
+## 2. Plans, billing and taxes
+
+- Plans are billed monthly or annually, in advance.
+- The price, currency, billing period and what the plan includes are shown at checkout or in your order form before you pay.
+- Customers in India are charged GST at the applicable rate. For customers outside India, where our supply qualifies as an export of services, Indian GST is not charged. The tax treatment is shown on each invoice.
+- Usage-based charges apply only where your plan states them. One example is charges for WhatsApp or SMS messages that providers pass on to us.
+- We email a tax invoice or receipt to your billing contact for every charge.
+
+## 3. Free trials
+
+- If your plan includes a free trial, the trial length is shown when you sign up. You are not charged during the trial.
+- If we ask for a payment method or an e-mandate when the trial starts, we say so clearly before you start. We also show the date and amount of the first charge.
+- We email your administrators at least 3 days before the trial ends, with the date and amount of the first charge.
+- To avoid being charged, cancel before the trial ends. If you have not added a payment method, the trial simply ends. Your data is then kept for {commitments.exportWindowDays} days so you can subscribe or export it.
+- Each organisation can have one free trial.
+
+## 4. Automatic renewal
+
+### 4.1 How renewal works
+
+Your subscription renews automatically for the same billing period, at the price that applies at renewal, unless you cancel before the renewal date. We give at least {commitments.termsChangeNoticeDays} days' notice of any price change before the renewal at which it applies.
+
+### 4.2 Reminders
+
+- **Annual plans:** we email your administrators at least 30 days before renewal, with the renewal date and amount.
+- **Monthly plans:** you receive a receipt for each charge. Your next renewal date is always shown in your billing settings.
+
+### 4.3 E-mandates and recurring payments in India
+
+For recurring payments by Indian cards or UPI, the Reserve Bank of India's e-mandate rules apply:
+
+- **Registration:** you authenticate the mandate with an additional factor, such as a one-time password, when you set it up.
+- **Pre-debit notice:** your bank, card issuer or UPI app notifies you at least 24 hours before each charge, with the amount and date. The notice lets you opt out of that charge.
+- **Amount limits:** recurring charges up to ₹15,000 each go through without further authentication. A charge above that amount needs your authentication each time, unless RBI sets a higher limit for the category.
+- **Control:** you can view, change or cancel the mandate at any time through your bank, card issuer or UPI app.
+
+Cancelling a mandate with your bank does not cancel your EximFlow subscription. The next charge would fail and be handled under Section 9. To stop your subscription, cancel it in EximFlow as described in Section 5. Cancelling in EximFlow also stops all future charges under the mandate.
+
+### 4.4 Cards and other methods
+
+Cards issued outside India, and other payment methods, are charged by our payment processors under the rules of the card network or payment method.
+
+## 5. How to cancel
+
+You can cancel as easily as you signed up:
+
+- **In EximFlow:** an administrator can cancel from the billing page in your settings, in a few clicks. There is no call to make. We confirm the cancellation by email straight away.
+- **By email:** an administrator can email <Mail /> from the address registered on your account, with the subject "Cancel subscription". The cancellation takes effect from when we receive your email, and we confirm it within 2 business days.
+- **Trials:** you can cancel a trial at any time before it ends, without charge.
+- **Order forms:** subscriptions under an order form are cancelled as the order form says. If it says nothing, cancel as described above.
+
+## 6. What happens when you cancel
+
+- **Charges:** we make no further charges, and we stop initiating debits under your mandate.
+- **Access:** you keep full access until the end of the period you have paid for.
+- **Data:** when your subscription ends, you have {commitments.exportWindowDays} days to export your data. We then delete it from our live systems within {commitments.deletionAfterExportDays} days, and backups are overwritten within {commitments.backupRetentionDays} days. Records we must keep by law, such as billing records, are kept only for the required period. Our [Delete your data](/data-deletion) page explains the details.
+- **Connected accounts:** when your Workspace closes, we disconnect your connected email and messaging accounts and revoke the stored access tokens. You can also disconnect them yourself earlier.
+- **Coming back:** you can resubscribe during the export window and continue with your data intact.
+
+## 7. Refunds
+
+### 7.1 When you can get a refund
+
+- **First payment:** if you are not satisfied, ask within {commitments.refundWindowDays} days of your first payment for a paid plan, and we refund that payment in full. This applies once per organisation.
+- **Annual renewal:** if your annual plan renewed and you did not mean it to, ask within {commitments.refundWindowDays} days of the renewal charge, and we refund that charge in full and cancel the subscription.
+- **Duplicate or incorrect charges:** if we charge you twice or charge the wrong amount, we refund the excess in full.
+- **Pro-rata refunds:** we refund prepaid fees for the unused part of your billing period if:
+  - you terminate because of our uncured material breach;
+  - you terminate because you object to a material change to our terms, or to a new sub-processor under the [Data Processing Agreement](/dpa);
+  - we materially reduce the core functionality of your paid plan during its term, and you terminate;
+  - a core feature becomes permanently unavailable because a third-party platform withdraws access, and you terminate;
+  - we end your subscription to resolve an intellectual property claim under Section 17.1 of the Terms of Service;
+  - we cannot fix a failure of our warranty in Section 15.2 of the Terms of Service; or
+  - an event beyond our control prevents us from providing the Service for more than 30 days, and the subscription is terminated.
+
+### 7.2 When refunds are not available
+
+Except as listed in Section 7.1, or where the law requires otherwise, payments are not refunded. In particular:
+
+- monthly renewal charges, once made (cancel before the next renewal instead);
+- partly used billing periods;
+- usage-based charges for messages already sent; and
+- subscriptions suspended or terminated because of a breach of the Terms of Service or the [Acceptable Use Policy](/acceptable-use).
+
+### 7.3 Downgrades and fewer users
+
+A downgrade or a reduction in users takes effect at your next renewal. Where we allow a change during a billing period, any difference is given as credit against future invoices, not as a cash refund.
+
+### 7.4 Taxes
+
+Refunds include any tax charged on the refunded amount. Where GST applies, we issue a credit note.
+
+### 7.5 How to ask for a refund
+
+Email <Mail /> from an administrator's address with your organisation name, the charge date and amount, and the reason. We reply with a decision within 5 business days.
+
+## 8. How refunds are paid
+
+- **Original payment method only:** refunds go back to the card, UPI account, bank account or other method used for the payment. We cannot pay a refund to a different account or in cash. This protects you against fraud.
+- **Closed methods:** if the original method is no longer available, for example because a card has been closed, your bank usually passes the refund on to you. If it cannot, contact us and we will arrange payment to your organisation's verified bank account after checks.
+- **Bank transfers:** payments made by bank transfer against an invoice are refunded to the account they came from, after verification.
+- **Timeline:** we initiate an approved refund within 7 business days. Banks and card issuers usually credit it within 5 to 10 business days after that, depending on the bank and the payment method. We send you the refund reference.
+- **Currency:** refunds are made in the currency of the original charge. We deduct no fees. We are not responsible for exchange-rate differences or charges made by your bank.
+
+## 9. Failed payments
+
+- If a payment fails, we email your billing contact and administrators, and we retry the payment over the following days. You can update your payment method at any time in your billing settings.
+- If the payment is still outstanding 14 days after the first failed attempt, we may restrict or suspend access, with notice, under Section 11 of the Terms of Service. Your data is not deleted while access is suspended.
+- If the payment is still outstanding 30 days after suspension, we may end the subscription. Your data is then handled as described in Section 6.
+- Charges your bank makes for a failed payment are your responsibility.
+
+## 10. Billing disputes and chargebacks
+
+If you think a charge is wrong, contact us first at <Mail />. Most billing questions are resolved faster that way. If you raise a chargeback for a valid charge without contacting us, we may suspend the account while the chargeback is resolved. This does not limit any right you have with your bank.
+
+You can also contact our Grievance Officer, {company.grievanceOfficer.name}, at <Mail to={company.grievanceOfficer.email} />. We acknowledge grievances within {commitments.grievanceAckHours} hours and resolve them within {commitments.grievanceResolveDays} days.
+
+## 11. Service delivery
+
+EximFlow is software delivered online. No physical goods are shipped, and there are no delivery charges.
+
+- Access to your Workspace is available immediately after sign-up or payment, through a web browser.
+- For subscriptions under an order form, access is available once the order form is signed and your account is set up.
+- Receipts and invoices are sent by email.
+- If you cannot access paid features within 24 hours of payment, contact us at <Mail /> and we will resolve it.
+
+## 12. Contact
+
+Billing, cancellation and refund questions: <Mail />.
+
+{company.legalName}, {company.registeredAddress}.

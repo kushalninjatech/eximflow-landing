@@ -1,0 +1,108 @@
+import Link from "next/link";
+import { commitments, company, legalDocs } from "@/content/legal";
+
+export const metadata = {
+  title: "Privacy contacts",
+  description:
+    "How to reach EximFlow about privacy: our Grievance Officer and response times, our EU and UK representatives, our registered office, and the data protection authorities you can escalate to.",
+  alternates: { canonical: "/privacy-contacts" },
+};
+
+export function Doc({ t, children }) {
+  const doc = legalDocs.find((d) => d.title === t);
+  if (!doc) return <>{children ?? t}</>;
+  return <Link href={doc.href} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{children ?? t}</Link>;
+}
+
+export function Mail({ to = company.email }) {
+  return <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{to}</a>;
+}
+
+# Privacy contacts
+
+<DocDates />
+
+<InShort>
+
+- Write to <Mail /> with any privacy question or request. We respond within {commitments.rightsResponseDays} days.
+- Our Grievance Officer acknowledges complaints within {commitments.grievanceAckHours} hours and resolves them within {commitments.grievanceResolveDays} days.
+- People in the EU and the UK can also contact our representatives there.
+- If you are not satisfied with our answer, you can complain to a data protection authority (section 6).
+
+</InShort>
+
+## 1. Who we are
+
+EximFlow is a product of {company.legalName} (“EximFlow”, “we”, “us”).
+
+- **Registered office:** {company.registeredAddress}
+- **Corporate Identity Number (CIN):** {company.cin}
+- **Website:** {company.website}
+- **Email:** <Mail />
+
+## 2. Privacy questions and requests
+
+To ask a question about how we handle personal data, or to access, correct or delete your data, email <Mail />. Please tell us your name, the email address or phone number you use with EximFlow, and what you would like us to do.
+
+We respond within {commitments.rightsResponseDays} days. Our <Doc t="Privacy Policy" /> explains your rights, and our <Doc t="Delete your data" /> page gives step-by-step deletion instructions.
+
+## 3. Grievance Officer
+
+- **Name:** {company.grievanceOfficer.name}
+- **Designation:** Grievance Officer
+- **Email:** <Mail to={company.grievanceOfficer.email} />
+- **Post:** {company.legalName}, {company.registeredAddress}
+
+We acknowledge every grievance within {commitments.grievanceAckHours} hours and resolve it within {commitments.grievanceResolveDays} days.
+
+The Grievance Officer handles complaints about how we process personal data, and complaints under India's Information Technology Act, 2000 and the rules made under it. The same person is our contact for privacy matters in other countries:
+
+- in India, the person who answers questions about the processing of personal data under the Digital Personal Data Protection Act, 2023;
+- in Brazil, our data protection officer (encarregado);
+- in Singapore, our data protection officer;
+- in Canada, our privacy officer, and in Quebec, the person in charge of the protection of personal information.
+
+## 4. How to raise a grievance
+
+Email <Mail to={company.grievanceOfficer.email} /> with the subject “Grievance” and include:
+
+- your name and how to contact you;
+- the email address or phone number you use with EximFlow, if any;
+- what happened, with dates and any screenshots or messages that help;
+- what you would like us to do.
+
+What happens next:
+
+1. We acknowledge your grievance within {commitments.grievanceAckHours} hours and give you a reference number.
+2. We investigate, and may ask you for more information or to confirm your identity.
+3. We send you our decision, with reasons, within {commitments.grievanceResolveDays} days of receiving your grievance.
+
+## 5. Representatives in the EU and the UK
+
+If you are in the European Economic Area or the United Kingdom, you can contact our representatives instead of us about any data protection matter. They will pass your message to us.
+
+- **European Union (Article 27 GDPR):** {company.euRepresentative}
+- **United Kingdom (Article 27 UK GDPR):** {company.ukRepresentative}
+
+## 6. If you are not satisfied
+
+Please contact our Grievance Officer first, so that we can put things right. If you are not satisfied with our response, you can contact the data protection authority where you live:
+
+- **India:** the Data Protection Board of India. The law asks you to use our grievance process first. If your complaint concerns content on EximFlow under the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, you may also appeal the Grievance Officer's decision to the Grievance Appellate Committee within 30 days.
+- **European Union and EEA:** the data protection authority in the country where you live or work, or where you believe an infringement took place ([list of authorities](https://www.edpb.europa.eu/about-edpb/about-edpb/members_en)).
+- **United Kingdom:** the [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/).
+- **Switzerland:** the [Federal Data Protection and Information Commissioner](https://www.edoeb.admin.ch).
+- **United States:** your state Attorney General or, in California, the [California Privacy Protection Agency](https://cppa.ca.gov).
+- **Brazil:** the Autoridade Nacional de Proteção de Dados ([ANPD](https://www.gov.br/anpd)).
+- **Canada:** the [Office of the Privacy Commissioner of Canada](https://www.priv.gc.ca) or, in Quebec, the [Commission d'accès à l'information](https://www.cai.gouv.qc.ca).
+- **Australia:** the [Office of the Australian Information Commissioner](https://www.oaic.gov.au).
+- **Singapore:** the [Personal Data Protection Commission](https://www.pdpc.gov.sg).
+- **United Arab Emirates:** the competent federal data protection authority or, where their laws apply, the DIFC or ADGM Commissioner of Data Protection.
+- **Saudi Arabia:** the Saudi Data and Artificial Intelligence Authority ([SDAIA](https://sdaia.gov.sa)).
+- **Kenya:** the [Office of the Data Protection Commissioner](https://www.odpc.go.ke).
+
+## 7. Other contacts
+
+- **Data in another company's workspace.** If your data is in an EximFlow customer's workspace, for example because you emailed or messaged that company, the company decides how it is used. Please contact it first. If you write to us, we will pass your request on.
+- **Security vulnerabilities.** Our <Doc t="Security" /> page explains how to report a vulnerability.
+- **Everything else.** For any other question, write to <Mail />.

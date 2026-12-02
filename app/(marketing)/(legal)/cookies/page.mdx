@@ -1,0 +1,104 @@
+import Link from "next/link";
+import { company, legalDocs } from "@/content/legal";
+
+export const metadata = {
+  title: "Cookies and analytics",
+  description:
+    "The cookies EximFlow uses (only strictly necessary ones), how our cookieless Plausible analytics work, how form spam protection works, and what we would do before adding anything else.",
+  alternates: { canonical: "/cookies" },
+};
+
+export function Doc({ t, children }) {
+  const doc = legalDocs.find((d) => d.title === t);
+  if (!doc) return <>{children ?? t}</>;
+  return <Link href={doc.href} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{children ?? t}</Link>;
+}
+
+export function Mail({ to = company.email }) {
+  return <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{to}</a>;
+}
+
+# Cookies and analytics
+
+<DocDates />
+
+<InShort>
+
+- We use no advertising, social media or cross-site tracking cookies.
+- Our website analytics, provided by Plausible, set no cookies and store nothing on your device that identifies you.
+- The EximFlow app uses only cookies that are strictly necessary to sign you in and keep your session secure. That is why we do not show a cookie banner.
+- If we ever want to use any other cookie or tracking technology, we will ask for your consent first.
+
+</InShort>
+
+## 1. About this notice
+
+EximFlow is a product of {company.legalName} (“EximFlow”, “we”, “us”), with its registered office at {company.registeredAddress}.
+
+This notice explains how our website, {company.website}, and the EximFlow web app use cookies and similar technologies, meaning small files or entries that a website stores on or reads from your device. It forms part of our <Doc t="Privacy Policy" />.
+
+## 2. Our approach
+
+- No advertising or retargeting cookies, social media pixels or cross-site tracking.
+- No analytics cookies. Our analytics are cookieless (section 3).
+- Only cookies that are strictly necessary to provide a service you have asked for, such as staying signed in. The law allows these without consent, because the service cannot work without them.
+
+Our marketing website sets no cookies of its own.
+
+## 3. Website analytics
+
+We use Plausible Analytics to count visits and learn which pages are useful. Plausible:
+
+- does not set cookies and stores nothing on your device;
+- does not store your IP address or your browser's identification string. It uses them only to count unique visitors per day, by combining them with a code that changes every 24 hours, so visits cannot be linked across days or across websites;
+- records the page visited, the referring site, browser, operating system, device type and approximate location (country, region and city);
+- records a few events, such as clicking a button or starting and submitting the early-access form, without anything you type;
+- reports only aggregated statistics, and is hosted in the European Union.
+
+**Opting out.** Plausible respects an opt-out setting in your browser. To exclude your visits, open your browser's developer console on {company.website} and run `localStorage.plausible_ignore = "true"`. Plausible reads this setting but does not create it. Browser extensions that block analytics also work.
+
+## 4. Spam protection on forms
+
+Our early-access form uses Cloudflare Turnstile to check that a person, not an automated program, is sending it. Turnstile runs only on pages with a form.
+
+Turnstile processes your IP address, a fingerprint of your browser's secure connection, your browser's identification string and the website you are on. It uses these signals to tell people from bots, not to identify, profile or target you. Anything it stores on your device is strictly necessary for that check.
+
+Cloudflare also uses these signals to improve its bot detection, as an independent controller, under its [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
+
+## 5. Cookies in the EximFlow app
+
+When you sign in to the EximFlow app, our sign-in provider, Clerk, sets these strictly necessary cookies:
+
+<LegalTable
+  caption="Strictly necessary cookies in the EximFlow app"
+  head={["Cookie", "Set by", "Purpose", "Duration"]}
+  rows={[
+    ["__session", "Clerk, on the EximFlow app domain", "Holds a short-lived token that proves you are signed in on each request", "60 seconds, renewed automatically while you are signed in"],
+    ["__client_uat", "Clerk, on the EximFlow app domain", "Records when your sign-in last changed, so the app knows whether to refresh your session", "Until you sign out or your session ends"],
+    ["__client", "Clerk, on our sign-in domain", "Keeps this device signed in between visits", "Until you sign out or your session ends"],
+    ["_cfuvid", "Cloudflare, for Clerk's sign-in service", "Applies rate limits that protect sign-in from abuse", "Until you close your browser"],
+  ]}
+/>
+
+These cookies contain no advertising identifiers, are not used to track you on other websites, and hold no personal information beyond what is needed to recognise your session.
+
+## 6. Other technologies
+
+We do not use local storage, tracking pixels, device fingerprinting or similar technologies for analytics or advertising. Plausible only reads the opt-out setting described in section 3.
+
+## 7. Your choices
+
+You can block or delete cookies in your browser settings. If you block the strictly necessary cookies, you will not be able to sign in to the EximFlow app. Blocking cookies does not affect your use of our marketing website.
+
+## 8. If this changes
+
+If we ever add a cookie or similar technology that is not strictly necessary, for example a chat widget, embedded video, scheduling tool or advertising pixel, we will:
+
+- ask for your consent before setting or reading it, with a clear choice that is as easy to refuse as to accept;
+- not load it until you agree, and let you change your mind at any time;
+- list it in this notice, with its provider, purpose and duration;
+- record the change on <Doc t="Legal updates" />.
+
+## 9. Contact
+
+Questions about cookies or analytics: <Mail />.

@@ -1,12 +1,12 @@
 import { Fragment } from "react";
 
-/** Renders copy with `[CONFIRM …]` / `[PRICE]` / `[LEGAL REVIEW]` placeholders visibly marked for review. */
+/** Renders copy with `[FILL: …]` / `[CONFIRM …]` / `[PRICE]` / `[LEGAL REVIEW]` placeholders visibly marked for review. */
 export function Marked({ text, tone = "light" }: { text: string; tone?: "light" | "dark" }) {
-  const parts = text.split(/(\[(?:CONFIRM|PRICE|LEGAL REVIEW)[^\]]*\])/g);
+  const parts = text.split(/(\[(?:FILL|CONFIRM|PRICE|LEGAL REVIEW)[^\]]*\])/g);
   return (
     <>
       {parts.map((p, i) =>
-        /^\[(CONFIRM|PRICE|LEGAL REVIEW)/.test(p) ? (
+        /^\[(FILL|CONFIRM|PRICE|LEGAL REVIEW)/.test(p) ? (
           <mark
             key={i}
             className={`rounded px-1 font-mono text-[0.8em] ${

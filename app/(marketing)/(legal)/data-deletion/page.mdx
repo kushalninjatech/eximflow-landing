@@ -1,0 +1,162 @@
+import Link from "next/link";
+import { commitments, company, legalDocs, retention } from "@/content/legal";
+
+export const metadata = {
+  title: "Delete your data",
+  description:
+    "How to disconnect Gmail, Microsoft 365 or WhatsApp from EximFlow, delete records, close a workspace, or ask us by email to delete your personal data, with timelines.",
+  alternates: { canonical: "/data-deletion" },
+};
+
+export function Doc({ t, children }) {
+  const doc = legalDocs.find((d) => d.title === t);
+  if (!doc) return <>{children ?? t}</>;
+  return <Link href={doc.href} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{children ?? t}</Link>;
+}
+
+export function Mail({ to = company.email }) {
+  return <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{to}</a>;
+}
+
+# Delete your data
+
+<DocDates />
+
+<InShort>
+
+- Anyone can ask us to delete their personal data, with or without an EximFlow account, by emailing <Mail /> (section 7).
+- Workspace owners and administrators can disconnect Gmail, Microsoft 365 or WhatsApp, delete individual records, or close the workspace after exporting what they need.
+- We acknowledge emailed requests within {commitments.grievanceAckHours} hours and complete them within {commitments.rightsResponseDays} days.
+- The law requires us to keep a few records, such as invoices, for longer. If we keep anything, we tell you what and why.
+
+</InShort>
+
+## 1. About this page
+
+EximFlow is a product of {company.legalName} (“EximFlow”, “we”, “us”), with its registered office at {company.registeredAddress}.
+
+These instructions are for everyone whose data EximFlow holds:
+
+- people who use EximFlow, and the owners and administrators of company workspaces;
+- people who applied for early access or contacted us;
+- people whose messages or details are in a customer's workspace, including the people a customer messages on WhatsApp.
+
+## 2. Choose what you want to do
+
+<LegalTable
+  caption="Deletion options"
+  head={["If you want to", "Do this"]}
+  rows={[
+    ["Stop EximFlow reading a mailbox or WhatsApp number", "Disconnect it (section 3)"],
+    ["Delete specific emails, messages, documents or contacts", "Delete them in the workspace (section 4)"],
+    ["Remove your own user account", "Ask your workspace administrator, or email us (sections 5 and 7)"],
+    ["Delete everything your company holds in EximFlow", "Export what you need, then close the workspace (section 6)"],
+    ["Delete your early-access application or enquiry", "Email us (section 7)"],
+    ["Delete your data from another company's workspace", "Ask that company, or email us and we will pass your request on (section 8)"],
+  ]}
+/>
+
+## 3. Disconnect Gmail, Microsoft 365 or WhatsApp
+
+### Gmail or Google Workspace
+
+1. In EximFlow, go to Settings → Integrations.
+2. Choose the Gmail account and select Disconnect.
+3. You can also remove EximFlow's access from your Google Account at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+
+### Outlook or Microsoft 365
+
+1. In EximFlow, go to Settings → Integrations.
+2. Choose the Microsoft account and select Disconnect.
+3. You can also go to [https://myapps.microsoft.com](https://myapps.microsoft.com) (work or school accounts) or [https://account.live.com/consent/Manage](https://account.live.com/consent/Manage) (personal Microsoft accounts) to revoke EximFlow's access to your data at any time. Your organisation's administrator can remove EximFlow in the Microsoft Entra admin center, under Enterprise applications.
+
+### WhatsApp Business
+
+1. In EximFlow, go to Settings → Integrations.
+2. Choose the WhatsApp number and select Disconnect.
+3. You can also remove EximFlow from the apps and partners connected to your WhatsApp Business Account in your Meta business settings.
+
+**What happens when you disconnect.** We revoke and delete the access tokens straight away and stop receiving new messages from that account. Messages and attachments already in EximFlow stay in your workspace until you delete them (section 4) or ask us to (section 7).
+
+## 4. Delete individual records
+
+People in a workspace who have permission can delete emails, WhatsApp conversations, documents, contacts and other records: open the item and choose Delete. EximFlow never deletes data on its own; a person always confirms.
+
+Deleted items disappear from the workspace at once. We remove them from our systems, including backups, within {commitments.backupRetentionDays} days.
+
+## 5. Remove a user account
+
+If you use EximFlow through your company, your workspace administrator can remove you from the workspace's user settings. We then delete your profile and sign-in details within {commitments.rightsResponseDays} days.
+
+Records of actions you took in the workspace, such as approvals, stay in your company's audit trail for as long as the company keeps its workspace, because they are part of its business records. If you cannot reach your administrator, email us (section 7).
+
+## 6. Close a workspace
+
+Only a workspace owner can close a workspace.
+
+1. **Export first.** Export the data you want to keep from the workspace, or ask us for an export.
+2. **Close the workspace** in its settings, or email us from the owner's email address.
+3. **Export window.** After the workspace closes or the subscription ends, the data can still be exported for {commitments.exportWindowDays} days.
+4. **Deletion.** We then delete all workspace data within {commitments.deletionAfterExportDays} days, including messages, documents, contacts and the records created from them. Connected accounts are disconnected and their tokens deleted. Backups are overwritten within {commitments.backupRetentionDays} days.
+
+## 7. Ask us by email
+
+Anyone can ask us to delete their personal data, whether or not they have an account.
+
+**Email:** <Mail />, with the subject “Data deletion request”.
+
+Please include:
+
+- your name;
+- the email address or phone number EximFlow holds your data under (for WhatsApp, the number with its country code);
+- what you want deleted: everything, or specific data such as your application, your account or particular messages;
+- your company and workspace name, if you have an account.
+
+What happens next:
+
+1. We acknowledge your request within {commitments.grievanceAckHours} hours and give you a reference number.
+2. We may ask you to confirm the request from the same email address or phone number, so that we know it comes from you.
+3. We complete the deletion within {commitments.rightsResponseDays} days and confirm it by email. If we have to keep some data, we tell you what we kept, why, and for how long.
+
+You can ask about the status of your request at any time by replying with your reference number. You can also write to us by post at {company.legalName}, {company.registeredAddress}.
+
+## 8. If your data is in another company's workspace
+
+EximFlow customers use the service to manage their own trade correspondence. If you have emailed or messaged one of them, including on WhatsApp, your messages and contact details may be in that company's workspace. That company decides what it keeps, so please ask it first.
+
+If you write to us instead, we will pass your request to the company, help it respond, and tell you that we have done so. If the company stops using EximFlow, we delete its data on the timeline in section 6.
+
+## 9. What we may keep, and why
+
+Deleting your data removes it from our live systems. We keep some information only where the law requires it or for a legitimate reason, and only for the periods below.
+
+<LegalTable
+  caption="What we may keep after deletion, and for how long"
+  head={["Data", "How long we keep it", "Why"]}
+  rows={retention.map((r) => [r.data, r.period, r.basis])}
+/>
+
+We also keep:
+
+- a record of your deletion request and how we handled it, to show that we acted on it;
+- the email addresses of people who unsubscribed, so that we never contact them again;
+- anonymised statistics that cannot identify you.
+
+## 10. Timelines at a glance
+
+<LegalTable
+  caption="Deletion timelines"
+  head={["Step", "Timeline"]}
+  rows={[
+    ["Access tokens deleted after you disconnect an account", "Immediately"],
+    ["Acknowledging an emailed request", `Within ${commitments.grievanceAckHours} hours`],
+    ["Completing an emailed request", `Within ${commitments.rightsResponseDays} days`],
+    ["Removing deleted records from backups", `Within ${commitments.backupRetentionDays} days`],
+    ["Export window after a workspace closes", `${commitments.exportWindowDays} days`],
+    ["Deleting workspace data after the export window", `Within ${commitments.deletionAfterExportDays} days`],
+  ]}
+/>
+
+## 11. Questions or complaints
+
+If you are not satisfied with how we handled your request, contact our Grievance Officer, {company.grievanceOfficer.name}, at <Mail to={company.grievanceOfficer.email} />. Our <Doc t="Privacy contacts" /> page explains how to escalate a complaint, and our <Doc t="Privacy Policy" /> describes all your rights.

@@ -3,6 +3,8 @@
  * Data in the proof objects is synthetic (tenant Meridian Exports, shipment EXP-0418).
  */
 
+import { commitments, company } from "./legal";
+
 export type SecurityPromise = { title: string; body: string };
 export type SecurityFact = { title: string; body: string };
 
@@ -114,7 +116,7 @@ export const securityPage = {
       "Each workspace's data is stored in the region you choose, shown in Settings → Security.",
       "Each company's data is logically isolated; queries are always scoped to one company.",
       "Your data is never used to train AI models. It is only used to do your work.",
-      "On exit, export everything and we delete it within [CONFIRM] days.",
+      `On exit, you have ${commitments.exportWindowDays} days to export everything; we then delete it within ${commitments.deletionAfterExportDays} days.`,
     ],
     [
       "Text from emails, WhatsApp messages and PDFs is treated as data, never as instructions.",
@@ -183,9 +185,12 @@ export const securityPage = {
   },
   disclosure: {
     title: "Responsible disclosure",
-    body: "Found a vulnerability? Email us with steps to reproduce. We reply within [CONFIRM] business days and will not take action against good-faith research.",
-    email: "security@eximflow.online",
-    emailNote: "[CONFIRM] mailbox",
+    body: "Found a vulnerability? Email us a description and the steps to reproduce it, and give us reasonable time to fix it before telling anyone else. We acknowledge every report and keep you updated until it is resolved.",
+    safeHarbourTitle: "Safe harbour",
+    safeHarbour:
+      "If you act in good faith and follow this policy, we treat your research as authorised: we will not take or support legal action against you or report you to law enforcement, and if a third party takes action against you over it, we will make clear that it was authorised. Test only with your own accounts and data, access no more than you need to show the problem, do not keep or share other people's data, and avoid anything that could harm the service or its users, such as denial-of-service, spam or social engineering.",
+    email: company.email,
+    securityTxt: { label: "security.txt", href: "/.well-known/security.txt" },
   },
   tocLabel: "On this page",
 } as const;

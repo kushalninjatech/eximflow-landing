@@ -1,90 +1,378 @@
+import Link from "next/link";
+import { commitments, company, legalDocs, retention, subProcessors } from "@/content/legal";
+
 export const metadata = {
-  title: "Privacy policy",
+  title: "Privacy Policy",
   description:
-    "How EximFlow collects, uses, stores and protects personal data, and the rights you have under India's DPDP Act 2023 and the GDPR.",
+    "How EximFlow collects, uses, shares and protects personal data, how AI features and connected Google, Microsoft and WhatsApp accounts are handled, and the rights you have in India, the EU, the UK, the US and other regions.",
   alternates: { canonical: "/privacy" },
 };
 
-# Privacy policy
+export function Doc({ t, children }) {
+  const doc = legalDocs.find((d) => d.title === t);
+  if (!doc) return <>{children ?? t}</>;
+  return <Link href={doc.href} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{children ?? t}</Link>;
+}
 
-Effective date: [LEGAL REVIEW] · Last updated: [LEGAL REVIEW]
+export function Mail({ to = company.email }) {
+  return <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{to}</a>;
+}
 
-> **Draft for [LEGAL REVIEW].** This policy is a working draft written around India's Digital Personal Data Protection Act, 2023 ("DPDP Act") and the EU General Data Protection Regulation ("GDPR"). It is not final and must be reviewed by counsel before publication.
+# Privacy Policy
 
-## 1. Who we are
+<DocDates />
 
-EximFlow ("we", "us") is operated by [LEGAL REVIEW: registered legal entity name, CIN and registered address in India]. For personal data we collect for our own purposes, such as website visitors and demo requests, we are the Data Fiduciary under the DPDP Act and the controller under the GDPR.
+<InShort>
 
-When our customers use EximFlow to process their shipment emails, documents and contacts, the customer is the Data Fiduciary (controller) and we act as their Data Processor. That processing is governed by our [Data Processing Agreement](/dpa).
+- This policy covers the personal data EximFlow decides how to use: website visitors, people who apply for early access, account users, billing contacts and anyone who contacts support.
+- Inside a customer's workspace (emails, WhatsApp messages, trade documents and contacts), we act only on that customer's instructions, under our <Doc t="Data Processing Agreement" />.
+- We never sell personal data, never use it for advertising, and never use workspace content, including data from Gmail, Microsoft 365 or WhatsApp, to train AI models.
+- AI features prepare and check work. People in the customer's company decide what is sent.
+- You can ask to see, correct or delete your data at any time. We reply within {commitments.rightsResponseDays} days, and our Grievance Officer acknowledges complaints within {commitments.grievanceAckHours} hours.
+
+</InShort>
+
+## 1. Who we are and what this policy covers
+
+EximFlow is a product of {company.legalName} (“EximFlow”, “we”, “us”), CIN {company.cin}, with its registered office at {company.registeredAddress}.
+
+EximFlow is an AI back office for exporters and importers. It reads the business email and WhatsApp Business messages a customer connects, extracts data from trade documents, prepares replies and documents, and tracks shipments and payments.
+
+This policy applies to personal data we collect and use for our own purposes, through:
+
+- our website, {company.website}, including the early-access application form;
+- EximFlow accounts: signing in, profiles, settings and the security of the service;
+- support, billing, and our communications with customers and prospective customers.
+
+For this data we are the controller under the EU and UK GDPR, the Data Fiduciary under India's Digital Personal Data Protection Act, 2023 (“DPDP Act”), and the business under US state privacy laws.
+
+Section 4 explains the different role we play for data inside customer workspaces. Our <Doc t="Cookies and analytics" /> notice and our <Doc t="Google and Microsoft data" /> page give more detail on those topics and form part of this policy.
 
 ## 2. Personal data we collect
 
-### Information you give us
+<LegalTable
+  caption="Personal data we collect"
+  head={["Category", "What it includes", "Where it comes from"]}
+  rows={[
+    ["Website visits", "Pages viewed, referring site, browser, operating system, device type, and approximate location (country, region and city) derived from your IP address. Our analytics do not store your IP address or any identifier. Our hosting provider keeps short-lived request logs (IP address, time and page requested) for security.", "Your browser"],
+    ["Early-access applications and enquiries", "Name, work email, company, country, role, whether you export or import, shipments per month, the tools you use, your message, your agreement to be contacted, the page you came from and your browser type.", "You"],
+    ["Account and profile", "Name, work email, job role, the workspace you belong to, your permissions and preferences, and your profile photo if you sign in with Google or Microsoft.", "You; your workspace administrator, when you are invited; Google or Microsoft, when you sign in with them"],
+    ["Sign-in and security", "Sign-in identifiers, a protected (hashed) password if you set one, multi-factor settings, mobile number for one-time codes, IP address, device and browser details, session records, and a log of the actions you take in the service.", "You; your device; our sign-in provider"],
+    ["Connected accounts", "The address and display name of a Gmail, Google Workspace or Microsoft 365 mailbox you connect, the WhatsApp Business number and display name you connect, account identifiers, and the access tokens that let EximFlow reach them (stored encrypted).", "Google, Microsoft or Meta, when you connect an account"],
+    ["Billing", "Billing contact name and email, company name and address, tax registration numbers (such as GSTIN or VAT number), plan, invoices and payment status. Card and bank details are collected by our payment provider; we do not store full card numbers.", "You; our payment provider"],
+    ["Support", "Messages, screenshots and files you send us, and notes of calls with you.", "You"],
+    ["Product usage", "Features used, actions and approvals, times, errors and performance data. This does not include the content of your workspace.", "Your use of the service"],
+    ["Marketing preferences", "Whether you have agreed to receive product news, and any request to stop.", "You"],
+  ]}
+/>
 
-- **Demo and contact requests:** name, work email, company, country, shipments per month, tools you use (for example Tally or Excel) and your message.
-- **Account details:** name, work email, role and login information for users of a customer account.
-- **Support conversations:** messages you send us by email or WhatsApp.
+We do not ask for sensitive personal data such as health, religious or biometric data, and we ask you not to send it to us.
 
-### Information collected automatically
+**Do you have to give us this data?** You choose what to put in the early-access form; the required fields are needed for us to consider your application. Account, sign-in and billing data are needed to provide the service under our contract with your company. Without them we cannot give you access.
 
-- **Website analytics:** we use privacy-friendly, cookieless analytics that record pages viewed, referrer, browser type and approximate country. We do not use advertising cookies or cross-site tracking. [LEGAL REVIEW: confirm analytics provider and configuration]
-- **Security logs:** IP address and request metadata, kept to protect the service from abuse.
+## 3. How we use personal data, and our legal grounds
 
-### Information processed for customers
+We use personal data only for the purposes below. The GDPR column gives our lawful basis under the EU and UK GDPR. The DPDP column gives our ground under India's DPDP Act.
 
-Inside the product we process business emails, WhatsApp Business messages, trade documents and contact details of our customers' buyers, forwarders, customs brokers (CHAs) and banks, strictly on the customer's instructions.
+Where we rely on consent, you can withdraw it at any time, as easily as you gave it. Withdrawal does not affect processing that took place before it.
 
-## 3. Why we use it
+<LegalTable
+  caption="Purposes and legal grounds"
+  head={["Purpose", "Data used", "GDPR basis", "DPDP ground"]}
+  rows={[
+    ["Reply to early-access applications and enquiries, and assess fit", "Application and enquiry data", "Steps you asked us to take before a contract; legitimate interests in answering requests", "Your consent on the form; data you gave us voluntarily for this purpose"],
+    ["Create and run accounts, and provide the service", "Account, sign-in, connected-account and usage data", "Contract with you or your company; legitimate interests where your employer holds the contract", "Data you gave us voluntarily for this purpose; your consent when you connect an account"],
+    ["Send sign-in codes and service notifications by email or text message", "Email address, mobile number", "Contract; legitimate interests in keeping accounts secure", "Data you gave us voluntarily for this purpose"],
+    ["Keep the service secure, prevent fraud and abuse, and keep required logs", "Sign-in and security data, website request logs, usage data", "Legitimate interests in security; legal obligation", "Legitimate uses permitted by law, including compliance with law"],
+    ["Billing, invoices, tax and accounting", "Billing data", "Contract; legal obligation", "Data you gave us voluntarily for this purpose; compliance with law"],
+    ["Answer support requests", "Support, account and usage data", "Contract; legitimate interests in helping customers", "Data you gave us voluntarily for this purpose"],
+    ["Understand how the website and service are used, and improve them", "Aggregated website statistics; product usage data, never workspace content", "Legitimate interests in improving our service", "Aggregated or de-identified data; otherwise data you gave us to use the service, unless you tell us you object"],
+    ["Send product news and event invitations", "Name, work email, company, marketing preferences", "Consent, or legitimate interests for business contacts where the law allows", "Consent"],
+    ["Meet legal obligations, answer lawful requests, and establish or defend legal claims", "Any of the above, as needed", "Legal obligation; legitimate interests", "Legitimate uses permitted by law"],
+  ]}
+/>
 
-- To respond to demo requests and contact you about EximFlow, with your consent.
-- To provide, secure and support the service under our contract with your company.
-- To meet legal obligations, such as tax and accounting records.
-- To improve the website using aggregated, non-identifying analytics.
+Where we rely on legitimate interests, those interests are: answering people who contact us, running and securing a business service, preventing fraud and abuse, and improving EximFlow. We have weighed them against your rights, and you can object at any time (section 12).
 
-Under the DPDP Act we rely on your consent or on a legitimate use permitted by Section 7. Under the GDPR we rely on consent, performance of a contract, legal obligation or legitimate interests, as applicable. [LEGAL REVIEW]
+If we want to use personal data for a new purpose that is not compatible with these, we will tell you first and, where required, ask for your consent.
 
-We do not sell personal data, and we do not use customer documents or messages to train shared AI models.
+## 4. Workspace data: where we act for our customers
 
-## 4. Who we share it with
+When a company subscribes to EximFlow, it decides what goes into its workspace and how it is used. Workspace data includes:
 
-We share personal data only with service providers that help us run EximFlow (hosting, email delivery, spam protection, analytics and AI model providers), under contracts that limit their use of it. The current list is on our [sub-processors](/sub-processors) page. We may also disclose data where required by law or to protect our rights.
+- emails and attachments from the mailboxes the company connects;
+- WhatsApp Business messages, media and contact numbers;
+- trade documents such as invoices, packing lists, bills of lading, letters of credit and certificates;
+- contact and bank details of the company's buyers, suppliers, forwarders, customs brokers, banks and other trading partners;
+- records the company creates in EximFlow, including AI suggestions and the messages it approves.
 
-## 5. Where it is stored
+For this data the customer is the controller (the Data Fiduciary under the DPDP Act) and we are its processor (Data Processor). We process workspace data only to provide the service, on the customer's documented instructions, and we keep each customer's data separate. Our <Doc t="Data Processing Agreement" /> governs this processing. The customer's own privacy notice explains how it uses the data.
 
-Customer data is stored in an India region. Some providers may process limited data outside India. Such transfers follow Section 16 of the DPDP Act and, for data subject to the GDPR, appropriate safeguards such as Standard Contractual Clauses. [LEGAL REVIEW]
+We use workspace data for our own purposes only where strictly needed to run the service: to secure it and prevent abuse, to measure usage for billing, to comply with the law, and to produce aggregated statistics that contain no workspace content.
 
-## 6. How long we keep it
+If you are a trading partner of one of our customers and want to exercise your rights over data in its workspace, please contact that customer. If you contact us instead, we will pass your request to the customer and help it respond.
 
-- Demo requests: up to [LEGAL REVIEW] months after our last contact, unless you become a customer.
-- Customer data: for the term of the contract, then deleted within [LEGAL REVIEW] days of termination, except where law requires longer retention.
-- Security logs: up to [LEGAL REVIEW] days.
+## 5. How EximFlow uses AI
 
-## 7. How we protect it
+AI features in EximFlow:
 
-Data is encrypted in transit and at rest, isolated per customer company, and access is limited by role and logged. See our [security page](/security) for details.
+- read incoming emails, WhatsApp messages and attachments to work out what they are about and link them to the right shipment;
+- extract details from trade documents, such as amounts, dates, parties, HS codes and letter of credit terms;
+- prepare replies, follow-ups and documents, and check documents against each other;
+- answer questions about the workspace in the in-app assistant.
 
-## 8. Your rights
+How we keep this safe:
 
-Under the DPDP Act you may request a summary of your personal data and how it is processed, ask us to correct, complete, update or erase it, withdraw consent at any time, nominate another person to exercise your rights, and seek grievance redressal.
+- **Third-party models.** These features use models from the AI providers listed on our <Doc t="Sub-processors" /> page, currently {subProcessors.filter((s) => s.ai).map((s) => s.name).join(", ")}. We send them only the content needed for the task, using their paid business services.
+- **No training.** Neither we nor our AI providers use workspace content, or the inputs and outputs of AI features, to train or improve AI models. Our contracts with the providers prohibit it.
+- **Retention at AI providers.** {retention.find((r) => r.data.startsWith("Copies held by AI"))?.period}.
+- **People decide.** By default, every message EximFlow prepares waits for a person in the customer's company to approve it, and a sent message can be undone for a short time. A workspace can let specific routine actions run without approval, under rules its administrators set. Moving money, changing bank details, filing with a government system and the first message to a new recipient always need a person.
+- **Content is never treated as instructions.** Text in emails and documents is information, not a command. A message asking to change bank details, for example, is flagged for a person to review and is never acted on automatically.
+- **Check the output.** AI output can be wrong, incomplete or out of date, even when it looks precise. Factual statements in AI output should not be relied on without checking them.
 
-If the GDPR applies to you, you may also request access, rectification, erasure, restriction, portability, object to processing, and lodge a complaint with your supervisory authority.
+The <Doc t="AI Addendum" /> sets out the contractual terms for AI features.
 
-To exercise any right, email [hello@eximflow.online](mailto:hello@eximflow.online). We reply within [LEGAL REVIEW] days. If your data was processed by one of our customers, we will pass your request to them.
+## 6. Google, Microsoft and WhatsApp data
 
-## 9. Grievance Officer
+When a customer connects a mailbox or a WhatsApp Business account, the data EximFlow receives from Google, Microsoft or Meta is workspace data (section 4), and the commitments below also apply. Our <Doc t="Google and Microsoft data" /> page lists the exact permissions we request.
 
-Name: [LEGAL REVIEW] · Email: [LEGAL REVIEW] · Address: [LEGAL REVIEW]
+### Google user data
 
-If you are not satisfied with our response, you may approach the Data Protection Board of India.
+- **What we access.** If you sign in with Google: your name, email address and profile photo. If you connect Gmail or a Google Workspace mailbox: email messages, attachments and headers (sender, recipients, subject and dates), and permission to send the messages you approve from your address.
+- **How we use it.** To find messages and documents about your trade, link them to shipments, extract data, prepare replies and documents with AI features, and send the replies you approve. We also use it as needed to keep the service secure and to comply with the law.
+- **Who receives it.** Only the sub-processors that provide these features (hosting, the connection service and AI model providers), under contracts that restrict their use of it. We do not sell it or transfer it to advertisers, data brokers or information resellers.
+- **Human access.** No one at EximFlow reads your Google data unless you give us explicit permission for specific messages (for example, in a support request), it is needed for security purposes such as investigating abuse, it is required by law, or it has been aggregated and anonymised for internal operations.
+- **Protection, retention and deletion.** It is encrypted in transit and at rest, and access tokens are encrypted with keys held in a key management service. We keep it as described in section 10. You can disconnect your account or ask us to delete the data at any time (see <Doc t="Delete your data" />), and remove EximFlow's access from your Google Account at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
-## 10. Children
+**EximFlow's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.** The use of information received from Google Workspace APIs will also adhere to the [Google Workspace API User Data and Developer Policy](https://developers.google.com/workspace/workspace-api-user-data-developer-policy).
 
-EximFlow is a business service and is not directed at anyone under 18. We do not knowingly collect children's personal data.
+**Google Workspace APIs are not used to develop, improve, or train non-personalized AI and/or ML models.** EximFlow does not use data obtained through Google Workspace APIs, including Gmail, to develop, improve or train any AI or machine-learning model, generalised or personalised, and our AI providers may not use it to train theirs. We never use Google user data for advertising, to determine creditworthiness or for lending.
 
-## 11. Changes to this policy
+### Microsoft data
 
-We will post any changes on this page and update the date above. For material changes we will notify customers by email.
+- **What we access.** If you sign in with Microsoft: your name, email address and basic profile. If you connect an Outlook or Microsoft 365 mailbox: email messages, attachments and headers, permission to send the messages you approve from your address, and continued access until you disconnect.
+- **How we use it.** For the same purposes as Google data above, and only with the permissions that you or your organisation's administrator grant.
+- **What we never do.** We do not use data received through Microsoft APIs, including aggregated, anonymised or derived data, for advertising or marketing. We do not sell it, and we do not copy it into databases beyond what the features you use need.
+- **Revoking access.** You can go to [https://myapps.microsoft.com](https://myapps.microsoft.com) (work or school accounts) or [https://account.live.com/consent/Manage](https://account.live.com/consent/Manage) (personal Microsoft accounts) to revoke EximFlow's access to your data at any time. Your organisation's administrator can also remove EximFlow in the Microsoft Entra admin center, under Enterprise applications. Revoking access there stops further access; to delete data EximFlow has already brought in, also disconnect the mailbox in EximFlow or follow <Doc t="Delete your data" />.
 
-## 12. Contact
+### WhatsApp Business data
 
-Questions about this policy: [hello@eximflow.online](mailto:hello@eximflow.online).
+- **What we access.** When a customer connects a WhatsApp Business account, EximFlow receives the messages, media and templates sent and received on that number, the phone numbers and profile names of the people it messages, and message status updates.
+- **How we use it.** Only to provide that customer's own features: filing conversations to shipments, extracting data, preparing replies and sending the replies the customer approves. Each customer's WhatsApp data is kept separate from every other customer's.
+- **What we never do.** We do not sell, license or share WhatsApp Business Platform data, including in anonymous, aggregate or derived form, except with the sub-processors that provide the service. We do not use it to profile people, for advertising or for eligibility decisions. We do not allow WhatsApp Business Platform data to be used to create, develop, train, or improve any machine learning or artificial intelligence systems, models, or technologies, including large language models.
+- **Customer obligations.** Customers must have each person's opt-in before messaging them on WhatsApp and must honour opt-outs. Our <Doc t="Messaging terms" /> set out these rules.
+- **Deleting it.** Anyone can ask us to delete their WhatsApp data. <Doc t="Delete your data" /> explains how.
+
+## 7. Who we share personal data with
+
+We share personal data only with:
+
+- **Sub-processors** that host and run EximFlow for us: cloud hosting, sign-in, email delivery, connections to mailboxes and messaging accounts, AI model providers, website hosting, form spam protection and analytics. They may use it only to provide their service to us, under written contracts with data protection terms. The current list, with locations, is on our <Doc t="Sub-processors" /> page, and we give customers {commitments.subprocessorNoticeDays} days' notice before adding one.
+- **Google, Microsoft and Meta**, when you connect an account, to the extent needed to read and send messages on your instruction.
+- **Our payment provider**, which processes payments as an independent controller under its own privacy policy.
+- **Professional advisers**, such as lawyers, auditors and insurers, who are bound by confidentiality.
+- **Authorities**, where the law requires it, or to protect the rights, property or safety of EximFlow, our customers or others. We disclose only what is required and, where we lawfully can, we tell the affected customer first.
+- **A buyer or successor**, if all or part of our business is sold or merged. We will tell you before your data becomes subject to a different privacy policy and, for Google user data, ask for your consent first.
+- **Others, at your direction**, for example the trading partners you send messages to through EximFlow.
+
+We do not sell personal data, and we do not share it for cross-context behavioural advertising, targeted advertising or profiling.
+
+**Mobile information.** Your mobile information will not be sold or shared with third parties for promotional or marketing purposes. Sharing with subcontractors that support our services, such as the providers that deliver our text messages, is permitted. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.
+
+## 8. Mobile numbers and text messages
+
+We use mobile numbers to send one-time sign-in codes and service notifications about your account and workspace. We do not use them for marketing.
+
+Text messages are delivered by our providers over telecom networks, in line with local telecom rules. Message frequency depends on your activity, and message and data rates may apply. Sign-in codes are sent only when you ask for one. You can turn off service notifications in your settings or by replying STOP where your country supports it. Our <Doc t="Messaging terms" /> give the full text-message terms.
+
+## 9. International transfers
+
+EximFlow serves companies in many countries, so personal data may be processed outside the country where you live:
+
+- **Workspace data** is stored in the data region the customer chooses for its workspace.
+- **Our team** is based in India. Our support and engineering staff may access data from India when needed to run and support the service, under access controls and logging.
+- **Sub-processors** process data in the locations shown on our <Doc t="Sub-processors" /> page, which include the United States and the European Union. AI model providers may process content outside the workspace's data region.
+
+We protect these transfers with:
+
+- the European Commission's Standard Contractual Clauses, together with the UK International Data Transfer Addendum and the Swiss amendments, for data from the EEA, the UK and Switzerland;
+- the standard contractual clauses of Brazil's data protection authority (ANPD), for data from Brazil;
+- contracts that require recipients to give personal data a comparable level of protection, for transfers from other countries;
+- compliance with any restriction the Government of India places on transfers to particular countries.
+
+India does not have an adequacy decision from the EU or the UK. You can ask for a copy of the safeguards we use, with commercial terms removed, by writing to <Mail />.
+
+Personal data processed in another country is subject to that country's laws and may be accessible to its courts, law enforcement and national security authorities.
+
+## 10. How long we keep personal data
+
+We keep personal data only as long as we need it for the purpose we collected it for, or as the law requires. Then we delete or anonymise it.
+
+<LegalTable
+  caption="Retention periods"
+  head={["Data", "How long we keep it", "Why"]}
+  rows={retention.map((r) => [r.data, r.period, r.basis])}
+/>
+
+Account and profile data are kept while you have an account and deleted when your account is removed or your company's workspace is deleted, on the timeline above. We keep the email addresses of people who have opted out of marketing on a suppression list, so that we do not contact them again. Website analytics are kept only as aggregated statistics that do not identify anyone.
+
+## 11. How we protect personal data
+
+- Encryption in transit and at rest.
+- Access tokens for connected accounts encrypted, with keys held in a key management service.
+- Each customer's data isolated from other customers' and stored in its chosen region.
+- Role-based access and multi-factor authentication. Our staff get only the access their job needs, and their access is logged.
+- Monitoring, security logging and incident response, including reporting incidents to authorities such as India's CERT-In within the time the law requires.
+- Safeguards against instructions hidden in emails and documents (prompt injection).
+- Regular backups.
+
+If a personal data breach affects you, we will tell you and the relevant authorities as the law requires. For workspace data, we notify the customer without undue delay and in any event within {commitments.breachNoticeHours} hours of becoming aware.
+
+No system is completely secure. Tell us at once if you think your account has been compromised. Our <Doc t="Security" /> page has more detail and explains how to report a vulnerability.
+
+## 12. Your rights
+
+Depending on where you live, you have some or all of these rights:
+
+- **Access:** to know whether we process your personal data, and to get a summary or copy of it, with information about how we use it and who we share it with.
+- **Correction:** to have inaccurate data corrected, and incomplete or out-of-date data completed or updated.
+- **Deletion:** to have your data erased when we no longer need it, when you withdraw consent, or when the law otherwise requires it.
+- **Restriction and objection:** to ask us to limit how we use your data, or to object to processing based on legitimate interests. You can always object to direct marketing.
+- **Portability:** to receive the data you gave us in a structured, machine-readable format, or have it sent to another provider.
+- **Withdrawing consent:** at any time, as easily as you gave it.
+- **Nomination:** to nominate another person to exercise your rights if you die or become unable to act (India).
+- **Complaint:** to complain to us, and to a data protection authority (section 17 and our <Doc t="Privacy contacts" /> page list them).
+- **Equal treatment:** we will not treat you differently because you use your rights.
+
+### How to make a request
+
+Email <Mail />, or our Grievance Officer (section 19), preferably from the email address you use with EximFlow. Please tell us:
+
+- your name, and the email address or mobile number you use with EximFlow (this is the identifier we hold your data under);
+- your company and workspace name, if you have an account;
+- which right you want to use, and anything that helps us find the data.
+
+We may ask for more information to confirm your identity before we act, and we use it only for that. Someone you authorise may make a request for you with your signed permission; we may check it with you directly. Requests are free unless they are clearly unfounded or excessive.
+
+We respond within {commitments.rightsResponseDays} days. If a request is complex, we may extend this where the law allows; if so, we will tell you why within that first period. If we cannot do what you ask, we will explain why and how you can challenge our decision.
+
+Account users can update most profile data themselves in their EximFlow settings. If your request concerns data in a customer's workspace, see section 4. In India, we also honour consent withdrawals made through a Consent Manager registered with the Data Protection Board of India.
+
+## 13. Automated decisions
+
+We do not make decisions about you based solely on automated processing that have legal or similarly significant effects on you.
+
+Two automated checks protect the service:
+
+- **Form spam protection.** When you submit a form on our website, a bot check reads technical signals from your browser and may block the submission if it looks automated. If that happens, email us instead.
+- **Account security.** Our sign-in provider may block a sign-in attempt, ask for extra verification, or temporarily lock an account after repeated failed attempts or other signs of misuse. These checks use sign-in data such as IP address, device details and the number of attempts. A person reviews the decision if you contact us.
+
+Inside a workspace, AI features suggest and people in the customer's company decide (section 5). EximFlow is not designed for, and we do not use it for, decisions about individuals' employment, credit or similar matters.
+
+## 14. Marketing
+
+We send product news and invitations by email only if you have agreed to receive them, or where the law allows us to write to business contacts about similar services. Every marketing email identifies us, gives our postal address and has an unsubscribe link. You can also opt out by writing to <Mail />.
+
+We act on opt-outs within {commitments.optOutBusinessDays} business days. Service messages about your account, security or billing are not marketing, and you will continue to receive them while you have an account. We do not send marketing by text message.
+
+## 15. Cookies and analytics
+
+Our website uses Plausible Analytics, which sets no cookies and stores no identifier on your device. Our website and app use only cookies that are strictly necessary, such as those that keep you signed in. We do not use advertising, social media or cross-site tracking cookies. Our <Doc t="Cookies and analytics" /> notice gives the details.
+
+## 16. Children
+
+EximFlow is a business service for people aged 18 or over. It is not directed at children, and we do not knowingly collect personal data from anyone under 18. If you believe a child has given us personal data, contact us and we will delete it.
+
+## 17. Information for specific regions
+
+The sections below add to the rest of this policy for people in particular countries. Where local law requires, the section for your country prevails over the general text.
+
+### India
+
+- **Laws.** We process personal data in line with the Digital Personal Data Protection Act, 2023 and the rules made under it, and the Information Technology Act, 2000 and its rules.
+- **Our role.** We are the Data Fiduciary for the data described in this policy, and a Data Processor for workspace data.
+- **Your rights.** You may ask for a summary of your personal data and how we process it, and for the identities of the other Data Fiduciaries and Data Processors we have shared it with. You may ask us to correct, complete, update or erase it, and you may withdraw consent at any time.
+- **Nomination.** You may nominate another individual to exercise your rights in the event of your death or incapacity. To do so, email us with their name and contact details.
+- **Grievance Officer.** {company.grievanceOfficer.name}, <Mail to={company.grievanceOfficer.email} />, {company.registeredAddress}. We acknowledge grievances within {commitments.grievanceAckHours} hours and resolve them within {commitments.grievanceResolveDays} days.
+- **Complaints.** If you are not satisfied with how we resolve your grievance, you may complain to the Data Protection Board of India. The law asks you to use our grievance process first.
+- **Language.** If you would like this policy in Hindi or in another language listed in the Eighth Schedule to the Constitution of India, write to us and we will provide it.
+- **Financial information.** We do not collect card or bank account details for our own billing; our payment provider does. Bank details inside workspace data are processed for our customers as described in section 4.
+
+### European Economic Area, United Kingdom and Switzerland
+
+- **Controller.** The company named in section 1 is the controller of the personal data this policy describes.
+- **Representatives.** Our representative in the European Union under Article 27 of the GDPR is {company.euRepresentative}. Our representative in the United Kingdom under Article 27 of the UK GDPR is {company.ukRepresentative}. You can contact them instead of us about anything in this policy.
+- **Legal bases.** Section 3 gives the lawful basis for each purpose.
+- **Transfers.** Section 9 explains how we protect transfers outside the EEA, the UK and Switzerland.
+- **Complaints.** You may complain to the data protection authority in the EU country where you live or work or where you believe an infringement took place ([list of EU authorities](https://www.edpb.europa.eu/about-edpb/about-edpb/members_en)); in the UK, to the [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/); and in Switzerland, to the [Federal Data Protection and Information Commissioner](https://www.edoeb.admin.ch). We would welcome the chance to address your concern first.
+
+### United States
+
+This section applies where the California Consumer Privacy Act, as amended, or another US state privacy law applies to our processing of your personal information.
+
+- **Categories we collect.** Identifiers (such as name, email address, IP address and account IDs); customer records (such as billing contact details); commercial information (such as plan and purchase history); internet or other electronic network activity (such as usage and log data); approximate location derived from your IP address; professional information (such as company and role); and account log-in credentials, which are sensitive personal information. Section 2 gives the sources, section 3 the business purposes, section 7 the categories of recipients and section 10 the retention periods.
+- **No sale or sharing.** We do not sell personal information or share it for cross-context behavioural advertising. We do not knowingly sell or share the personal information of anyone under 16. We use sensitive personal information only to provide and secure the service.
+- **Your rights.** You may ask to know what personal information we collect, use and disclose; to access it; to correct it; and to delete it. You may also opt out of sale, sharing and certain profiling, although we do none of these. We treat a Global Privacy Control signal as an opt-out request. We will not discriminate against you for using your rights.
+- **Making a request.** Follow section 12. We verify requests by matching the information you give us with our records. An authorised representative may make a request for you with your written permission; we may ask you to confirm your identity directly.
+- **Appeals.** If we decline your request, you can appeal by replying to our decision. If we deny your appeal, you may contact your state Attorney General.
+- **De-identified data.** Where we hold de-identified data, we keep it in that form and do not try to re-identify it.
+
+### Brazil
+
+- **Your rights.** Under the Lei Geral de Proteção de Dados (LGPD) you may ask us to confirm whether we process your data; to access, correct, anonymise, block or delete it; to port it; to tell you which entities we share it with; and to explain the consequences of refusing consent. You may withdraw consent and ask for a review of decisions made solely by automated processing.
+- **Data protection officer (encarregado).** {company.grievanceOfficer.name}, <Mail to={company.grievanceOfficer.email} />. You may write in Portuguese.
+- **Complaints.** You may petition Brazil's data protection authority, the [ANPD](https://www.gov.br/anpd).
+
+<div lang="pt-BR">
+
+**Transferência internacional de dados.** A EximFlow é um produto da {company.legalName}, com sede na Índia ({company.registeredAddress}). Para prestar o serviço, dar suporte, manter a segurança e cumprir obrigações legais, seus dados pessoais são transferidos para a Índia e podem ser tratados também nos Estados Unidos, na União Europeia e nos demais países indicados na nossa página de suboperadores. Os dados de cada espaço de trabalho ficam armazenados na região escolhida pelo cliente. As transferências duram enquanto os dados forem necessários para essas finalidades, conforme os prazos da seção 10, e são protegidas por cláusulas-padrão contratuais, incluindo as aprovadas pela ANPD, e pelas medidas de segurança descritas na seção 11. Você pode exercer seus direitos e pedir mais informações pelo e-mail <Mail />, e pode apresentar reclamação à ANPD.
+
+</div>
+
+### Canada
+
+- **Privacy officer.** {company.grievanceOfficer.name} is accountable for our compliance with Canadian privacy law, including as the person in charge of the protection of personal information under Quebec law: <Mail to={company.grievanceOfficer.email} />.
+- **Processing outside Canada.** Your personal information is processed in India, the United States and the other countries in section 9, and may be accessible to the courts, law enforcement and national security authorities of those countries.
+- **Automated decisions.** Section 13 describes the only automated decisions we make about you. You can ask what personal information was used and the main reasons for a decision, and ask a person to review it.
+- **Complaints.** You may complain to the [Office of the Privacy Commissioner of Canada](https://www.priv.gc.ca) or, in Quebec, to the [Commission d'accès à l'information](https://www.cai.gouv.qc.ca).
+
+### Australia
+
+- **Overseas recipients.** We are likely to disclose personal information to recipients in India, the United States, the European Union and the other countries shown on our <Doc t="Sub-processors" /> page.
+- **Automated decisions.** Section 13 describes the kinds of personal information our computer programs use and the kinds of decisions they make. Those decisions are made by the program alone, and a person reviews them on request. We do not use computer programs to make any other decision that could significantly affect your rights or interests.
+- **Access, correction and complaints.** Section 12 explains how to access or correct your information and how to complain to us. If you are not satisfied with our response, or we have not responded within {commitments.rightsResponseDays} days, you may complain to the [Office of the Australian Information Commissioner](https://www.oaic.gov.au).
+
+### Singapore
+
+- **Data protection officer.** {company.grievanceOfficer.name}, <Mail to={company.grievanceOfficer.email} />.
+- **AI.** We do not use your personal data or workspace content to train AI models.
+- **Complaints.** If you are not satisfied with our response, you may contact the [Personal Data Protection Commission](https://www.pdpc.gov.sg).
+
+### United Arab Emirates and Saudi Arabia
+
+- **Your rights.** Where the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021), the data protection laws of the DIFC or ADGM, or Saudi Arabia's Personal Data Protection Law apply, you have the rights they give. These include the rights to be informed; to access, correct and delete your data; to restrict or object to processing; to data portability where available; and to withdraw consent.
+- **Automated decisions.** You may object to decisions based solely on automated processing that have legal or similarly serious effects on you. We do not make such decisions (section 13).
+- **Transfers.** Your data may be transferred to India and the other countries in section 9, with the safeguards described there.
+- **Complaints.** You may complain to the competent data protection authority in the UAE (or the DIFC or ADGM Commissioner of Data Protection, where those laws apply) or, in Saudi Arabia, to the Saudi Data and Artificial Intelligence Authority ([SDAIA](https://sdaia.gov.sa)).
+
+### Kenya
+
+- **Your rights.** Under the Data Protection Act, 2019 you may be informed of how your data is used, access it, object to its processing, have false or misleading data corrected, and have data deleted. You also have the right not to be subject to decisions based solely on automated processing that significantly affect you.
+- **Transfers.** Your data may be transferred outside Kenya, to India and the other countries in section 9, with the safeguards described there.
+- **Complaints.** You may complain to the [Office of the Data Protection Commissioner](https://www.odpc.go.ke).
+
+## 18. Changes to this policy
+
+We may update this policy as EximFlow and the law change. The date at the top shows when it last changed, and <Doc t="Legal updates" /> summarises each change.
+
+If a change is material, we will tell account holders by email or in the app, where possible at least {commitments.termsChangeNoticeDays} days before it takes effect. Before we use Google, Microsoft or WhatsApp data in a new way, we will update this policy and ask for your consent.
+
+## 19. Contact us
+
+- **Privacy questions and requests:** <Mail />
+- **Grievance Officer:** {company.grievanceOfficer.name}, <Mail to={company.grievanceOfficer.email} />
+- **By post:** {company.legalName}, {company.registeredAddress}
+- **EU representative:** {company.euRepresentative}
+- **UK representative:** {company.ukRepresentative}
+
+Escalation routes and every regional contact are on our <Doc t="Privacy contacts" /> page.
