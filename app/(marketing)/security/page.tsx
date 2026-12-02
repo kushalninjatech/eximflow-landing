@@ -79,6 +79,10 @@ export default function SecurityPage() {
               );
             })}
           </ol>
+          <p className="mt-3 flex items-center justify-end gap-2 text-[0.8125rem] text-white/60">
+            <span aria-hidden className="size-1 rounded-full bg-white/40" />
+            {security.sample}
+          </p>
         </div>
       </section>
 

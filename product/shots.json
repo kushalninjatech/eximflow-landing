@@ -1,0 +1,26 @@
+{
+  "$comment": "Real product screenshots for the landing page (scripts/product-shots.mjs). Captured from the running web app (FRONTEND_URL, mock data: synthetic tenant Meridian Exports). steps: click = text to click; wait = ms; cookies: ef_theme / ef_locale.",
+  "defaults": { "width": 1440, "height": 900, "scale": 2 },
+  "shots": [
+    { "name": "operations", "route": "/" },
+    { "name": "operations-dark", "route": "/", "cookies": { "ef_theme": "dark" } },
+    { "name": "operations-ar", "route": "/", "cookies": { "ef_locale": "ar" } },
+    { "name": "shipments", "route": "/shipments" },
+    { "name": "shipment", "route": "/shipments/EXP-0418" },
+    { "name": "approvals", "route": "/approvals" },
+    { "name": "inbox", "route": "/inbox", "steps": [{ "click": "PO 4500-2231" }] },
+    { "name": "purser", "route": "/purser", "steps": [{ "click": "What could miss the vessel" }, { "wait": 2500 }] },
+    { "name": "documents", "route": "/documents" },
+    { "name": "desks", "route": "/ai/desks" },
+    { "name": "autonomy", "route": "/ai/autonomy" },
+    { "name": "automations", "route": "/automations" },
+    { "name": "pipeline", "route": "/sales" },
+    { "name": "letters-of-credit", "route": "/letters-of-credit" },
+    { "name": "realisation", "route": "/payments/realisation" },
+    { "name": "reports", "route": "/reports" },
+    { "name": "country-packs", "route": "/settings/country-packs" },
+    { "name": "integrations", "route": "/integrations" },
+    { "name": "phone-approvals", "route": "/approvals", "width": 390, "height": 844, "scale": 3 },
+    { "name": "phone-operations", "route": "/", "width": 390, "height": 844, "scale": 3 }
+  ]
+}

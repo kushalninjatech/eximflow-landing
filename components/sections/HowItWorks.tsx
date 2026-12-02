@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { howItWorks } from "@/content/sections";
 import { HowScroll } from "./story/HowScroll";
-import { HowFrame, HowShot } from "./story/HowWindow";
+import { HowFrame, HowPhone, HowShot } from "./story/HowWindow";
 import { howCss } from "./story/how-css";
 
 /**
@@ -35,12 +35,12 @@ export function HowItWorks() {
               <br />
               {rest.join(". ")}
             </h2>
-            <p className="mt-5 max-w-[30rem] text-pretty text-[1.125rem] leading-[1.55] text-white/72 lg:text-[1.1875rem]">{c.lede}</p>
+            <p className="mt-5 max-w-[30rem] text-pretty text-[1.125rem] leading-[1.55] text-white/72 lg:text-[1.1875rem] [@media(min-width:1200px)_and_(max-height:820px)]:mt-4 [@media(min-width:1200px)_and_(max-height:820px)]:text-[1.0625rem] [@media(min-width:1200px)_and_(max-height:820px)]:leading-[1.5]">{c.lede}</p>
 
-            <ol data-rail className="mt-12 lg:mt-10 [@media(min-width:1200px)_and_(max-height:820px)]:mt-7">
+            <ol data-rail className="mt-12 lg:mt-10 [@media(min-width:1200px)_and_(max-height:820px)]:mt-6">
               {c.steps.map((step, i) => (
                 <li key={step.n} data-i={i} className="hiw-step mt-14 first:mt-0">
-                  <div className="hiw-text relative pl-14 [@media(min-width:1200px)_and_(max-height:820px)]:pb-5!">
+                  <div className="hiw-text relative pl-14 [@media(min-width:1200px)_and_(max-height:820px)]:pb-4!">
                     {/* rail segment: fills with scroll while this step is active */}
                     <span aria-hidden className="hiw-rail absolute bottom-0 left-[15px] top-[38px] w-0.5 rounded-full bg-white/10">
                       <span
@@ -54,7 +54,7 @@ export function HowItWorks() {
                       <span className="hiw-num relative text-[0.875rem] font-semibold tabular-nums text-white">{step.n}</span>
                     </span>
                     <h3 className="hiw-t text-[1.5rem] font-semibold leading-[31px] tracking-[-0.02em] lg:text-[1.625rem]">{step.title}</h3>
-                    <p className="hiw-d mt-2 max-w-[34rem] text-pretty text-[1.0625rem] leading-[1.6] text-white/72 [@media(min-width:1200px)_and_(max-height:820px)]:text-[1rem]">
+                    <p className="hiw-d mt-2 max-w-[34rem] text-pretty text-[1.0625rem] leading-[1.6] text-white/72 [@media(min-width:1200px)_and_(max-height:820px)]:text-[0.9375rem] [@media(min-width:1200px)_and_(max-height:820px)]:leading-[1.5]">
                       {step.body}
                     </p>
                     <p className="sr-only">{step.description}</p>
@@ -65,6 +65,7 @@ export function HowItWorks() {
             </ol>
           </div>
           <HowFrame />
+          <HowPhone />
         </div>
       </HowScroll>
     </section>

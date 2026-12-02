@@ -9,11 +9,13 @@ import {
 } from "@/lib/leads/schema";
 
 const valid = {
-  intent: "demo",
+  intent: "partner",
   name: "Priya Sharma",
   email: "priya@sharmaexports.in",
   company: "Sharma Exports Pvt Ltd",
   country: "India",
+  role: "Owner or director",
+  trade: "Both",
   shipments: "11–50",
   tools: ["Tally", "Excel"],
   message: "",
@@ -42,10 +44,10 @@ describe("leadSchema", () => {
   });
 
   it("returns one readable message per invalid field", () => {
-    const r = parseLead({ ...valid, name: "", email: "not-an-email", company: " ", country: "Atlantis", shipments: "", consent: false });
+    const r = parseLead({ ...valid, name: "", email: "not-an-email", company: " ", country: "Atlantis", role: "", trade: "Barter", shipments: "", consent: false });
     expect(r.ok).toBe(false);
     if (r.ok) return;
-    expect(Object.keys(r.fieldErrors).sort()).toEqual(["company", "consent", "country", "email", "name", "shipments"]);
+    expect(Object.keys(r.fieldErrors).sort()).toEqual(["company", "consent", "country", "email", "name", "role", "shipments", "trade"]);
     expect(r.fieldErrors.email).toMatch(/valid email/i);
     expect(r.fieldErrors.name).toMatch(/name/i);
     expect(r.fieldErrors.consent).toMatch(/tick/i);
@@ -67,18 +69,20 @@ describe("leadSchema", () => {
   });
 
   it("rejects unknown tools", () => {
-    const r = parseLead({ ...valid, tools: ["SAP"] });
+    const r = parseLead({ ...valid, tools: ["Lotus 1-2-3"] });
     expect(r.ok).toBe(false);
   });
 
-  it("falls back to the demo intent for anything unexpected", () => {
+  it("falls back to the design-partner intent for anything unexpected", () => {
     const r = leadSchema.safeParse({ ...valid, intent: "<script>" });
-    expect(r.success && r.data.intent).toBe("demo");
-    expect(leadSchema.parse({ ...valid, intent: "shipments" }).intent).toBe("shipments");
+    expect(r.success && r.data.intent).toBe("partner");
+    expect(leadSchema.parse({ ...valid, intent: "demo" }).intent).toBe("demo");
   });
 
-  it("lists India first and Other last, with the four shipment bands", () => {
-    expect(countries[0]).toBe("India");
+  it("lists countries alphabetically with Other last, and the four shipment bands", () => {
+    const named = countries.slice(0, -1);
+    expect([...named].sort((a, b) => a.localeCompare(b))).toEqual(named);
+    expect(countries).toContain("India");
     expect(countries.at(-1)).toBe("Other");
     expect(shipmentBands).toEqual(["1–10", "11–50", "51–200", "200+"]);
   });
@@ -92,13 +96,15 @@ describe("leadFromFormData", () => {
         ["email", "priya@sharmaexports.in"],
         ["company", "Sharma Exports"],
         ["country", "India"],
+        ["role", "Documentation"],
+        ["trade", "Export"],
         ["shipments", "200+"],
         ["tools", "Tally"],
         ["tools", "Zoho"],
         ["consent", "on"],
       ]),
     );
-    expect(raw.intent).toBe("demo");
+    expect(raw.intent).toBe("partner");
     expect(raw.tools).toEqual(["Tally", "Zoho"]);
     expect(raw.consent).toBe(true);
     expect(raw.message).toBe("");
@@ -113,8 +119,9 @@ describe("leadFromFormData", () => {
 
 describe("isIntent", () => {
   it("accepts only known intents", () => {
+    expect(isIntent("partner")).toBe(true);
     expect(isIntent("demo")).toBe(true);
-    expect(isIntent("shipments")).toBe(true);
+    expect(isIntent("shipments")).toBe(false);
     expect(isIntent("pricing")).toBe(false);
     expect(isIntent(undefined)).toBe(false);
   });

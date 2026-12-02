@@ -153,8 +153,8 @@ export function Header() {
             >
               Sign in
             </a>
-            <Button href={cta.demo.href} variant={onDark ? "light" : "primary"} trackAs="header" className="hidden sm:inline-flex">
-              {cta.demo.label}
+            <Button href={cta.primary.href} variant={onDark ? "light" : "primary"} trackAs="header" className="hidden sm:inline-flex">
+              {cta.primary.label}
             </Button>
             <button
               type="button"
@@ -251,11 +251,11 @@ export function Header() {
             </li>
           </ul>
           <div className="mt-8 grid gap-3">
-            <Button href={cta.demo.href} variant="light" size="lg" trackAs="mobile-menu" onClick={() => setOpen(false)}>
-              {cta.demo.label}
+            <Button href={cta.primary.href} variant="light" size="lg" trackAs="mobile-menu" onClick={() => setOpen(false)}>
+              {cta.primary.label}
             </Button>
-            <Button href={cta.shipments.href} variant="ghost-dark" size="lg" trackAs="mobile-menu" onClick={() => setOpen(false)}>
-              {cta.shipments.label}
+            <Button href={cta.secondary.href} variant="ghost-dark" size="lg" trackAs="mobile-menu" onClick={() => setOpen(false)}>
+              {cta.secondary.label}
             </Button>
           </div>
         </nav>

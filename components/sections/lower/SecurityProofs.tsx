@@ -9,7 +9,7 @@ import { Lock } from "../parts/Icons";
 const panel =
   "rounded-[14px] border border-white/10 bg-navy shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_30px_60px_-30px_rgb(0_0_0/0.7)]";
 
-/** 1 · Nothing goes out without your rules: the approval rules panel. */
+/** 1 · Nothing goes out without your rules: autonomy levels, two of them locked as never automatic. */
 export function RulesProof() {
   const r = security.rules;
   return (
@@ -19,39 +19,36 @@ export function RulesProof() {
         <span>{security.isolation.you}</span>
       </figcaption>
       <ul>
-        {r.items.map((it) => {
-          const ask = it.setting === "Always ask";
-          return (
-            <li key={it.action} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-t border-white/8 px-5 py-4">
-              <div className="min-w-0">
-                <p className="text-[0.9375rem] font-medium leading-snug text-white">{it.action}</p>
-                {it.locked && (
-                  <p className="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-white/60">
-                    <Lock className="size-3.5" />
-                    {r.lockedNote}
-                  </p>
-                )}
-              </div>
-              <p className="flex shrink-0 rounded-full bg-navy-ink/70 p-1 text-[0.8125rem] font-medium">
-                <span className="sr-only">
-                  {r.settingLabel}: {it.setting}
+        {r.items.map((it) => (
+          <li key={it.action} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-t border-white/8 px-5 py-4 sm:flex-nowrap">
+            <div className="min-w-0 sm:flex-1">
+              <p className="text-[0.9375rem] font-medium leading-snug text-white">{it.action}</p>
+              {it.locked && <p className="mt-1 text-[0.8125rem] leading-snug text-white/60">{r.lockedNote}</p>}
+            </div>
+            <p className="shrink-0 text-[0.8125rem] font-medium">
+              <span className="sr-only">{r.settingLabel}: </span>
+              {it.locked ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-ink/70 px-3 py-1 text-white/85 ring-1 ring-white/12">
+                  <Lock className="size-3.5" />
+                  {it.setting}
                 </span>
-                <span aria-hidden className={`rounded-full px-3 py-1 ${ask ? "bg-white text-navy" : "text-white/60"}`}>
-                  {r.options.ask}
+              ) : (
+                <span className="inline-flex rounded-full bg-[linear-gradient(90deg,var(--color-cyan),var(--color-blue)_55%,var(--color-coral))] p-px">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-[3px] text-white">
+                    <span aria-hidden className="size-1.5 rounded-full bg-cyan shadow-[0_0_8px_rgb(10_210_238/0.9)]" />
+                    {it.setting}
+                  </span>
                 </span>
-                <span aria-hidden className={`rounded-full px-3 py-1 ${ask ? "text-white/60" : "bg-cyan text-navy-ink"}`}>
-                  {r.options.allow}
-                </span>
-              </p>
-            </li>
-          );
-        })}
+              )}
+            </p>
+          </li>
+        ))}
       </ul>
     </figure>
   );
 }
 
-/** 2 · Your data stays yours: one company's data, walled off from every other, in an India region. */
+/** 2 · Your data stays yours: one company's data, walled off from every other, in its data region. */
 export function IsolationProof() {
   const d = security.isolation;
   return (
@@ -116,6 +113,40 @@ export function InjectionProof() {
         {m.after}
       </blockquote>
       <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-coral/25 bg-coral/[0.07] px-5 py-3.5">
+        <span className="inline-flex items-center gap-2 rounded-full border border-coral/60 px-2.5 py-1 text-[0.8125rem] font-medium text-white">
+          <span aria-hidden className="size-1.5 rounded-full bg-coral shadow-[0_0_8px_rgb(249_125_91/0.9)]" />
+          {m.flag}
+        </span>
+        <span className="text-[0.8125rem] text-white/72">{m.note}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** 3, compact: the same flagged email as one strip (home page). */
+export function InjectionStrip() {
+  const m = security.injection;
+  return (
+    <figure className={`${panel} grid grid-cols-[minmax(0,1fr)] overflow-hidden lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)_auto] lg:items-center`}>
+      <div className="space-y-1 border-b border-white/8 px-5 py-3.5 text-[0.8125rem] lg:border-b-0 lg:border-r">
+        <p className="flex gap-2 text-white/60">
+          <span className="w-14 shrink-0">From</span>
+          <span className="min-w-0 truncate font-mono text-white/85">{m.from}</span>
+        </p>
+        <p className="flex gap-2 text-white/60">
+          <span className="w-14 shrink-0">Subject</span>
+          <span className="min-w-0 truncate font-mono text-white/85">{m.subject}</span>
+        </p>
+      </div>
+      <blockquote className="px-5 py-3.5 text-[0.9375rem] leading-[1.55] text-white/80">
+        {m.before}
+        <del className="text-white/60 decoration-coral decoration-2">
+          <span className="sr-only">Struck through, not followed: </span>
+          {m.instruction}
+        </del>
+        {m.after}
+      </blockquote>
+      <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-coral/25 bg-coral/[0.07] px-5 py-3.5 lg:max-w-[17rem] lg:self-stretch lg:border-l lg:border-t-0">
         <span className="inline-flex items-center gap-2 rounded-full border border-coral/60 px-2.5 py-1 text-[0.8125rem] font-medium text-white">
           <span aria-hidden className="size-1.5 rounded-full bg-coral shadow-[0_0_8px_rgb(249_125_91/0.9)]" />
           {m.flag}

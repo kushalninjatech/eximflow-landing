@@ -208,12 +208,12 @@ html.lenis body {
 
 /* ---------- Film ---------- */
 #film {
-  --film-len: var(--len-desktop, 33);
+  --film-len: var(--len-desktop, 24);
   height: calc(var(--film-len) * 100svh + 100lvh);
 }
 @media (orientation: portrait) and (max-width: 900px) {
   #film {
-    --film-len: var(--len-phone, 28.5);
+    --film-len: var(--len-phone, 21.5);
   }
 }
 #film[data-mode="static"] {

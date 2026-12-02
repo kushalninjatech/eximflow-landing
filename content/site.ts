@@ -2,25 +2,31 @@ export const site = {
   name: "EximFlow",
   url: "https://eximflow.online",
   domain: "eximflow.online",
-  tagline: "Export paperwork, handled.",
+  tagline: "Stop chasing documents, cut-offs and payments.",
   description:
-    "EximFlow reads your email and documents, prepares and checks every export paper, tracks your containers and follows up on payments. You approve what matters.",
+    "The AI back office for exporters and importers. Reads email and WhatsApp, checks every trade document, watches cut-offs and chases payments. You approve.",
   email: "hello@eximflow.online",
   signInUrl: "https://app.eximflow.online",
 } as const;
 
-/** Primary CTA destinations. `intent` is stored with the lead so sales knows which button was used. */
+/**
+ * Calls to action. EximFlow is pre-launch: the main action is applying to the design-partner
+ * programme; the secondary action stays on the page. `intent` is stored with each application.
+ */
+const primary = { label: "Apply for early access", href: "/contact?intent=partner" } as const;
+const secondary = { label: "See how it works", href: "/#how-it-works" } as const;
+
 export const cta = {
-  demo: { label: "Book a demo", href: "/contact?intent=demo" },
-  shipments: { label: "See it on your shipments", href: "/contact?intent=shipments" },
+  primary,
+  secondary,
 } as const;
 
-export type CtaIntent = "demo" | "shipments";
+export type CtaIntent = "partner" | "demo";
 
 export const nav = [
-  { label: "How it works", href: "/#how-it-works" },
   { label: "Product", href: "/#product" },
+  { label: "AI", href: "/#ai" },
+  { label: "Global", href: "/#global" },
   { label: "Security", href: "/security" },
-  { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/#faq" },
 ] as const;

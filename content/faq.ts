@@ -5,41 +5,41 @@ export type FaqItem = { q: string; a: string };
 export const faq = {
   kicker: "FAQ",
   title: "Straight answers.",
-  lede: "What exporters ask us most. Anything else, write to us.",
+  lede: "What exporters and importers ask us most. Anything else, write to us.",
   contactLabel: "Still have a question?",
   email: site.email,
   items: [
     {
+      q: "Who is it for? Is it only for India?",
+      a: "Exporters, importers and merchant traders in any country, from a handful of people to a couple of hundred. Owners, sales, purchasing, operations and finance work in it together. India is one of thirteen country packs, alongside the EU, the UAE, the UK, the US, Brazil, Kenya and others, and countries without a pack of their own use the global one.",
+    },
+    {
       q: "Does it send emails on its own?",
-      a: "Not unless you allow it. By default every outgoing message waits for your approval. You can allow one exact kind of action for one type of recipient, for example shipment updates to known buyers. Payments, bank detail changes, first contact with a new recipient and government filings always need a person, whatever your rules say.",
+      a: "Only what you allow. By default everything it drafts waits for approval. For each kind of action and recipient you choose Always ask, Ask if unsure, or Act, then tell me, which runs with a short undo window and tells you after. Moving money, changing bank details, filing with a government system, accepting an LC amendment, changing what was agreed with the buyer, deleting data and the first message to a new recipient are never automatic, whatever the settings.",
     },
     {
-      q: "Does it work with Tally and Excel?",
-      a: "Yes. Invoices and receipts sync both ways with Tally, so your accounts team keeps working where it does today. Existing Excel trackers can be imported on day one, and any view in EximFlow can be exported back to Excel.",
-    },
-    {
-      q: "What about WhatsApp?",
-      a: "EximFlow connects to WhatsApp Business. Messages from buyers, forwarders and CHAs are read and linked to the right shipment, and replies are drafted for your approval, just like email.",
-    },
-    {
-      q: "How accurate is it, and what happens when it's unsure?",
-      a: "Every extracted field carries a confidence score and the page it came from. Fields below the threshold are flagged for review with the source highlighted on the original document, and nothing built on them goes out until a person checks them. Documents are also cross-checked against each other, so a wrong HS code or weight is caught before the BL is final.",
-    },
-    {
-      q: "Where is my data stored?",
-      a: "In an India region, isolated per company and encrypted in transit and at rest. Your data is never used to train shared models, and every action on it is in your audit trail. Details are on our security page.",
-    },
-    {
-      q: "How long does setup take?",
-      a: "Typically [CONFIRM] days. Connect your inbox and WhatsApp Business, link Tally, import open shipments from Excel, and set your approval rules. We do the setup with you on a call.",
-    },
-    {
-      q: "Do we need to change how we work with our CHA and forwarder?",
-      a: "No. They keep sending emails, WhatsApp messages and PDFs as they do today. EximFlow reads what arrives, checks it against your documents and drafts your replies.",
+      q: "Will it replace people on my team?",
+      a: "No. Desks are work areas your team supervises: they read what arrives, draft the next step and chase what is late, and people decide what leaves the company. It takes the chasing off their plate, so they can spend their time on buyers, suppliers and the exceptions that need judgement.",
     },
     {
       q: "Do you handle imports?",
-      a: "Imports are coming next. EximFlow is built for exports first; if you also import, tell us on the demo and we will add you to the early list.",
+      a: "Yes. Imports run in the same place as exports: IMP- shipments next to your EXP- ones, with supplier purchase orders, documents, booking, tracking and the import declaration your country pack defines, such as a bill of entry. Merchant traders run both side by side.",
+    },
+    {
+      q: "Which countries and languages does it support?",
+      a: "Country packs hold a country's ids, declarations, incentive schemes and dated rules. Packs today: India, the European Union, the United Arab Emirates, the United Kingdom, the United States, Brazil, China, Japan, Kenya, Mexico, South Africa, Türkiye and Vietnam; other countries use the global pack. The app is in English, Arabic (right to left), Spanish, French, Portuguese, German and Chinese, and every amount stays in its own currency.",
+    },
+    {
+      q: "Which accounting systems does it work with?",
+      a: "Tally today: invoices, credit notes and receipts post through a small bridge on the computer that runs Tally, and nothing posts until a record is final. QuickBooks Online and Xero are coming soon. You can also bring parties, products and open trades in from Excel, and export any list back.",
+    },
+    {
+      q: "Where is my data stored?",
+      a: "Each workspace's data is kept in one data region [CONFIRM: regions offered], isolated per company and encrypted in transit and at rest. It is never used to train AI models, and every action on it is in your audit log. Details are on our security page.",
+    },
+    {
+      q: "What does early access involve?",
+      a: "Design partners use EximFlow on their own shipments before launch, with our team beside them. We set it up with you: your mailboxes and WhatsApp Business, the Tally bridge, open trades from Excel and your autonomy levels. Terms of early access [CONFIRM].",
     },
   ] satisfies FaqItem[],
 } as const;

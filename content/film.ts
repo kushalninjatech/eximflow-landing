@@ -29,12 +29,12 @@ export type Shot = {
 };
 
 export const shots: Shot[] = [
-  { key: "sunrise", file: "01-sunrise", label: "At sea", scrollVh: { desktop: 5, phone: 4.5 }, staticP: 0.02, jumpP: 0, toneCells: [1, 4] },
-  { key: "documents", file: "02-documents", label: "Documents", scrollVh: { desktop: 6, phone: 5 }, staticP: 0.86, jumpP: 0.3, toneCells: [3] },
-  { key: "port", file: "03-port", label: "Cut-offs", scrollVh: { desktop: 6, phone: 5 }, staticP: 0.8, fadeOutToNavy: true, jumpP: 0.32, toneCells: [5] },
-  { key: "sail", file: "04-sail", label: "Tracking", scrollVh: { desktop: 5, phone: 4.5 }, staticP: 0.8, jumpP: 0.3, toneCells: [0] },
-  { key: "clouds", file: "05-clouds", label: "Payments", scrollVh: { desktop: 6, phone: 5 }, staticP: 0.9, jumpP: 0.25, toneCells: [3, 4], lightTone: true },
-  { key: "arrival", file: "06-arrival", label: "Arrival", scrollVh: { desktop: 5, phone: 4.5 }, staticP: 0.96, jumpP: 0.8, toneCells: [1] },
+  { key: "sunrise", file: "01-sunrise", label: "At sea", scrollVh: { desktop: 3.5, phone: 3.25 }, staticP: 0.02, jumpP: 0, toneCells: [1, 4] },
+  { key: "documents", file: "02-documents", label: "Documents", scrollVh: { desktop: 4.5, phone: 4 }, staticP: 0.86, jumpP: 0.3, toneCells: [3] },
+  { key: "port", file: "03-port", label: "Cut-offs", scrollVh: { desktop: 4.5, phone: 4 }, staticP: 0.8, fadeOutToNavy: true, jumpP: 0.32, toneCells: [5] },
+  { key: "sail", file: "04-sail", label: "Tracking", scrollVh: { desktop: 3.5, phone: 3.25 }, staticP: 0.8, jumpP: 0.3, toneCells: [0] },
+  { key: "clouds", file: "05-clouds", label: "Payments", scrollVh: { desktop: 4.5, phone: 4 }, staticP: 0.9, jumpP: 0.25, toneCells: [3, 4], lightTone: true },
+  { key: "arrival", file: "06-arrival", label: "Arrival", scrollVh: { desktop: 3.5, phone: 3 }, staticP: 0.96, jumpP: 0.8, toneCells: [1] },
 ];
 
 export const chapters = shots.map((s) => ({ id: s.key, label: s.label }));
@@ -45,24 +45,25 @@ export const NAVY_FADE = 0.07;
 export const filmDescription =
   "A short film follows one EximFlow container from sunrise at sea, into the container where documents are read and checked, " +
   "out to the port where cut-offs run on a live clock, across the ocean while the ship is tracked port to port, " +
-  "up through the clouds while payments and export incentives are collected, and back down to arrival at the destination port.";
+  "up through the clouds while payments and incentives are collected, and back down to arrival at the destination port.";
 
 export const sunrise = {
-  eyebrow: { text: "THE AI OPERATIONS PLATFORM FOR EXPORTERS", in: 0, out: 0.33 },
-  h1: { words: ["Export", "paperwork,", "handled."], in: 0, out: 0.35 },
+  eyebrow: { text: "THE AI BACK OFFICE FOR EXPORTERS AND IMPORTERS", in: 0, out: 0.33 },
+  /** `breakAfter`: on wider screens the headline breaks after this word (two balanced lines). */
+  h1: { words: ["Stop", "chasing", "documents,", "cut-offs", "and", "payments."], breakAfter: 2, in: 0, out: 0.35 },
   sub: {
-    text: "EximFlow reads your email and documents, prepares and checks every export paper, tracks your containers and follows up on payments. You approve what matters.",
+    text: "EximFlow reads your email and WhatsApp, prepares and checks every trade document, watches every cut-off and follows up on payments, in any country you trade with. Your team approves everything before it goes out.",
     in: 0,
     out: 0.34,
   },
   ctas: { in: 0, out: 0.32 },
-  trust: { text: "Nothing is sent without your rules · every action is logged", in: 0, out: 0.3 },
+  trust: { text: "Nothing leaves without your approval. Every action is logged.", in: 0, out: 0.3 },
   containerChip: { code: "EXP-0418", party: "Rhein Chemie", lane: "INNSA → DEHAM", in: 0.7, out: 0.99 },
   scrollHint: { text: "Scroll", in: 0, out: 0.02 },
 } as const;
 
 export const documents = {
-  h2a: { text: "Reads every email and PDF.", in: 0.15, out: 0.52 },
+  h2a: { text: "Reads every email, chat and PDF.", in: 0.15, out: 0.52 },
   sheets: {
     in: 0.4,
     out: 0.96,
@@ -77,7 +78,7 @@ export const documents = {
   h2b: { text: "Builds every document, checked.", in: 0.55, out: 0.97 },
   evidence: {
     field: "Consignee",
-    value: "BUSAN TEXTILE CO., LTD.",
+    value: "RHEIN CHEMIE HANDELS GMBH",
     confidence: "99%",
     source: "page 1",
     in: 0.65,
@@ -85,7 +86,7 @@ export const documents = {
   },
   finding: {
     doc: "BL draft v2",
-    text: "HS code 5205.24 should be 5205.23",
+    text: "HS code 2915.39 should be 2915.31",
     in: 0.8,
     out: 0.97,
   },
@@ -119,7 +120,7 @@ export const URGENT_SECONDS = 24 * 3600;
 
 export const sail = {
   h2: { text: "Tracked from port to port.", in: 0.12, out: 0.97 },
-  pin: { vessel: "CMA CGM Tage", eta: "ETA Savannah 12 Dec", in: 0.3, out: 0.97 },
+  pin: { vessel: "Northern Lark 0471W", eta: "ETA Hamburg 17 Dec", in: 0.3, out: 0.97 },
   route: { in: 0.55, out: 0.97, events: ["Gate-in", "Loaded", "Departed", "Transhipment"] },
   alert: { text: "ETA moved +2 days", meta: "buyer update drafted", in: 0.75, out: 0.97 },
 } as const;
@@ -130,11 +131,11 @@ export const clouds = {
     in: 0.45,
     out: 0.97,
     items: [
-      { text: "INV 0371 · 26 days late · reminder ready", tone: "coral" },
+      { text: "INV-26-0371 · 26 days late · reminder ready", tone: "coral" },
+      { text: "Payment matched · USD 48,200", tone: "green" },
       { text: "FIRA matched", tone: "green" },
       { text: "e-BRC filed", tone: "green" },
       { text: "RoDTEP ₹2.1L", tone: "cyan" },
-      { text: "Drawback ₹1.4L", tone: "cyan" },
     ],
   },
   realisation: {
@@ -147,6 +148,6 @@ export const clouds = {
 
 export const arrival = {
   logo: { in: 0.62, out: 2 },
-  h2: { text: "Run exports like a team twice your size.", in: 0.55, out: 2 },
+  h2: { text: "Run your trade like a team twice your size.", in: 0.55, out: 2 },
   ctas: { in: 0.7, out: 2 },
 } as const;

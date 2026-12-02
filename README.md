@@ -57,6 +57,12 @@ components/film/overlays/*      per-shot layouts (desktop + `phone:` variant)
 - Lenis smooth scroll on pointer devices only; touch keeps native scroll.
 - The header shows a chapter rail during the film; "Skip film" is the first focusable element.
 
+### Product screenshots
+
+The product sections show the real web app. `pnpm shots` drives the running `eximflow-frontend` (`FRONTEND_URL`, default `http://localhost:3100`, mock data: the synthetic tenant *Meridian Exports*) with Playwright, captures each screen listed in `product/*.json` at 2× (phones at 3×), and writes AVIF + WebP renditions to `public/product/` (committed, so deploys don't need the app). Sections render them with `<ProductShot name alt sizes />`. Re-run after UI changes: `pnpm shots --only=operations,purser`. Locale and theme come from cookies in the shot config (`ef_locale: "ar"`, `ef_theme: "dark"`).
+
+Encoders adapt to the local ffmpeg (`scripts/lib/encode.mjs`): AVIF via libaom or SVT-AV1, WebP via ffmpeg's libwebp or `cwebp`.
+
 ### Footage
 
 The 12 source clips (`01-sunrise-16x9.mp4` … `06-arrival-9x16.mp4`) live outside git (gitignored in `film/`). Locally they are symlinked from `../film/`. To re-cut: drop new clips into `film/`, adjust `film/shots.config.json` (trim, fps, width, quality per shot) and `film/anchors.json` (one marked point per tracked shot), run `pnpm frames`. No code changes needed.

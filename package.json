@@ -15,6 +15,7 @@
     "frames": "node scripts/frames.mjs",
     "frames:placeholder": "node scripts/placeholder-frames.mjs",
     "frames:upload": "node scripts/upload-frames.mjs",
+    "shots": "node scripts/product-shots.mjs",
     "lhci": "pnpm dlx @lhci/cli@0.16.1 autorun",
     "ci": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm check:wording && pnpm check:budgets"
   },

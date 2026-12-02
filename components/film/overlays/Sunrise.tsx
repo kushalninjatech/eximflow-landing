@@ -10,34 +10,35 @@ export function Sunrise() {
       <Scrim in={0} out={0.36} gradient={scrim("to bottom", 0.8, 58, 0.5, 88)} phone={scrim("to bottom", 0.88, 56, 0.8, 94)} />
 
       <div className="absolute inset-x-0 top-[calc(var(--header-h)+clamp(1.5rem,7vh,5.5rem))] px-4 phone:top-[calc(var(--header-h)+3svh)] short:top-[calc(var(--header-h)+0.5rem)]">
-        <div className="mx-auto flex max-w-[980px] flex-col items-center text-center phone:items-start phone:text-left">
+        <div className="mx-auto flex max-w-[1240px] flex-col items-center text-center phone:items-start phone:text-left">
           <Ov in={c.eyebrow.in} out={c.eyebrow.out} fx="blur">
             <p className={`${eyebrowClass} hero-fade [--d:60ms]`} data-scramble data-text={c.eyebrow.text}>
               {c.eyebrow.text}
             </p>
           </Ov>
           <Ov in={c.h1.in} out={c.h1.out} fx="blur" className="mt-4 short:mt-2">
-            <h1 className="ov-text-shadow text-balance text-[clamp(2.75rem,1.1rem+6.4vw,7.25rem)] font-extrabold leading-[0.95] tracking-display phone:text-[clamp(2.6rem,11.5vw,3.6rem)] short:text-[clamp(2rem,1rem+3.4vw,3rem)]">
+            <h1 className="ov-text-shadow text-balance text-[clamp(2.5rem,0.8rem+5.2vw,6rem)] font-extrabold leading-[0.98] tracking-display phone:text-[clamp(2.4rem,10.5vw,3.4rem)] short:text-[clamp(1.9rem,1rem+3vw,2.8rem)]">
               {c.h1.words.map((w, i) => (
                 <span key={w} className="hero-word" style={{ "--i": i } as React.CSSProperties}>
                   {w}
                   {i < c.h1.words.length - 1 ? " " : ""}
+                  {i === c.h1.breakAfter && <br className="phone:hidden" />}
                 </span>
               ))}
             </h1>
           </Ov>
-          <Ov in={c.sub.in} out={c.sub.out} fx="blur" className="mt-5 max-w-[640px] short:mt-2">
+          <Ov in={c.sub.in} out={c.sub.out} fx="blur" className="mt-6 max-w-[720px] short:mt-2">
             <p className="ov-text-shadow hero-fade text-[clamp(1.0625rem,0.95rem+0.4vw,1.3125rem)] leading-relaxed text-[var(--ov-muted)] [--d:320ms] short:text-base short:leading-snug">
               {c.sub.text}
             </p>
           </Ov>
           <Ov in={c.ctas.in} out={c.ctas.out} fx="blur" className="mt-7 w-full phone:mt-6 short:mt-3">
             <div className="hero-fade flex flex-wrap items-center justify-center gap-3 [--d:440ms] phone:flex-col phone:items-stretch">
-              <Button href={cta.demo.href} variant="light" size="lg" trackAs="hero">
-                {cta.demo.label}
+              <Button href={cta.primary.href} variant="light" size="lg" trackAs="hero">
+                {cta.primary.label}
               </Button>
-              <Button href={cta.shipments.href} variant="ghost-dark" size="lg" trackAs="hero" className="bg-navy-ink/30">
-                {cta.shipments.label}
+              <Button href={cta.secondary.href} variant="ghost-dark" size="lg" trackAs="hero" className="bg-navy-ink/30">
+                {cta.secondary.label}
               </Button>
             </div>
           </Ov>

@@ -58,9 +58,9 @@ describe("master timeline", () => {
     }
   });
 
-  it("keeps the film at ~33 viewport heights on desktop and shorter on phones", () => {
-    expect(layout.total).toBeGreaterThanOrEqual(30);
-    expect(layout.total).toBeLessThanOrEqual(38);
+  it("keeps the film at ~24 viewport heights on desktop and shorter on phones", () => {
+    expect(layout.total).toBeGreaterThanOrEqual(20);
+    expect(layout.total).toBeLessThanOrEqual(28);
     expect(buildLayout(shots.map((s) => s.scrollVh.phone)).total).toBeLessThan(layout.total);
   });
 });

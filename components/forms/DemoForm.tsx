@@ -23,6 +23,8 @@ import {
   HONEYPOT_FIELD,
   TURNSTILE_FIELD,
   countries,
+  roles,
+  trades,
   initialLeadState,
   leadFields,
   leadFromFormData,
@@ -154,15 +156,18 @@ function SuccessPanel({ state }: { state: Extract<LeadFormState, { status: "succ
   }, []);
   const first = state.name.split(/\s+/)[0];
   const cal = calLink(state.name, state.email);
-  const steps = [
-    cal ? "Pick a slot now, or reply to our email with times that suit you." : "Reply to our email with a couple of times that suit you.",
-    state.intent === "shipments"
-      ? "Keep two or three recent shipments handy: an invoice, packing list and BL are plenty."
-      : "Bring any recent shipment; an invoice or BL is enough.",
-    state.intent === "shipments"
-      ? "On a 30-minute call we run them through EximFlow, live."
-      : "On a 30-minute call we walk through it in EximFlow together.",
-  ];
+  const steps =
+    state.intent === "partner"
+      ? [
+          "We read every application and reply within five working days. [CONFIRM]",
+          cal ? "Pick a slot for a 30-minute call now, or reply to our email." : "Reply to our email with a couple of times for a 30-minute call.",
+          "If it is a fit, we set you up on EximFlow with your own trade and stay beside you.",
+        ]
+      : [
+          cal ? "Pick a slot now, or reply to our email with times that suit you." : "Reply to our email with a couple of times that suit you.",
+          "Bring any recent shipment; an invoice or BL is enough.",
+          "On a 30-minute call we walk through it in EximFlow together.",
+        ];
   return (
     <div ref={ref} tabIndex={-1} className="flex scroll-mt-[calc(var(--header-h)+24px)] flex-col items-start outline-none" data-testid="lead-success">
       <span aria-hidden className="grid size-11 place-items-center rounded-full bg-cyan/12 text-[#0a7f92] ring-1 ring-cyan/30">
@@ -171,11 +176,17 @@ function SuccessPanel({ state }: { state: Extract<LeadFormState, { status: "succ
         </svg>
       </span>
       <h2 className="mt-5 text-[1.625rem] font-semibold leading-tight tracking-[-0.025em] text-ink">
-        {first ? `Thanks, ${first}. Your request is in.` : "Thanks. Your request is in."}
+        {state.intent === "partner"
+          ? first
+            ? `Thanks, ${first}. Your application is in.`
+            : "Thanks. Your application is in."
+          : first
+            ? `Thanks, ${first}. Your request is in.`
+            : "Thanks. Your request is in."}
       </h2>
       <p className="mt-3 max-w-[46ch] text-[0.9875rem] leading-relaxed text-muted">
-        We will email {state.email ? <span className="font-medium text-ink">{state.email}</span> : "you"} within one working day
-        to set a time.
+        We will email {state.email ? <span className="font-medium text-ink">{state.email}</span> : "you"} soon. Here is what
+        happens next.
       </p>
 
       <ol className="mt-7 grid w-full gap-px overflow-hidden rounded-[12px] border border-line bg-line">
@@ -227,7 +238,7 @@ export function DemoForm({ intent, submitLabel }: { intent: CtaIntent; submitLab
       setAnnounce(state.message);
     } else if (state.status === "success") {
       setFormError("");
-      setAnnounce("Thanks. Your request has been sent. We will reply within one working day.");
+      setAnnounce("Thanks. Your application has been sent. We will email you soon.");
     }
   }
 
@@ -248,7 +259,7 @@ export function DemoForm({ intent, submitLabel }: { intent: CtaIntent; submitLab
       sitekey: TURNSTILE_SITE_KEY,
       theme: "light",
       size: "flexible",
-      action: "demo_request",
+      action: "partner_application",
       "response-field-name": TURNSTILE_FIELD,
     });
   }, []);
@@ -359,7 +370,7 @@ export function DemoForm({ intent, submitLabel }: { intent: CtaIntent; submitLab
               autoComplete="name"
               required
               maxLength={leadLimits.name}
-              placeholder="Priya Sharma"
+              placeholder="Your full name"
               className={`${control} h-12 px-3.5`}
               onBlur={onFieldBlur}
               onChange={onFieldChange}
@@ -380,7 +391,7 @@ export function DemoForm({ intent, submitLabel }: { intent: CtaIntent; submitLab
               spellCheck={false}
               required
               maxLength={leadLimits.email}
-              placeholder="priya@company.com"
+              placeholder="you@company.com"
               className={`${control} h-12 px-3.5`}
               onBlur={onFieldBlur}
               onChange={onFieldChange}
@@ -398,7 +409,7 @@ export function DemoForm({ intent, submitLabel }: { intent: CtaIntent; submitLab
               autoComplete="organization"
               required
               maxLength={leadLimits.company}
-              placeholder="Sharma Exports Pvt Ltd"
+              placeholder="Your company name"
               className={`${control} h-12 px-3.5`}
               onBlur={onFieldBlur}
               onChange={onFieldChange}
@@ -415,11 +426,14 @@ export function DemoForm({ intent, submitLabel }: { intent: CtaIntent; submitLab
                 name="country"
                 autoComplete="country-name"
                 required
-                defaultValue="India"
+                defaultValue=""
                 className={`${control} h-12 cursor-pointer appearance-none pl-3.5 pr-10`}
                 onChange={onFieldChange}
                 {...a11y("country")}
               >
+                <option value="" disabled>
+                  Choose a country
+                </option>
                 {countries.map((c) => (
                   <option key={c} value={c}>
                     {c}
@@ -436,6 +450,47 @@ export function DemoForm({ intent, submitLabel }: { intent: CtaIntent; submitLab
               </svg>
             </div>
             <FieldError id={errId("country")}>{errors.country}</FieldError>
+          </div>
+
+          <div>
+            <Label htmlFor={id("role")}>Your role</Label>
+            <div className="relative">
+              <select
+                id={id("role")}
+                name="role"
+                required
+                defaultValue=""
+                className={`${control} h-12 cursor-pointer appearance-none pl-3.5 pr-10`}
+                onChange={onFieldChange}
+                {...a11y("role")}
+              >
+                <option value="" disabled>
+                  Choose your role
+                </option>
+                {roles.map((r) => (
+                  <option key={r} value={r}>
+                    {r}
+                  </option>
+                ))}
+              </select>
+              <svg aria-hidden viewBox="0 0 16 16" className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" fill="none">
+                <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+            <FieldError id={errId("role")}>{errors.role}</FieldError>
+          </div>
+
+          <div>
+            <Label id={id("trade")}>You mostly</Label>
+            <div role="radiogroup" aria-labelledby={id("trade")} aria-required="true" {...a11y("trade")} className="grid grid-cols-3 gap-2">
+              {trades.map((t) => (
+                <label key={t} className="relative">
+                  <input type="radio" name="trade" value={t} className="peer sr-only" onChange={onFieldChange} />
+                  <span className={`${pill} ${errors.trade ? "border-[#b44a2c]/70" : ""}`}>{t}</span>
+                </label>
+              ))}
+            </div>
+            <FieldError id={errId("trade")}>{errors.trade}</FieldError>
           </div>
 
           <div className="sm:col-span-2">
@@ -494,14 +549,14 @@ export function DemoForm({ intent, submitLabel }: { intent: CtaIntent; submitLab
 
           <div className="sm:col-span-2">
             <Label htmlFor={id("message")} optional>
-              Anything we should know?
+              What takes most of your week?
             </Label>
             <textarea
               id={id("message")}
               name="message"
               rows={3}
               maxLength={leadLimits.message}
-              placeholder="What you ship, which ports, and which paperwork takes the longest."
+              placeholder="What you trade, which countries and ports, and which paperwork or follow-ups eat your time."
               className={`${control} min-h-[104px] resize-y px-3.5 py-3 leading-relaxed`}
               onChange={onFieldChange}
               {...a11y("message")}
@@ -535,7 +590,7 @@ export function DemoForm({ intent, submitLabel }: { intent: CtaIntent; submitLab
                 </svg>
               </span>
               <span className="text-[0.875rem] leading-relaxed text-muted">
-                EximFlow may contact me about this request. We never share your details.{" "}
+                EximFlow may contact me about my application. We never share your details.{" "}
                 <Link href="/privacy" className="font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
                   Privacy policy
                 </Link>

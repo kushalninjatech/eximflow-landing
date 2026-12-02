@@ -49,3 +49,8 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /.lighthouseci/
+/.product-cache/
+
+# Competitive research and positioning notes stay local while this repository is public.
+/docs/research/
+/docs/plans/L9-research-decisions.md

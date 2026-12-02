@@ -4,7 +4,7 @@
       "startServerCommand": "pnpm start -p 3100",
       "startServerReadyPattern": "Ready|ready|started server|Local:",
       "startServerReadyTimeout": 60000,
-      "url": ["http://localhost:3100/", "http://localhost:3100/pricing"],
+      "url": ["http://localhost:3100/", "http://localhost:3100/security"],
       "numberOfRuns": 3,
       "settings": {
         "formFactor": "mobile",

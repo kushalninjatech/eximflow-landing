@@ -2,48 +2,28 @@ import { z } from "zod";
 import type { CtaIntent } from "@/content/site";
 
 /**
- * Demo-request lead: one schema shared by the form (client-side checks) and the
- * server action (the real gate). Keep option lists here so both sides agree.
+ * Design-partner application (and demo requests): one schema shared by the form (client-side
+ * checks) and the server action (the real gate). Keep option lists here so both sides agree.
  */
 
-export const intents = ["demo", "shipments"] as const satisfies readonly CtaIntent[];
+export const intents = ["partner", "demo"] as const satisfies readonly CtaIntent[];
 
-/** India first, then the markets our exporters ship to most, then "Other". */
+/** Alphabetical: EximFlow is global; no market is listed first. */
 export const countries = [
-  "India",
-  "United States",
-  "United Arab Emirates",
-  "United Kingdom",
-  "Germany",
-  "Netherlands",
-  "Saudi Arabia",
-  "Bangladesh",
-  "Singapore",
-  "China",
-  "Vietnam",
-  "Sri Lanka",
-  "Nepal",
-  "Malaysia",
-  "Indonesia",
-  "France",
-  "Italy",
-  "Spain",
-  "Belgium",
-  "Australia",
-  "Canada",
-  "Japan",
-  "South Korea",
-  "Kenya",
-  "South Africa",
-  "Egypt",
-  "Brazil",
-  "Mexico",
-  "Other",
+  "Argentina", "Australia", "Bangladesh", "Belgium", "Brazil", "Canada", "Chile", "China", "Colombia",
+  "Egypt", "France", "Germany", "Ghana", "India", "Indonesia", "Italy", "Japan", "Kenya", "Malaysia",
+  "Mexico", "Morocco", "Netherlands", "New Zealand", "Nigeria", "Pakistan", "Peru", "Philippines",
+  "Poland", "Saudi Arabia", "Singapore", "South Africa", "South Korea", "Spain", "Sri Lanka", "Tanzania",
+  "Thailand", "Türkiye", "United Arab Emirates", "United Kingdom", "United States", "Vietnam", "Other",
 ] as const;
+
+export const roles = ["Owner or director", "Operations or logistics", "Documentation", "Finance or accounts", "Sales", "Other"] as const;
+
+export const trades = ["Export", "Import", "Both"] as const;
 
 export const shipmentBands = ["1–10", "11–50", "51–200", "200+"] as const;
 
-export const tools = ["Tally", "Excel", "Zoho", "Other"] as const;
+export const tools = ["Excel", "Tally", "Zoho", "QuickBooks", "Xero", "SAP", "Other"] as const;
 
 export const leadLimits = { name: 100, email: 200, company: 120, message: 2000 } as const;
 
@@ -51,7 +31,7 @@ const requiredText = (max: number, empty: string, long: string) =>
   z.string().trim().min(1, { error: empty }).max(max, { error: long });
 
 export const leadSchema = z.object({
-  intent: z.enum(intents).catch("demo"),
+  intent: z.enum(intents).catch("partner"),
   name: requiredText(leadLimits.name, "Enter your name.", "That name is too long.").pipe(
     z.string().min(2, { error: "Enter your full name." }),
   ),
@@ -63,6 +43,8 @@ export const leadSchema = z.object({
     .pipe(z.email({ error: "Enter a valid email address, like you@company.com." })),
   company: requiredText(leadLimits.company, "Enter your company name.", "That company name is too long."),
   country: z.enum(countries, { error: "Choose a country." }),
+  role: z.enum(roles, { error: "Choose your role." }),
+  trade: z.enum(trades, { error: "Choose export, import or both." }),
   shipments: z.enum(shipmentBands, { error: "Choose how many shipments you handle a month." }),
   tools: z.array(z.enum(tools)).max(tools.length).default([]),
   message: z
@@ -86,6 +68,8 @@ export const leadFields = [
   "email",
   "company",
   "country",
+  "role",
+  "trade",
   "shipments",
   "tools",
   "message",
@@ -103,11 +87,13 @@ export function leadFromFormData(fd: FormData): Record<keyof Lead, unknown> {
     return typeof v === "string" ? v : "";
   };
   return {
-    intent: text("intent") || "demo",
+    intent: text("intent") || "partner",
     name: text("name"),
     email: text("email"),
     company: text("company"),
     country: text("country"),
+    role: text("role"),
+    trade: text("trade"),
     shipments: text("shipments"),
     tools: fd.getAll("tools").filter((v): v is string => typeof v === "string"),
     message: text("message"),

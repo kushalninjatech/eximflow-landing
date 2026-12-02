@@ -18,10 +18,10 @@ type SearchParams = PageProps<"/contact">["searchParams"];
 async function resolveIntent(searchParams: SearchParams): Promise<CtaIntent> {
   const raw = (await searchParams).intent;
   const value = Array.isArray(raw) ? raw[0] : raw;
-  return isIntent(value) ? value : "demo";
+  return isIntent(value) ? value : "partner";
 }
 
-/* ---------- intent-dependent parts (streamed; the demo variant is the static fallback) ---------- */
+/* ---------- intent-dependent parts (streamed; the design-partner variant is the static fallback) ---------- */
 
 /** Keeps "30-minute" on one line instead of breaking after the hyphen. */
 function KeepHyphenated({ text }: { text: string }) {
@@ -127,7 +127,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
       <Backdrop />
       <div className="container-x grid gap-10 pb-20 pt-[calc(var(--header-h)+40px)] sm:pt-[calc(var(--header-h)+64px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,580px)] lg:gap-16 lg:pb-28 xl:gap-24">
         <div className="lg:sticky lg:top-[calc(var(--header-h)+48px)] lg:self-start">
-          <Suspense fallback={<Intro intent="demo" />}>
+          <Suspense fallback={<Intro intent="partner" />}>
             <IntroFor searchParams={searchParams} />
           </Suspense>
           <div className="mt-10 border-t border-ink/10 pt-8 lg:mt-12">
@@ -143,7 +143,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
 
         <div className="relative">
           <div className="rounded-[20px] border border-ink/[0.08] bg-white p-5 shadow-[0_1px_2px_rgb(15_21_32/0.05),0_40px_90px_-50px_rgb(15_21_32/0.45)] min-[400px]:p-6 sm:p-8">
-            <Suspense fallback={<FormFor intent="demo" />}>
+            <Suspense fallback={<FormFor intent="partner" />}>
               <FormForParams searchParams={searchParams} />
             </Suspense>
           </div>

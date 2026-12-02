@@ -8,8 +8,8 @@ import { site } from "@/content/site";
 export const ogSize = { width: 1200, height: 630 };
 export const ogAlt = `${site.name}: ${site.tagline}`;
 
-const headline = site.tagline; // "Export paperwork, handled."
-const subline = "Documents, cut-offs, containers and payments. You approve what matters.";
+const headline = site.tagline; // "Trade paperwork, handled."
+const subline = "The AI back office for exporters and importers. You approve what matters.";
 const domain = site.domain;
 
 // Brand lockup, read once per process (rendered at build time; the route is static).

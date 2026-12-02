@@ -15,7 +15,7 @@ import { verifyTurnstile } from "@/lib/leads/turnstile";
 
 const fallbackMessage = `Something went wrong on our side and your request was not sent. Please try again, or email us at ${site.email}.`;
 
-/** Demo / walkthrough request. Validates, checks Turnstile, stores the lead and emails the team. */
+/** Design-partner application or walkthrough request. Validates, checks Turnstile, stores the lead and emails the team. */
 export async function submitLead(_prev: LeadFormState, formData: FormData): Promise<LeadFormState> {
   const raw = leadFromFormData(formData);
 
@@ -23,7 +23,7 @@ export async function submitLead(_prev: LeadFormState, formData: FormData): Prom
   const trap = formData.get(HONEYPOT_FIELD);
   if (typeof trap === "string" && trap.trim() !== "") {
     console.info("[leads] honeypot tripped; dropped");
-    return { status: "success", intent: raw.intent === "shipments" ? "shipments" : "demo", name: "", email: "" };
+    return { status: "success", intent: raw.intent === "demo" ? "demo" : "partner", name: "", email: "" };
   }
 
   const parsed = parseLead(raw);

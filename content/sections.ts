@@ -1,12 +1,14 @@
 /**
- * Copy for "How it works" and the product tour. (Other sections: journey.ts, integrations.ts,
- * security.ts, pricing.ts, faq.ts, closing.ts.) Components only render what is here. Data in the UI mocks is synthetic but plausible:
- * tenant Meridian Exports (Mumbai / Mundra), shipments EXP-0384…0425.
+ * Copy for "How it works" and the product tour. (Other sections: integrations.ts,
+ * security.ts, pricing.ts, faq.ts, closing.ts.) Components only render what is here.
+ *
+ * Everything inside the app windows is the web app's own wording and its demo data (synthetic
+ * tenant Meridian Exports: owner Asha Mehta, operations Priya Nair). Source of truth:
+ * eximflow-frontend `messages/en/*.json`, `lib/api/inbox/seed.ts`, `lib/api/approvals/mock/fixtures.ts`.
+ * The tour shows real screenshots (product/shots.json + product/shots-tour.json).
  */
 
 export type SectionIntro = {
-  /** Small mono uppercase label above the headline. */
-  eyebrow: string;
   title: string;
   lede: string;
 };
@@ -23,6 +25,33 @@ export type HowStep = {
   description: string;
 };
 
+type Tone = "block" | "warn";
+
+export type InboxThread = {
+  channel: "email" | "whatsapp";
+  from: string;
+  time: string;
+  subject?: string;
+  preview: string;
+  unread?: boolean;
+  active?: boolean;
+  /** Messages in the thread, when more than one. */
+  count?: number;
+  /** Right-to-left preview (Arabic). */
+  rtl?: boolean;
+  /** Linked record chip, or the "Needs linking" tag. */
+  link?: string;
+  needsLinking?: boolean;
+};
+
+export type CheckFinding = {
+  title: string;
+  tone: Tone;
+  /** Two sources compared, as the app shows them. */
+  compare: { source: string; value: string; page: string }[];
+  fix?: string;
+};
+
 export const howItWorks = {
   title: "AI drafts. You approve.",
   lede: "EximFlow does the reading, the typing and the checking. You make the calls that need a person.",
@@ -30,108 +59,211 @@ export const howItWorks = {
     {
       n: "1",
       title: "It reads",
-      body: "Buyer emails, WhatsApp messages and PDFs are read as they arrive, summarised in a few lines and filed to the right shipment.",
+      body: "Email and WhatsApp, in any language, read as they arrive and filed to the right order or shipment.",
       description:
-        "Example: an email from Rhein Chemie purchasing with PO 4471 arrives. EximFlow summarises it (18 t at €1,240 per tonne, CIF Hamburg; ship by 12 Dec with an LC at sight; PI and a COA for each batch needed) and files it to shipment EXP-0418.",
+        "Example, with sample data: the inbox holds WhatsApp messages in Vietnamese, Arabic and English next to an email from Rhein Chemie with purchase order 4500-2231. The AI reads it as a purchase order, 96% confident: PO number 4500-2231, 160 drums, CIF Hamburg, ship by 20 Jan. It links the email to sales order SO-26-0231 and suggests confirming the order and issuing a proforma.",
     },
     {
       n: "2",
       title: "It prepares and checks",
-      body: "Invoices, packing lists, SI and BL drafts are filled from the PO and PI, then checked against each other line by line.",
+      body: "Invoices, packing lists and BL drafts, filled from the order and checked field by field against the LC and each other.",
       description:
-        "Example: the commercial invoice for Busan Textile fills itself field by field. The cross-check against the PI, packing list and COA finds that HS code 5205.24 should be 5205.23.",
+        "Example, with sample data: the forwarder's draft bill of lading for EXP-0418 is checked. Two fields block it: the consignee reads Al-Noor Trading where letter of credit LC-26-0012 says Al Noor Foodstuff Trading LLC, and the gross weight reads 18,040 kg where the packing list says 18,400 kg. A warning notes that the LC number is missing from the description of goods.",
     },
     {
       n: "3",
       title: "You approve",
-      body: "Every outgoing message comes with its reasoning and a preview. Approve once, or allow the same kind of action from now on.",
+      body: "Nothing leaves until you say so. Each draft comes with its reason, its evidence and the exact message. Approve on the web or from your phone.",
       description:
-        "Example: an approval to send PI/26-27/088 to Rhein Chemie lists why it is safe (prices match quote Q-0412, the total of €22,320 matches PO 4471, bank details unchanged, same contact as the last 6 orders), shows the message, and offers Approve & send plus a switch to allow similar messages from now on. Once approved it is sent at 09:16.",
+        "Example, with sample data: waiting for you, suggested by AI from the Documentation desk, 94% confident: request BL corrections for EXP-0418 from BlueWave Logistics. It shows what started it, why it is here, what happens if you approve, the email draft and the evidence (draft BL page 1, LC-26-0012 field 59). Approve & send, and you can undo for 30 seconds. The same card is on the phone, with swipe to approve.",
     },
   ] satisfies HowStep[],
-  /** Synthetic data inside the app window. */
+  /** The app window, in the web app's own words and demo data. */
   window: {
-    titles: ["Inbox", "Commercial invoice", "Approvals"],
+    titles: ["Inbox", "Bill of lading (draft)", "Waiting for you"],
+    sampleData: "Sample data",
     inbox: {
-      list: [
-        { from: "Rhein Chemie", subject: "PO 4471 for EXP-0418", time: "09:14" },
-        { from: "BlueWave Logistics", subject: "Booking HLCU-MUM-2231 confirmed", time: "08:52" },
-        { from: "Busan Textile", subject: "Re: COA for lot 7", time: "08:30" },
-        { from: "Al Noor Foodstuff", subject: "Payment advice INV/26-27/0371", time: "Yesterday" },
-        { from: "Veldhuis Pharma", subject: "QA documents for EXP-0425", time: "Yesterday" },
-        { from: "Shree Ganesh CHA", subject: "Checklist for SB 4410782", time: "Mon" },
-      ],
-      initials: "RC",
-      from: "Rhein Chemie · purchasing",
-      address: "a.weber@rheinchemie.example",
-      time: "09:14",
-      subject: "PO 4471 for EXP-0418, please confirm",
-      body: [
-        "Dear Priya,",
-        "Please find our PO 4471 attached for 18 t, CIF Hamburg. We need the PI by Friday so we can open the LC.",
-        "Kindly send a COA with every batch. Shipment latest 12 December.",
-      ],
-      attachment: "PO_4471.pdf",
-      attachmentMeta: "2 pages",
-      summaryLabel: "Read and summarised",
-      facts: [
-        { k: "Order", v: "18 t at €1,240/t, CIF Hamburg" },
-        { k: "Ship by", v: "12 Dec · LC at sight" },
-        { k: "Needs", v: "PI, and a COA for each batch" },
-      ],
-      linkedLabel: "Filed to",
-      linked: "EXP-0418",
-      linkedMeta: "Rhein Chemie · INNSA → DEHAM",
+      title: "Inbox",
+      channels: ["All", "Email", "WhatsApp"],
+      needsLinking: "Needs linking",
+      threads: [
+        {
+          channel: "whatsapp",
+          from: "+254733555202",
+          time: "50 min ago",
+          preview: "Hello, do you export turmeric fingers to Mombasa? Need 10 MT.",
+          unread: true,
+          needsLinking: true,
+        },
+        {
+          channel: "whatsapp",
+          from: "+84905550188",
+          time: "1 hr ago",
+          preview: "Chào chị Asha, em gửi bản nháp C/O cho lô EXP-0415. Chị kiểm tra giúp em trước 3 giờ chiều nhé.",
+          link: "EXP-0415",
+        },
+        {
+          channel: "whatsapp",
+          from: "+971501234567",
+          time: "3 hr ago",
+          preview: "شكراً بريا. الدفعة المتبقية ستحوّل يوم الخميس إن شاء الله.",
+          unread: true,
+          count: 2,
+          rtl: true,
+          link: "EXP-0402",
+        },
+        {
+          channel: "email",
+          from: "j.becker@rheinchemie.example",
+          time: "3 hr ago",
+          subject: "PO 4500-2231 · ethyl acetate, 160 drums, CIF Hamburg",
+          preview: "Dear Asha, please find attached our purchase order 4500-2231 for 160 drums of ethyl acetate (UN1173), CIF Hamburg.",
+          unread: true,
+          active: true,
+        },
+        {
+          channel: "email",
+          from: "h.tanaka@osakafinefoods.example",
+          time: "7 hr ago",
+          subject: "Fennel seed: moisture spec and packing for Osaka",
+          preview: "お世話になっております。フェンネルシードの水分規格と、25kg紙袋での梱包が可能かご教示ください。",
+          link: "SO-26-0250",
+        },
+      ] satisfies InboxThread[],
+      subject: "PO 4500-2231 · ethyl acetate, 160 drums, CIF Hamburg",
+      channel: "Email",
+      address: "j.becker@rheinchemie.example",
+      linkedRef: "SO-26-0231",
+      draftWithAi: "Draft with AI",
+      reply: "Reply",
+      card: {
+        intent: "Purchase order",
+        confidence: "96% confident",
+        summary: "New PO for 160 drums of ethyl acetate, CIF Hamburg, ship by 20 Jan.",
+        factsLabel: "What it says",
+        facts: [
+          { k: "PO number", v: "4500-2231" },
+          { k: "Quantity", v: "160 drums" },
+          { k: "Incoterm", v: "CIF Hamburg" },
+          { k: "Ship by", v: "20 Jan" },
+        ],
+        linkedLabel: "Linked records",
+        linked: "Linked to SO-26-0231 by AI",
+        stepsLabel: "Suggested next steps",
+        steps: ["Confirm the order", "Issue proforma", "Check the PO against the quotation"],
+      },
+      message: {
+        from: "Jonas Becker",
+        body: "Dear Asha, please find attached our purchase order 4500-2231 for 160 drums of ethyl acetate (UN1173), CIF Hamburg. Shipment latest 20 January.",
+      },
     },
     document: {
-      kind: "Commercial invoice",
-      number: "INV/26-27/0412",
-      date: "28 Nov 2026",
-      status: "Draft",
-      filledFrom: "Filled from PI/26-27/091 and the packing list",
-      fields: [
-        { k: "Exporter", v: "Meridian Exports Pvt Ltd, Mumbai" },
-        { k: "Consignee", v: "Busan Textile Co., Ltd." },
-        { k: "Port of loading", v: "Nhava Sheva", code: "INNSA" },
-        { k: "Port of discharge", v: "Busan", code: "KRPUS" },
-        { k: "Goods", v: "Cotton yarn, 40s combed" },
-        { k: "HS code", v: "", code: "5205.24", flagged: true },
-        { k: "Net weight", v: "", code: "18,400 kg" },
-        { k: "Invoice value", v: "", code: "US$ 61,820.00" },
+      title: "Bill of lading (draft)",
+      ref: "EXP-0418",
+      issuer: "BlueWave Logistics",
+      status: "In review",
+      meta: "Received · Issued by BlueWave Logistics",
+      sendBack: "Send back",
+      approve: "Approve",
+      pages: "2 pages",
+      page: {
+        title: "Bill of lading (draft)",
+        issuer: "BlueWave Logistics",
+        fields: [
+          { k: "Shipper", v: "Meridian Exports Private Limited" },
+          { k: "Consignee", v: "Al-Noor Trading", tone: "block" },
+          { k: "Notify party", v: "Al Noor Foodstuff Trading LLC, Dubai" },
+          { k: "Port of loading", v: "Nhava Sheva, India" },
+          { k: "Description of goods", v: "Cumin seed, 736 bags of 25 kg", tone: "warn" },
+          { k: "Gross weight", v: "18,040 KGS", tone: "block" },
+          { k: "Number of packages", v: "736 bags" },
+          { k: "Freight", v: "Prepaid" },
+        ] as { k: string; v: string; tone?: Tone }[],
+      },
+      tabs: [
+        { label: "Fields", count: "8" },
+        { label: "Check", count: "3" },
+        { label: "Versions", count: "1" },
       ],
-      checkedLabel: "Checked against",
-      checked: ["PI/26-27/091", "Packing list", "COA"],
-      findingLabel: "Finding",
-      finding: "HS code 5205.24 should be 5205.23",
-      findingSource: "PI/26-27/091 and the COA both say 5205.23.",
-      findingAction: "Fix in draft",
+      toneLabel: { block: "Blocking", warn: "Warning" },
+      findingMeta: "BL draft · now",
+      findings: [
+        {
+          title: "Consignee as the LC requires",
+          tone: "block",
+          compare: [
+            { source: "Letter of credit", value: "Al Noor Foodstuff Trading LLC", page: "p. 2" },
+            { source: "BL draft", value: "Al-Noor Trading", page: "p. 1" },
+          ],
+          fix: "Suggested fix: Change it to “Al Noor Foodstuff Trading LLC”.",
+        },
+        {
+          title: "Gross weight as on the packing list",
+          tone: "block",
+          compare: [
+            { source: "Packing list", value: "18,400.000 kg", page: "p. 1" },
+            { source: "BL draft", value: "18,040 kg", page: "p. 1" },
+          ],
+        },
+        {
+          title: "LC number in the description of goods",
+          tone: "warn",
+          compare: [],
+        },
+      ] satisfies CheckFinding[],
+      actions: ["Accept", "Dismiss", "Request correction"],
     },
     approval: {
-      badge: "Needs your approval",
+      suggestedBy: "Suggested by AI · Documentation desk",
+      level: "Always ask",
+      confidence: "94% confident",
+      title: "Request BL corrections for EXP-0418 from BlueWave Logistics",
+      to: "To",
+      party: "BlueWave Logistics",
+      contact: "· Ravi Menon · Email",
       ref: "EXP-0418",
-      title: "Send PI/26-27/088 to Rhein Chemie",
-      reasonsLabel: "Why it is safe",
-      reasons: [
-        "Prices match quote Q-0412",
-        "Total €22,320 matches PO 4471",
-        "Bank details unchanged",
-        "Same contact as last 6 orders",
+      due: "4 h 59 min",
+      sections: [
+        { k: "What started it", v: "Draft BL received from BlueWave Logistics" },
+        {
+          k: "Why it's here",
+          strong: "You asked to approve these yourself.",
+          v: "Three fields on the draft BL differ from the LC and the packing list; the bank will refuse the documents if the consignee name differs.",
+        },
+        { k: "If you approve", v: "Emails the correction request to Ravi Menon at BlueWave Logistics." },
+      ] as { k: string; v: string; strong?: string }[],
+      draftLabel: "Email draft",
+      subject: "EXP-0418 · draft BL corrections before release",
+      body: [
+        "Hi Ravi,",
+        "Please correct the draft BL for EXP-0418 before release:",
+        "1. Consignee: Al Noor Foodstuff Trading LLC (not “Al-Noor Trading”), as in LC-26-0012.",
+        "2. Gross weight: 18,400.000 kg (packing list), not 18,040.",
+        "3. Add the LC number in the description of goods.",
+        "Thanks,\nPriya",
       ],
-      previewLabel: "Message",
-      to: "a.weber@rheinchemie.example",
-      subject: "PI/26-27/088 for your PO 4471",
-      preview:
-        "Dear Ms Weber, thank you for PO 4471. Please find PI/26-27/088 attached for 18 t, CIF Hamburg, shipment by 12 Dec.",
-      signoff: "Regards, Priya Shah, Meridian Exports",
-      attachment: "PI-26-27-088.pdf",
-      toggle: "Allow similar from now on",
-      toggleNote: "PIs to Rhein Chemie that match an approved quote",
+      evidenceLabel: "Evidence",
+      evidence: [
+        { source: "Draft BL, page 1", quote: "Consignee: Al-Noor Trading", page: "p. 1" },
+        { source: "LC-26-0012, field 59", page: "p. 2" },
+      ] as { source: string; quote?: string; page: string }[],
+      allowSimilar: "Allow similar to run on its own",
+      allowSimilarHint: "Next time, messages like this to BlueWave Logistics go out without asking.",
       approve: "Approve & send",
       edit: "Edit",
-      sent: "Sent · 09:16",
-      logged: "Approved by Priya Shah, logged to",
-      loggedRef: "EXP-0418",
-      loggedAt: "09:16:04",
+      skip: "Skip",
+      reject: "Reject",
+      undoHint: "You can undo for 30 seconds after approving.",
+      approved: "Approved",
+      approvedBy: "Asha Mehta · 14:32",
+      sending: "Sending in 0:29",
+      undo: "Undo",
+      sent: "Sent for you",
+    },
+    phone: {
+      shot: "phone-approvals",
+      alt: "",
+      caption: "Swipe to approve",
     },
   },
 } as const;
@@ -140,207 +272,129 @@ export const howItWorks = {
 /* Product tour                                                        */
 /* ------------------------------------------------------------------ */
 
-export type TourHotspot = {
-  /** Position over a real screenshot, as fractions (0–1) of its width/height. */
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  label: string;
-};
+/** A hotspot ring over a screenshot, as fractions (0–1) of its width and height. Measured on the 2880×1800 captures. */
+export type TourHotspot = { x: number; y: number; w: number; h: number };
 
 export type TourCallout = { title: string; body: string };
 
 export type TourStep = {
-  id: "operations" | "review" | "approvals" | "shipments";
+  id: "operations" | "shipments" | "approvals" | "inbox" | "documents";
   label: string;
-  title: string;
-  body: string;
-  /** Numbered notes under the window; number n matches hotspot ring n. */
-  callouts: TourCallout[];
-  /**
-   * When a real screenshot exists, set this (export at 2×; AVIF/WebP siblings with the
-   * same basename are picked up) and the HTML mock is replaced with no code change.
-   */
-  image?: { src: string; alt: string; width: number; height: number };
-  /** Hotspot rings drawn over `image`, in callout order. The HTML mock marks its own regions. */
-  hotspots?: TourHotspot[];
+  /** One plain line under the window. */
+  description: string;
+  /** Screenshot names (product/*.json); `dark` has the same layout as `light`. */
+  shot: { light: string; dark: string; alt: string };
+  /** Numbered notes under the window; note n matches ring n. */
+  callouts: [TourCallout, TourCallout, TourCallout];
+  hotspots: [TourHotspot, TourHotspot, TourHotspot];
 };
 
 export const productTour = {
-  title: "Every shipment, one calm screen.",
-  lede: "What needs you, what is due, and what already happened, for every shipment you run.",
-  tabsLabel: "Parts of the app",
+  title: "The real app, screen by screen.",
+  lede: "These are screens from EximFlow with a sample company's data: what needs you, what is due and what already happened, for every trade you run.",
+  tabsLabel: "Screens in the app",
+  sampleData: "Sample data",
+  theme: { label: "Screenshot theme", light: "Light", dark: "Dark" },
   steps: [
     {
       id: "operations",
       label: "Operations",
-      title: "Start the day with decisions, not an inbox.",
-      body: "Operations lists what needs you today and puts every cut-off on a live clock, across all shipments.",
+      description: "Your day on one screen: what was done overnight, what needs you, and the next cut-off.",
+      shot: {
+        light: "operations",
+        dark: "operations-dark",
+        alt: "The Operations home in EximFlow: a banner saying 46 tasks were done overnight and 5 decisions need you, the next hard cut-off counting down for EXP-0418, documents ready to ship at 91%, receivables in USD, EUR and AED, and shipments at risk.",
+      },
       callouts: [
-        { title: "Decisions, in order", body: "What needs you today, sorted by deadline and value. Each one opens with the draft ready." },
-        { title: "Cut-offs on a live clock", body: "SI, VGM, DG and gate-in for every shipment, counting down to the minute." },
-        { title: "Under 24 hours turns coral", body: "The DG declaration for EXP-0421 is due in 13 hours, so it sits at the top." },
+        { title: "Done overnight", body: "What was finished while the office was closed, and the decisions left for you." },
+        { title: "Next hard cut-off", body: "A live countdown to the next cut-off across every shipment, with the date in the port's time." },
+        { title: "Money in motion", body: "Receivables in each currency you invoice in, with overdue invoices and the reminders already drafted." },
       ],
-    },
-    {
-      id: "review",
-      label: "Document review",
-      title: "See exactly where every value came from.",
-      body: "Each extracted field shows its source box on the page, the page number and a confidence score.",
-      callouts: [
-        { title: "Evidence on the page", body: "Every value is boxed on the original BL, so you can see where it came from." },
-        { title: "Confidence for every field", body: "Page and confidence beside each value. Anything uncertain waits for you." },
-        { title: "Mismatches across documents", body: "PI, CI, PL and BL are compared line by line. Here the HS code differs from the PI." },
-      ],
-    },
-    {
-      id: "approvals",
-      label: "Approvals",
-      title: "Approve with the reasoning in front of you.",
-      body: "Every draft arrives with why it was prepared, what was checked and the exact message that will go out.",
-      callouts: [
-        { title: "Reasoning in plain language", body: "Why the draft exists and what was checked, before you decide." },
-        { title: "The exact message", body: "Recipient, subject, body and attachment, exactly as they will be sent." },
-        { title: "One tap, or a rule", body: "Approve, edit or reject. Or allow the same kind of message from now on." },
+      hotspots: [
+        { x: 0.604, y: 0.1496, w: 0.374, h: 0.0672 },
+        { x: 0.19, y: 0.2296, w: 0.259, h: 0.3128 },
+        { x: 0.7175, y: 0.2296, w: 0.2595, h: 0.3128 },
       ],
     },
     {
       id: "shipments",
       label: "Shipments",
-      title: "Board, list or timeline. Your call.",
-      body: "Follow every container from booking to e-BRC, and see delays before your buyer does.",
+      description: "One record per trade, from booking to the money coming in.",
+      shot: {
+        light: "shipment",
+        dark: "shipment-dark",
+        alt: "The shipment record for EXP-0418, Rhein Chemie, INNSA to DEHAM on the Northern Lark: progress for operations, documents, money and regulatory steps, tabs from Plan to History, the route, cut-offs in the port's time and required documents at 12 of 12.",
+      },
       callouts: [
-        { title: "Board, list or timeline", body: "Switch views without losing your place." },
-        { title: "Delays come to the top", body: "The ETA for EXP-0409 moved two days, so its card turns coral." },
-        { title: "Buyer update drafted", body: "Every event lands on the timeline, and the update to Savannah Auto Parts is ready to approve." },
+        { title: "Four kinds of progress", body: "Operations, documents, money and regulatory steps, each moving on its own bar." },
+        { title: "Everything in one record", body: "Parties, cargo, booking, containers, documents, customs, tracking, freight, money and history." },
+        { title: "Cut-offs in the port's time", body: "SI, documents, VGM, DG and gate-in, in the time zone of the port they belong to." },
+      ],
+      hotspots: [
+        { x: 0.178, y: 0.1712, w: 0.805, h: 0.0784 },
+        { x: 0.18, y: 0.3408, w: 0.795, h: 0.0448 },
+        { x: 0.183, y: 0.6336, w: 0.325, h: 0.3568 },
+      ],
+    },
+    {
+      id: "approvals",
+      label: "Waiting for you",
+      description: "Everything AI prepared that needs a person, grouped by desk, with the reason and the evidence.",
+      shot: {
+        light: "approvals",
+        dark: "approvals-dark",
+        alt: "Waiting for you in EximFlow: 18 items grouped by desk. The open one, suggested by AI from the Documentation desk at 94% confidence, asks to request BL corrections for EXP-0418 from BlueWave Logistics, with the reason, the email draft, evidence with page numbers and an Approve & send button.",
+      },
+      callouts: [
+        { title: "Why it's here", body: "What started it, why it needs you and what happens if you approve, in plain words." },
+        { title: "Evidence with page numbers", body: "Each claim points to its source, down to the page of the draft BL and the field of the LC." },
+        { title: "Approve, edit or reject", body: "Or let similar ones run on their own next time. You can undo for 30 seconds after approving." },
+      ],
+      hotspots: [
+        { x: 0.451, y: 0.24, w: 0.533, h: 0.16 },
+        { x: 0.451, y: 0.72, w: 0.533, h: 0.1216 },
+        { x: 0.451, y: 0.8576, w: 0.533, h: 0.1312 },
+      ],
+    },
+    {
+      id: "inbox",
+      label: "Inbox",
+      description: "Email and WhatsApp in one list, in any language, each message read and filed to its record.",
+      shot: {
+        light: "inbox",
+        dark: "inbox-dark",
+        alt: "The EximFlow inbox: email and WhatsApp threads in English, Vietnamese and Arabic. An email from Rhein Chemie is open, read by AI as a purchase order at 96% confidence: PO 4500-2231, 160 drums, CIF Hamburg, ship by 20 Jan, linked to SO-26-0231, with suggested next steps.",
+      },
+      callouts: [
+        { title: "Every channel, every language", body: "WhatsApp in Vietnamese and Arabic next to email in English, each filed to its shipment." },
+        { title: "What it says", body: "PO number, quantity, Incoterm and ship-by date, each underlined back to the words it came from." },
+        { title: "Linked, with next steps", body: "Matched to SO-26-0231 by the PO number, with the next steps suggested: confirm the order, issue a proforma." },
+      ],
+      hotspots: [
+        { x: 0.177, y: 0.5936, w: 0.27, h: 0.2192 },
+        { x: 0.467, y: 0.3616, w: 0.294, h: 0.144 },
+        { x: 0.467, y: 0.516, w: 0.294, h: 0.1656 },
+      ],
+    },
+    {
+      id: "documents",
+      label: "Documents",
+      description: "Documents you generate and documents you receive, in one register, checked before anything leaves.",
+      shot: {
+        light: "documents",
+        dark: "documents-dark",
+        alt: "The EximFlow documents register: 48 documents, 11 to review and 2 blocked by the check. Bookings, air waybills, invoices, packing lists and a second BL draft, each with its shipment, party, source and status, one commercial invoice marked Discrepancy.",
+      },
+      callouts: [
+        { title: "What needs you", body: "How many documents wait for review and how many the check has blocked, before you open a file." },
+        { title: "Every version kept", body: "The carrier's second BL draft is current. Older versions are one switch away." },
+        { title: "Discrepancies stand out", body: "A document that fails the check is marked, so it is fixed before it reaches the bank or the buyer." },
+      ],
+      hotspots: [
+        { x: 0.18, y: 0.1152, w: 0.162, h: 0.0336 },
+        { x: 0.19, y: 0.6064, w: 0.206, h: 0.0416 },
+        { x: 0.7505, y: 0.8528, w: 0.08, h: 0.04 },
       ],
     },
   ] satisfies TourStep[] as TourStep[],
 } as const;
-
-/** Synthetic data rendered inside the HTML mocks of the product tour. */
-export const tourMock = {
-  tenant: "Meridian Exports",
-  tenantSub: "Mumbai · Mundra",
-  user: { initials: "PS", name: "Priya Shah" },
-  search: "Search shipments, buyers, documents",
-  nav: ["Operations", "Document review", "Approvals", "Shipments", "Payments", "Incentives"],
-  operations: {
-    greeting: "Good morning, Priya",
-    summary: "6 decisions today · 3 cut-offs under 48 h",
-    decisionsLabel: "Decisions today",
-    decisions: [
-      { ref: "EXP-0418", text: "Send PI/26-27/088 to Rhein Chemie", tag: "Approve", tone: "action" },
-      { ref: "EXP-0421", text: "BL draft v2: HS code mismatch", tag: "Review", tone: "coral" },
-      { ref: "INV/26-27/0371", text: "Al Noor Foodstuff · 26 days late", tag: "Reminder ready", tone: "action" },
-      { ref: "EXP-0425", text: "First message to Veldhuis Pharma QA", tag: "Approve", tone: "action" },
-    ],
-    cutoffsLabel: "Cut-offs",
-    cutoffsNote: "Live",
-    cutoffs: [
-      { ref: "EXP-0421", what: "DG declaration", left: "13:58:20", urgent: true },
-      { ref: "EXP-0418", what: "SI", left: "31:12:04", urgent: false },
-      { ref: "EXP-0418", what: "VGM", left: "37:10:51", urgent: false },
-      { ref: "EXP-0409", what: "Gate-in", left: "2d 04h", urgent: false },
-    ],
-    stats: [
-      { k: "Active shipments", v: "12" },
-      { k: "Documents checked this week", v: "38" },
-      { k: "Incentives to claim", v: "₹3.5L" },
-    ],
-  },
-  review: {
-    docTitle: "BL draft v2",
-    docKind: "Bill of lading",
-    docMeta: "EXP-0421 · Busan Textile · from BlueWave Logistics",
-    page: "Page 1 of 2",
-    lines: [
-      { k: "Shipper", v: "MERIDIAN EXPORTS PVT LTD, MUMBAI" },
-      { k: "Consignee", v: "BUSAN TEXTILE CO., LTD." },
-      { k: "Port of loading", v: "NHAVA SHEVA, INNSA" },
-      { k: "Port of discharge", v: "BUSAN, KRPUS" },
-      { k: "HS code", v: "5205.24" },
-      { k: "Gross weight", v: "18,640 KGS" },
-    ],
-    fieldsLabel: "Extracted fields",
-    fields: [
-      { k: "Consignee", v: "BUSAN TEXTILE CO., LTD.", conf: "99%", page: "p1", state: "ok" },
-      { k: "Port of discharge", v: "KRPUS", conf: "98%", page: "p1", state: "ok" },
-      { k: "HS code", v: "5205.24 → 5205.23", conf: "97%", page: "p1", state: "mismatch" },
-      { k: "Gross weight", v: "18,640 kg", conf: "71%", page: "p1", state: "check" },
-    ],
-    mismatchNote: "Differs from PI/26-27/091",
-    crossCheckLabel: "Cross-checked against",
-    crossCheck: [
-      { doc: "PI/26-27/091 · HS code", ok: false },
-      { doc: "Commercial invoice", ok: true },
-      { doc: "Packing list", ok: true },
-      { doc: "COA", ok: true },
-    ],
-    checkNote: "Low confidence · please check",
-    actions: ["Ask BlueWave to correct", "Mark as checked"],
-  },
-  approvals: {
-    queue: [
-      { ref: "EXP-0418", text: "PI/26-27/088 to Rhein Chemie" },
-      { ref: "EXP-0409", text: "ETA update to Savannah Auto Parts" },
-      { ref: "EXP-0425", text: "COA request to supplier" },
-    ],
-    badge: "Needs your approval",
-    title: "Send PI/26-27/088 to Rhein Chemie",
-    why: "Why this needs you",
-    whyText: "Outgoing commercial document with prices. Your rules require approval.",
-    reasoningLabel: "Reasoning",
-    reasoning: [
-      "Prices and Incoterms match quote Q-0412 (CIF Hamburg)",
-      "Bank details unchanged since last PI",
-      "Recipient is a known contact (6 previous orders)",
-    ],
-    previewLabel: "Message preview",
-    to: "To: a.weber@rheinchemie.example",
-    subject: "PI/26-27/088 for your PO 4471",
-    body: "Dear Ms Weber, thank you for PO 4471. Please find PI/26-27/088 attached for 18 t, CIF Hamburg, shipment by 12 Dec. Kindly confirm and open the LC at sight.",
-    attachment: "PI-26-27-088.pdf",
-    approve: "Approve & send",
-    edit: "Edit",
-    reject: "Reject",
-    toggle: "Allow similar from now on",
-    queueLabel: "Waiting for you",
-    historyLabel: "History",
-    history: [
-      { t: "09:14", text: "PO 4471 from Rhein Chemie read and filed to EXP-0418" },
-      { t: "09:15", text: "PI/26-27/088 drafted from PO 4471 and quote Q-0412" },
-      { t: "09:15", text: "3 checks passed, waiting for your approval" },
-    ],
-  },
-  shipments: {
-    title: "Shipments",
-    views: ["Board", "List", "Timeline"],
-    columns: [
-      { stage: "Booking", cards: [{ ref: "EXP-0425", buyer: "Veldhuis Pharma", route: "INMUN → NLRTM", note: "Booking requested · MSC" }] },
-      {
-        stage: "Documents",
-        cards: [
-          { ref: "EXP-0421", buyer: "Busan Textile", route: "INNSA → KRPUS", note: "BL draft v2 · 1 finding" },
-          { ref: "EXP-0418", buyer: "Rhein Chemie", route: "INNSA → DEHAM", note: "SI due in 31 h · Hapag-Lloyd" },
-        ],
-      },
-      {
-        stage: "Sailing",
-        cards: [{ ref: "EXP-0409", buyer: "Savannah Auto Parts", route: "INMUN → USSAV", note: "CMA CGM Tage · ETA +2 days", alert: true }],
-      },
-      { stage: "Payment", cards: [{ ref: "EXP-0384", buyer: "Al Noor Foodstuff", route: "INMUN → AEJEA", note: "FIRA matched · e-BRC filed" }] },
-    ],
-    timelineLabel: "Timeline · EXP-0409",
-    timelineAlert: "ETA 12 → 14 Dec",
-    timeline: ["Gate-in", "Loaded", "Departed", "Transhipment", "ETA moved"],
-    timelineDates: ["18 Nov", "20 Nov", "21 Nov", "29 Nov", "Today"],
-    draft: "Update to Savannah Auto Parts drafted",
-    draftAction: "Review",
-  },
-} as const;
-
-/* ------------------------------------------------------------------ */
-/* What it handles                                                     */
-/* ------------------------------------------------------------------ */

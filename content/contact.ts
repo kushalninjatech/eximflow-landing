@@ -1,48 +1,49 @@
 import type { CtaIntent } from "@/content/site";
 
 /**
- * Contact page copy.
+ * Contact page copy. EximFlow is pre-launch: the page is the design-partner application.
+ * "demo" stays for anyone who just wants a walkthrough.
  */
 
 export const contactMeta = {
-  title: "Book a demo",
+  title: "Apply for early access",
   description:
-    "Book a 30-minute EximFlow demo. We walk through your own sample shipments: invoice, packing list, shipping bill, BL. Nothing to install.",
+    "Apply to EximFlow's design-partner programme: early access to the AI back office for exporters and importers, and a direct line to the team building it.",
 } as const;
 
 export const contactIntro: Record<
   CtaIntent,
   { eyebrow: string; title: string; lede: string; submit: string }
 > = {
-  demo: {
-    eyebrow: "Book a demo",
-    title: "Book a 30-minute demo.",
-    lede: "Tell us a little about your exports. We will set up a call and show EximFlow handling the paperwork you deal with every week.",
-    submit: "Book my demo",
+  partner: {
+    eyebrow: "Early access",
+    title: "Apply for early access.",
+    lede: "We are opening EximFlow to a small group of exporters and importers before launch, as design partners. Tell us how your trade runs today; if it is a fit, you use it on your own shipments with the team building it beside you.",
+    submit: "Apply for early access",
   },
-  shipments: {
-    eyebrow: "See it on your shipments",
-    title: "See it on your own shipments.",
-    lede: "Send a few details. On the call we run two or three of your recent shipments through EximFlow, so you judge it on real documents, not a slideshow.",
-    submit: "See it on my shipments",
+  demo: {
+    eyebrow: "Walkthrough",
+    title: "See EximFlow, step by step.",
+    lede: "Tell us a little about your trade. We will set up a short call and walk through EximFlow on the kind of paperwork you deal with every week.",
+    submit: "Request a walkthrough",
   },
 };
 
 export const reassurance = [
   {
     icon: "clock",
-    title: "30 minutes, on a video call",
-    body: "At a time that suits you. Bring whoever runs documentation.",
+    title: "A 30-minute call first",
+    body: "We learn how your documents, cut-offs and payments run today. Bring whoever does the paperwork.",
   },
   {
     icon: "doc",
-    title: "Your own sample shipments",
-    body: "An invoice, packing list or BL is enough. We show the checks EximFlow runs on them.",
+    title: "Early access on your own trade",
+    body: "Design partners use EximFlow on real shipments before launch, with us beside them. [CONFIRM] terms",
   },
   {
     icon: "box",
-    title: "Nothing to install",
-    body: "No setup and no card. You decide after you have seen it work.",
+    title: "You shape what we build",
+    body: "Your feedback decides what comes next. Nothing leaves your company without your approval.",
   },
 ] as const;
 

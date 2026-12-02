@@ -12,9 +12,9 @@ async function overlayOpacity(page: Page, text: string) {
 test.describe("film", () => {
   test("hero copy is real text and the first focusable element is Skip film", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: "Export paperwork, handled." })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Stop chasing documents, cut-offs and payments." })).toBeVisible();
     // All film copy is in the DOM in reading order (SEO / screen readers).
-    for (const t of ["Reads every email and PDF.", "Every cut-off on a live clock.", "Tracked from port to port.", "Get paid. Claim every incentive.", "Run exports like a team twice your size."]) {
+    for (const t of ["Reads every email, chat and PDF.", "Every cut-off on a live clock.", "Tracked from port to port.", "Get paid. Claim every incentive.", "Run your trade like a team twice your size."]) {
       await expect(page.locator("#film")).toContainText(t);
     }
     await page.keyboard.press("Tab");
@@ -44,12 +44,12 @@ test.describe("film", () => {
       }, fraction);
       await page.waitForTimeout(600);
     };
-    expect(await overlayOpacity(page, "Export paperwork")).toBeGreaterThan(0.9);
+    expect(await overlayOpacity(page, "Stop chasing documents")).toBeGreaterThan(0.9);
     await scrollTo(0.45); // inside shot 3
-    expect(await overlayOpacity(page, "Export paperwork")).toBe(0);
+    expect(await overlayOpacity(page, "Stop chasing documents")).toBe(0);
     expect(await overlayOpacity(page, "Every cut-off on a live clock.")).toBeGreaterThan(0.9);
     await scrollTo(0.995); // end of shot 6
-    expect(await overlayOpacity(page, "Run exports like a team twice your size.")).toBeGreaterThan(0.9);
+    expect(await overlayOpacity(page, "Run your trade like a team twice your size.")).toBeGreaterThan(0.9);
   });
 
   test("skip film jumps to How it works", async ({ page }) => {
@@ -82,6 +82,7 @@ test.describe("film · reduced motion", () => {
     await expect(film.locator("canvas")).toHaveCount(0);
     await expect(film.locator("picture")).toHaveCount(6);
     await expect(page.getByText("Every cut-off on a live clock.")).toBeVisible();
-    expect(await overlayOpacity(page, "Run exports like a team twice your size.")).toBe(1);
+    // The static composition is applied in an effect right after the layout switches: poll for it.
+    await expect.poll(() => overlayOpacity(page, "Run your trade like a team twice your size.")).toBe(1);
   });
 });

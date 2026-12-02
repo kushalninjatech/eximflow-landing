@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /** Must match app/sitemap.ts; the first test keeps the two in sync. */
-const routes = ["/", "/pricing", "/security", "/contact", "/privacy", "/terms", "/dpa", "/sub-processors"];
+const routes = ["/", "/security", "/contact", "/privacy", "/terms", "/dpa", "/sub-processors"];
 
 test("sitemap.xml lists every public page", async ({ request }) => {
   const res = await request.get("/sitemap.xml");

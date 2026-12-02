@@ -19,11 +19,11 @@ export function Arrival() {
           </Ov>
           <Ov in={c.ctas.in} out={c.ctas.out} className="mt-8 w-full">
             <div className="flex flex-wrap items-center justify-center gap-3 phone:flex-col phone:items-stretch">
-              <Button href={cta.demo.href} variant="light" size="lg" trackAs="film-end">
-                {cta.demo.label}
+              <Button href={cta.primary.href} variant="light" size="lg" trackAs="film-end">
+                {cta.primary.label}
               </Button>
-              <Button href={cta.shipments.href} variant="ghost-dark" size="lg" trackAs="film-end" className="bg-navy-ink/30">
-                {cta.shipments.label}
+              <Button href={cta.secondary.href} variant="ghost-dark" size="lg" trackAs="film-end" className="bg-navy-ink/30">
+                {cta.secondary.label}
               </Button>
             </div>
           </Ov>

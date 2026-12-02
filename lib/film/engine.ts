@@ -125,7 +125,7 @@ export class FilmEngine {
 
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(stage);
-    this.resize();
+    this.resize(true);
 
     section.addEventListener("focusin", this.onFocusIn);
     filmBus.goTo = (shot) => this.goTo(shot);
@@ -134,7 +134,7 @@ export class FilmEngine {
       .then((m) => {
         this.manifest = m;
         this.createStore();
-        this.resize(); // size the canvas backing store to the real frame set
+        this.resize(true); // size the canvas backing store to the real frame set
         // Let the poster + H1 win LCP: warm up shot 1's keyframes when idle, load the rest once the
         // visitor interacts (scroll, wheel, touch, key, pointer).
         const warm = () => this.store?.start("warm");
@@ -240,8 +240,14 @@ export class FilmEngine {
     this.scrims = this.els.layers.map(() => -1);
   }
 
-  private resize() {
+  /**
+   * Re-measure after a viewport change. Runs from the ResizeObserver *and* from the first tick that sees
+   * a new stage size (rAF runs before ResizeObserver callbacks in a frame), so the position is restored
+   * from the pre-resize progress before any tick records progress against the new layout.
+   */
+  private resize(force = false) {
     const { stage, canvas, section } = this.els;
+    if (!force && stage.clientWidth === this.cssW && stage.clientHeight === this.cssH) return;
     const prevTotal = this.lastTotal;
     const wasInside = this.lastU > 0 && this.lastTotal > 0 && this.lastTotal < 1;
 
@@ -298,6 +304,7 @@ export class FilmEngine {
 
   private tick() {
     const { section, stage } = this.els;
+    if (stage.clientWidth !== this.cssW || stage.clientHeight !== this.cssH) this.resize();
     const rect = section.getBoundingClientRect();
     const travel = Math.max(1, section.offsetHeight - stage.offsetHeight);
     const total01 = clamp(-rect.top / travel);

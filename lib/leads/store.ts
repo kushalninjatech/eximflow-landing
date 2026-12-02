@@ -25,11 +25,13 @@ async function ensureTable(db: NeonQueryFunction<false, false>) {
     CREATE TABLE IF NOT EXISTS leads (
       id             bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
       created_at     timestamptz NOT NULL DEFAULT now(),
-      intent         text        NOT NULL CHECK (intent IN ('demo', 'shipments')),
+      intent         text        NOT NULL CHECK (intent IN ('partner', 'demo')),
       name           text        NOT NULL,
       email          text        NOT NULL,
       company        text        NOT NULL,
       country        text        NOT NULL,
+      role           text        NOT NULL,
+      trade          text        NOT NULL CHECK (trade IN ('Export', 'Import', 'Both')),
       shipments_band text        NOT NULL,
       tools          text[]      NOT NULL DEFAULT '{}',
       message        text,
@@ -50,6 +52,8 @@ export async function storeLead(lead: Lead, meta: LeadMeta = {}): Promise<StoreR
       intent: lead.intent,
       company: lead.company,
       country: lead.country,
+      role: lead.role,
+      trade: lead.trade,
     });
     return { status: "skipped" };
   }
@@ -61,9 +65,9 @@ export async function storeLead(lead: Lead, meta: LeadMeta = {}): Promise<StoreR
   await ready;
 
   const rows = await db`
-    INSERT INTO leads (intent, name, email, company, country, shipments_band, tools, message, consent, referrer, user_agent)
+    INSERT INTO leads (intent, name, email, company, country, role, trade, shipments_band, tools, message, consent, referrer, user_agent)
     VALUES (
-      ${lead.intent}, ${lead.name}, ${lead.email}, ${lead.company}, ${lead.country}, ${lead.shipments},
+      ${lead.intent}, ${lead.name}, ${lead.email}, ${lead.company}, ${lead.country}, ${lead.role}, ${lead.trade}, ${lead.shipments},
       ${lead.tools}, ${lead.message ?? null}, ${lead.consent},
       ${clip(meta.referrer, 500)}, ${clip(meta.userAgent, 500)}
     )

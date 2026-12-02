@@ -1,0 +1,8 @@
+{
+  "$comment": "Extra product screenshots owned by the ai sections (Every desk, Global). Same shape as product/shots.json; run: node scripts/product-shots.mjs --only=<names>.",
+  "shots": [
+    { "name": "purchase-orders", "route": "/purchasing/orders" },
+    { "name": "payments", "route": "/payments" },
+    { "name": "operations-ar-dark", "route": "/", "cookies": { "ef_theme": "dark", "ef_locale": "ar" } }
+  ]
+}

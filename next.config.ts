@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Pricing is unpublished before launch; old links land on the early-access application.
+  async redirects() {
+    return [{ source: "/pricing", destination: "/contact?intent=partner", permanent: false }];
+  },
   async headers() {
     return [
       // Frame folders are content-hashed by scripts/frames.mjs, so they never change in place.

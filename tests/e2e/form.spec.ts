@@ -10,9 +10,11 @@ async function fillValid(page: Page) {
   await page.getByLabel("Work email").fill("priya@sharmaexports.in");
   await page.getByLabel("Company").fill("Sharma Exports Pvt Ltd");
   await page.getByLabel("Country").selectOption("United Arab Emirates");
+  await page.getByLabel("Your role").selectOption("Owner or director");
+  await page.getByText("Both", { exact: true }).click();
   await page.getByText("11–50", { exact: true }).click();
   await page.getByText("Tally", { exact: true }).click();
-  await page.getByLabel("Anything we should know?").fill("Rice and spices, Mundra to Jebel Ali.");
+  await page.getByLabel("What takes most of your week?").fill("Rice and spices, Mundra to Jebel Ali.");
   await page.getByRole("checkbox", { name: /may contact me/i }).check();
 }
 
@@ -28,23 +30,23 @@ async function open(page: Page, url: string) {
 }
 
 test.describe("contact form", () => {
-  test("defaults to the demo intent", async ({ page }) => {
+  test("defaults to the design-partner application", async ({ page }) => {
     await open(page, "/contact");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Book a 30-minute demo.");
-    await expect(page.getByRole("button", { name: "Book my demo" })).toBeVisible();
-    await expect(page.locator('input[name="intent"]')).toHaveValue("demo");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Apply for early access.");
+    await expect(page.getByRole("button", { name: "Apply for early access" })).toBeVisible();
+    await expect(page.locator('input[name="intent"]')).toHaveValue("partner");
   });
 
-  test("intent=shipments changes the headline and submit label", async ({ page }) => {
-    await open(page, "/contact?intent=shipments");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("See it on your own shipments.");
-    await expect(page.getByRole("button", { name: "See it on my shipments" })).toBeVisible();
-    await expect(page.locator('input[name="intent"]')).toHaveValue("shipments");
+  test("intent=demo changes the headline and submit label", async ({ page }) => {
+    await open(page, "/contact?intent=demo");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("See EximFlow, step by step.");
+    await expect(page.getByRole("button", { name: "Request a walkthrough" })).toBeVisible();
+    await expect(page.locator('input[name="intent"]')).toHaveValue("demo");
   });
 
   test("shows inline errors linked to their fields", async ({ page }) => {
     await open(page, "/contact");
-    await page.getByRole("button", { name: "Book my demo" }).click();
+    await page.getByRole("button", { name: "Apply for early access" }).click();
 
     const name = page.getByLabel("Your name");
     await expect(name).toHaveAttribute("aria-invalid", "true");
@@ -54,6 +56,7 @@ test.describe("contact form", () => {
     await expect(page.locator(`[id="${describedBy}"]`)).toHaveText("Enter your name.");
 
     await expect(page.getByText("Choose how many shipments you handle a month.")).toBeVisible();
+    await expect(page.getByText("Choose export, import or both.")).toBeVisible();
     await expect(page.getByText("Tick the box so we can reply to you.")).toBeVisible();
     await expect(page.getByRole("status")).toContainText("fields need attention");
 
@@ -67,24 +70,24 @@ test.describe("contact form", () => {
   });
 
   test("submits and shows the thank-you panel", async ({ page }) => {
-    await open(page, "/contact?intent=shipments");
+    await open(page, "/contact");
     await fillValid(page);
-    const submit = page.getByRole("button", { name: "See it on my shipments" });
+    const submit = page.getByRole("button", { name: "Apply for early access" });
     await submit.click();
 
     const success = page.getByTestId("lead-success");
     await expect(success).toBeVisible();
-    await expect(success.getByRole("heading")).toHaveText("Thanks, Priya. Your request is in.");
+    await expect(success.getByRole("heading")).toHaveText("Thanks, Priya. Your application is in.");
     await expect(success).toContainText("priya@sharmaexports.in");
     await expect(page.getByTestId("demo-form")).toHaveCount(0);
-    await expect(page.getByRole("status")).toContainText("request has been sent");
+    await expect(page.getByRole("status")).toContainText("application has been sent");
   });
 
   test("a filled honeypot is accepted silently", async ({ page }) => {
     await open(page, "/contact");
     await fillValid(page);
     await page.locator('input[name="website"]').fill("https://spam.example", { force: true });
-    await page.getByRole("button", { name: "Book my demo" }).click();
+    await page.getByRole("button", { name: "Apply for early access" }).click();
     await expect(page.getByTestId("lead-success")).toBeVisible();
   });
 });

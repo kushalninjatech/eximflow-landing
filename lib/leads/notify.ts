@@ -16,11 +16,13 @@ const escapeHtml = (s: string) =>
 /** Plain fields for the email body, in reading order. */
 export function leadSummary(lead: Lead): [label: string, value: string][] {
   return [
-    ["Intent", lead.intent === "shipments" ? "See it on your shipments" : "Book a demo"],
+    ["Intent", lead.intent === "partner" ? "Design-partner application" : "Walkthrough request"],
     ["Name", lead.name],
     ["Email", lead.email],
     ["Company", lead.company],
     ["Country", lead.country],
+    ["Role", lead.role],
+    ["Trade", lead.trade],
     ["Shipments / month", lead.shipments],
     ["Tools", lead.tools.length ? lead.tools.join(", ") : "—"],
     ["Message", lead.message ?? "—"],
@@ -40,7 +42,7 @@ export async function notifyTeam(lead: Lead): Promise<NotifyResult> {
     .filter(Boolean);
   const from = process.env.LEADS_FROM_EMAIL || `${site.name} <leads@${site.domain}>`;
   const rows = leadSummary(lead);
-  const subject = `New ${lead.intent === "shipments" ? "shipments walkthrough" : "demo"} request: ${lead.company} (${lead.country})`;
+  const subject = `${lead.intent === "partner" ? "Design-partner application" : "Walkthrough request"}: ${lead.company} (${lead.country}, ${lead.trade.toLowerCase()})`;
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const html =

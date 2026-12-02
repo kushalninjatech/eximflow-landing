@@ -4,20 +4,21 @@
  */
 
 export type SecurityPromise = { title: string; body: string };
+export type SecurityFact = { title: string; body: string };
 
 export const security = {
   kicker: "Security",
   title: "Your rules. Your data. On the record.",
-  lede: "Exporters trust us with buyer prices, bank details and customs data. Four promises hold everything else together.",
+  lede: "Traders trust us with buyer prices, bank details and customs data. Four promises hold everything else together.",
   link: { label: "How we protect your data", href: "/security" },
   promises: [
     {
       title: "Nothing goes out without your rules",
-      body: "You decide what can be sent automatically and what always needs a person. Money, bank detail changes, new recipients and government filings always need approval.",
+      body: "You set what runs on its own, for each kind of action and recipient. Moving money, changing bank details, filing with a government system and the first message to a new recipient always need a person.",
     },
     {
       title: "Your data stays yours",
-      body: "Each company is isolated, stored in an India region and encrypted in transit and at rest. Your data is never used to train shared models.",
+      body: "Each company is isolated, kept in one data region and encrypted in transit and at rest. Your data is never used to train AI models.",
     },
     {
       title: "Instructions hidden in emails are never followed",
@@ -25,26 +26,25 @@ export const security = {
     },
     {
       title: "Every action on the record",
-      body: "Every draft, check, approval and message is logged with who, what and when. Export the full audit trail at any time.",
+      body: "Every draft, check, approval and change is logged with who, what and when. Export the full audit trail at any time.",
     },
   ] satisfies SecurityPromise[],
 
-  /** Proof 1: the approval rules panel. */
+  /** Proof 1: autonomy levels, as on the app's Autonomy page. */
   rules: {
-    label: "Approval rules",
+    label: "Autonomy",
     items: [
-      { action: "First message to a new recipient", setting: "Always ask", locked: true },
-      { action: "Payments and bank detail changes", setting: "Always ask", locked: true },
-      { action: "Shipment updates to known buyers", setting: "Allowed", locked: false },
+      { action: "Move money", setting: "Never automatic", locked: true },
+      { action: "First message to a new recipient", setting: "Never automatic", locked: true },
+      { action: "Send a reminder to forwarders", setting: "Act, then tell me", locked: false },
     ],
-    lockedNote: "Cannot be switched off",
-    options: { ask: "Always ask", allow: "Allow" },
-    settingLabel: "Setting",
+    lockedNote: "Always needs a person, whatever the settings",
+    settingLabel: "Level",
   },
 
   /** Proof 2: per-company isolation. */
   isolation: {
-    region: "India region",
+    region: "One data region per workspace",
     encrypted: "Encrypted in transit and at rest",
     you: "Meridian Exports",
     yourData: ["Shipments", "Documents", "Contacts", "Messages"],
@@ -75,6 +75,18 @@ export const security = {
       { t: "08:06", who: "EximFlow", text: "BlueWave confirmed SI received" },
     ],
   },
+
+  /** Settings every workspace has (web app: Settings → Security, Users, Approval limits, Audit log). */
+  factsTitle: "In every workspace",
+  facts: [
+    { title: "Two-step sign-in", body: "Owners can require it for everyone, with an authenticator app or a passkey." },
+    { title: "Never used to train AI models", body: "Your data is only used to do your work." },
+    { title: "Roles and approval limits", body: "Each role sees and approves only its part, up to the limits the owner sets." },
+    { title: "Full audit log", body: "Every change: who, when, what. Export it with everything else at any time." },
+    { title: "One data region per workspace", body: "Set per workspace and shown in settings. [CONFIRM: regions offered]" },
+    { title: "SAML single sign-on planned", body: "Sign in with Google or Microsoft today." },
+  ] satisfies SecurityFact[],
+  sample: "Sample data",
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -85,23 +97,23 @@ export const securityPage = {
   meta: {
     title: "Security",
     description:
-      "How EximFlow protects exporters' data: approval rules for every outgoing action, India-region storage isolated per company, encryption, prompt-injection defences and a full audit trail.",
+      "How EximFlow protects traders' data: autonomy levels for every outgoing action, data isolated per company in one region, two-step sign-in, encryption, prompt-injection defences and a full audit trail.",
   },
   kicker: "Security at EximFlow",
   title: "Built for the documents that move money.",
-  lede: "Buyer prices, bank details, LCs and customs data pass through EximFlow every day. Here is how we keep them safe, and how you stay in control of what goes out.",
+  lede: "Buyer prices, bank details, LCs and customs data are what EximFlow works with. Here is how we keep them safe, and how you stay in control of what goes out.",
   promisesTitle: "Four promises",
-  promisesLede: "The same four promises on every plan. What each one means in practice:",
+  promisesLede: "The same four promises in every workspace. What each one means in practice:",
   promiseDetails: [
     [
-      "Every action type has a rule: always ask, allow for known recipients, or allow.",
-      "Payments, bank detail changes, first contact with a new recipient and government filings always need approval. These cannot be switched off.",
-      "Rules are set per company and changes to them are themselves logged.",
+      "Every kind of action has a level for each kind of recipient: Always ask, Ask if unsure, or Act, then tell me (with a short undo window).",
+      "Moving money, changing bank details, filing with a government system, accepting an LC amendment, changing what was agreed with the buyer, deleting data and the first message to a new recipient are never automatic. These cannot be switched off.",
+      "Only an owner or admin changes levels, and every change is itself logged. After a mistake, a level drops back to Always ask.",
     ],
     [
-      "Data is stored in an India region [CONFIRM: cloud provider and region].",
+      "Each workspace's data is kept in one data region, shown in Settings → Security [CONFIRM: regions offered and cloud provider].",
       "Each company's data is logically isolated; queries are always scoped to one company.",
-      "Your documents and messages are not used to train shared models.",
+      "Your data is never used to train AI models. It is only used to do your work.",
       "On exit, export everything and we delete it within [CONFIRM] days.",
     ],
     [
@@ -121,8 +133,8 @@ export const securityPage = {
       id: "residency",
       title: "Data residency",
       body: [
-        "Production data and backups are stored in India [CONFIRM: region, e.g. Mumbai].",
-        "Some sub-processors (for example email delivery or AI model providers) may process limited data outside India under contractual safeguards. They are listed on the sub-processors page.",
+        "Production data and backups stay in the workspace's data region [CONFIRM: regions offered, e.g. India (Mumbai)].",
+        "Some sub-processors (for example email delivery or AI model providers) may process limited data outside that region under contractual safeguards. They are listed on the sub-processors page.",
       ],
     },
     {
@@ -138,8 +150,9 @@ export const securityPage = {
       id: "access",
       title: "Access control",
       body: [
-        "Roles per user (owner, approver, operator, viewer) decide who can approve what.",
-        "Single sign-on with Google or Microsoft; two-factor authentication [CONFIRM].",
+        "Roles per user (owner, admin, sales, operations, purchasing, finance, viewer) and approval limits decide who can see and approve what.",
+        "Sign in with email and password, an email code, Google or Microsoft. Owners can require two-step sign-in for everyone, with an authenticator app or a passkey.",
+        "Sessions end after a period of inactivity the owner sets, and you can sign out of any device. SAML single sign-on is planned [CONFIRM].",
         "EximFlow staff access to customer data is off by default, granted per support ticket and logged [CONFIRM].",
       ],
     },
@@ -156,7 +169,7 @@ export const securityPage = {
       id: "compliance",
       title: "Compliance",
       body: [
-        "Designed around India's Digital Personal Data Protection Act, 2023 and the GDPR for EU buyers' contacts.",
+        "Designed around the GDPR and India's Digital Personal Data Protection Act, 2023 [CONFIRM: other regimes, e.g. UAE PDPL].",
         "A Data Processing Agreement is available for every customer.",
         "Independent certification: [CONFIRM: SOC 2 / ISO 27001 status and timeline].",
       ],

@@ -1,11 +1,13 @@
 import { FilmStage } from "@/components/film/FilmStage";
 import { OrganizationJsonLd, SoftwareApplicationJsonLd } from "@/components/seo/JsonLd";
+import { DesksSection } from "@/components/sections/Desks";
+import { EveryDeskSection } from "@/components/sections/EveryDesk";
 import { FaqSection } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { Handles } from "@/components/sections/Handles";
+import { GlobalSection } from "@/components/sections/Global";
 import { HowItWorks } from "@/components/sections/HowItWorks";
-import { PricingSection } from "@/components/sections/Pricing";
 import { ProductTour } from "@/components/sections/ProductTour";
+import { PurserSection } from "@/components/sections/Purser";
 import { SecuritySection } from "@/components/sections/Security";
 import { WorksWith } from "@/components/sections/WorksWith";
 
@@ -17,10 +19,12 @@ export default function Home() {
       <FilmStage />
       <HowItWorks />
       <ProductTour />
-      <Handles />
+      <PurserSection />
+      <DesksSection />
+      <EveryDeskSection />
+      <GlobalSection />
       <WorksWith />
       <SecuritySection />
-      <PricingSection />
       <FaqSection />
       <FinalCta />
     </>

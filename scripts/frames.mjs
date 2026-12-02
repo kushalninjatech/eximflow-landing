@@ -5,7 +5,7 @@
 //                                               →  public/posters/<file>-<set>[-static].{avif,webp}
 //                                               →  public/frames/manifest.json (counts, bytes, luminance, anchors)
 //
-// Usage: node scripts/frames.mjs [--only=sunrise,sail] [--set=desktop|phone] [--force] [--avif]
+// Usage: node scripts/frames.mjs [--only=sunrise,sail] [--set=desktop|phone] [--force]
 // Needs ffmpeg + ffprobe on PATH. Encodes are cached in .frames-cache/ keyed on input + settings.
 
 import { spawn } from "node:child_process";
@@ -14,6 +14,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { interpolateKeyframes, luminance, trackPoint } from "./lib/analysis.mjs";
+import { cwebp, detectEncoders, encodeAvif, pool } from "./lib/encode.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const FILM = path.join(ROOT, "film");
@@ -85,19 +86,22 @@ async function encodeFrames(input, dest, shot, set, duration) {
   const vf = [...filters, set.denoise, `scale=${set.width}:-2:flags=lanczos`].filter(Boolean).join(",");
   await rm(dest, { recursive: true, force: true });
   await mkdir(dest, { recursive: true });
-  await run("ffmpeg", [
-    "-v", "error", "-ss", String(start), "-to", String(end), "-i", input,
-    "-vf", vf, "-an",
-    "-c:v", "libwebp", "-quality", String(set.quality), "-compression_level", "6", "-preset", "photo",
-    path.join(dest, "%04d.webp"),
-  ]);
-  if (args.avif) {
+  if ((await detectEncoders()).libwebp) {
     await run("ffmpeg", [
       "-v", "error", "-ss", String(start), "-to", String(end), "-i", input,
-      "-vf", `${vf},format=yuv420p`, "-an",
-      "-c:v", "libaom-av1", "-still-picture", "1", "-crf", "40", "-cpu-used", "6", "-row-mt", "1",
-      "-f", "image2", path.join(dest, "%04d.avif"),
+      "-vf", vf, "-an",
+      "-c:v", "libwebp", "-quality", String(set.quality), "-compression_level", "6", "-preset", "photo",
+      path.join(dest, "%04d.webp"),
     ]);
+  } else {
+    // This ffmpeg has no libwebp: extract lossless PNGs, then encode each with cwebp.
+    const png = `${dest}-png`;
+    await rm(png, { recursive: true, force: true });
+    await mkdir(png, { recursive: true });
+    await run("ffmpeg", ["-v", "error", "-ss", String(start), "-to", String(end), "-i", input, "-vf", vf, "-an", path.join(png, "%04d.png")]);
+    const files = (await readdir(png)).filter((n) => n.endsWith(".png")).sort();
+    await pool(files, 6, (n) => cwebp(path.join(png, n), path.join(dest, n.replace(/\.png$/, ".webp")), { quality: set.quality }));
+    await rm(png, { recursive: true, force: true });
   }
 }
 
@@ -118,10 +122,11 @@ async function analyse(input, shot, set, duration, src, aw) {
 
 async function poster(input, time, width, base) {
   const vf = `scale=${width}:-2:flags=lanczos`;
-  await run("ffmpeg", ["-v", "error", "-y", "-ss", String(time), "-i", input, "-frames:v", "1", "-vf", `${vf},format=yuv420p`,
-    "-c:v", "libaom-av1", "-still-picture", "1", "-crf", "34", "-cpu-used", "4", "-f", "image2", `${base}.avif`]);
-  await run("ffmpeg", ["-v", "error", "-y", "-ss", String(time), "-i", input, "-frames:v", "1", "-vf", vf,
-    "-c:v", "libwebp", "-quality", "74", `${base}.webp`]);
+  await encodeAvif({ input, time, vf, crf: 34, out: `${base}.avif` });
+  const png = `${base}.tmp.png`;
+  await run("ffmpeg", ["-v", "error", "-y", "-ss", String(time), "-i", input, "-frames:v", "1", "-vf", vf, png]);
+  await cwebp(png, `${base}.webp`, { quality: 74 });
+  await rm(png, { force: true });
 }
 
 async function main() {

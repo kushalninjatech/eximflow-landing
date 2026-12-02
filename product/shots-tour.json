@@ -1,0 +1,10 @@
+{
+  "$comment": "Extra product screenshots owned by the tour sections (How it works, Product tour). Same shape as product/shots.json; run: node scripts/product-shots.mjs --only=<names>. Dark variants pair with the light shots in shots.json and must keep the same layout (the tour's hotspot rings are shared).",
+  "defaults": { "width": 1440, "height": 900, "scale": 2 },
+  "shots": [
+    { "name": "shipment-dark", "route": "/shipments/EXP-0418", "cookies": { "ef_theme": "dark" } },
+    { "name": "approvals-dark", "route": "/approvals", "cookies": { "ef_theme": "dark" } },
+    { "name": "inbox-dark", "route": "/inbox", "cookies": { "ef_theme": "dark" }, "steps": [{ "click": "PO 4500-2231" }] },
+    { "name": "documents-dark", "route": "/documents", "cookies": { "ef_theme": "dark" } }
+  ]
+}

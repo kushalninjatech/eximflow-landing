@@ -28,7 +28,7 @@ const css = `
 export function FaqSection() {
   const c = faq;
   return (
-    <section id="faq" data-header="dark" aria-labelledby="faq-title" className="relative bg-navy-ink py-28 text-white sm:py-36 lg:py-44">
+    <section id="faq" data-header="dark" aria-labelledby="faq-title" className="relative bg-navy-ink py-20 text-white sm:py-24 lg:py-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <style href="eximflow-faq" precedence="default">
         {css}
@@ -58,7 +58,7 @@ export function FaqSection() {
             {c.items.map((item) => (
               <li key={item.q} className="border-b border-white/12">
                 <details className="faq-item group">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded-md py-7 transition-colors sm:py-8">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded-md py-6 transition-colors sm:py-7">
                     <h3 className="text-pretty text-[1.1875rem] font-semibold leading-[1.3] tracking-[-0.02em] text-white sm:text-[1.375rem]">
                       {item.q}
                     </h3>
