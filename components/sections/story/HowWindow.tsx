@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode, SVGProps } from "react";
-import { ProductShot } from "@/components/ui/ProductShot";
+import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { howItWorks, type CheckFinding, type InboxThread } from "@/content/sections";
 import { Chat, Check, Mail, Sparkle } from "../parts/Icons";
 
@@ -89,11 +89,7 @@ export function HowFrame() {
 export function HowPhone() {
   return (
     <div aria-hidden className="hiw-phone hb" style={at(25)}>
-      <div className="rounded-[30px] bg-[#0b0f17] p-[6px] shadow-[0_0_0_1px_rgb(255_255_255/0.14),0_40px_80px_-24px_rgb(0_0_0/0.95),0_0_60px_-20px_rgb(10_210_238/0.35)]">
-        <div className="overflow-hidden rounded-[24px]">
-          <ProductShot name={w.phone.shot} alt={w.phone.alt} sizes="184px" />
-        </div>
-      </div>
+      <PhoneFrame name={w.phone.shot} alt={w.phone.alt} sizes="200px" />
     </div>
   );
 }

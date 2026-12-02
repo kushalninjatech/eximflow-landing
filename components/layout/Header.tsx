@@ -201,8 +201,9 @@ export function Header() {
                     aria-current={shot === i ? "step" : undefined}
                     className="group block w-full text-left"
                   >
-                    <span className="block h-[3px] overflow-hidden rounded-full bg-white/25">
-                      <span data-fill className="block h-full origin-left scale-x-0 bg-gradient-to-r from-cyan to-blue" />
+                    {/* Every chapter line is brand blue; a bright cyan fill shows progress through the current one. */}
+                    <span className="block h-[3px] overflow-hidden rounded-full bg-blue shadow-[0_0_8px_rgb(21_134_210/0.55)]">
+                      <span data-fill className="block h-full origin-left scale-x-0 bg-cyan shadow-[0_0_10px_rgb(10_210_238/0.8)]" />
                     </span>
                     <span
                       className={`mt-2 flex items-baseline gap-2 text-[0.8125rem] font-medium leading-none transition-colors [text-shadow:0_1px_10px_rgb(15_21_32/0.75)] ${
