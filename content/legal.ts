@@ -19,9 +19,10 @@ export const company = {
   /** Courts with exclusive jurisdiction (Terms) and seat of arbitration. */
   venueCity: "[FILL: city]",
   website: "https://eximflow.online",
-  email: "hello@eximflow.online",
+  /** Legal, privacy and data-protection contact (all legal pages). General contact stays site.email. */
+  email: "legal@eximflow.online",
   /** IT Rules 2021 / SPDI Rules / DPDP: a named Grievance Officer. */
-  grievanceOfficer: { name: "[FILL: Grievance Officer name]", email: "hello@eximflow.online" },
+  grievanceOfficer: { name: "[FILL: Grievance Officer name]", email: "legal@eximflow.online" },
   /** GDPR Art. 27 / UK GDPR Art. 27 representatives (named once we serve EU/UK customers). */
   euRepresentative: "[FILL: EU representative name and address]",
   ukRepresentative: "[FILL: UK representative name and address]",
