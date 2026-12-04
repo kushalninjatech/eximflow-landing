@@ -34,7 +34,7 @@ export const footer = {
         { label: cta.primary.label, href: cta.primary.href },
         { label: "Contact", href: `mailto:${site.email}` },
         { label: "Security", href: "/security" },
-        { label: "Sign in", href: site.signInUrl },
+        ...(site.showSignIn ? [{ label: "Sign in", href: site.signInUrl }] : []),
       ],
     },
     {
