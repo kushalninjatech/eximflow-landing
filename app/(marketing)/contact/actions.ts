@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { site } from "@/content/site";
-import { notifyTeam } from "@/lib/leads/notify";
+import { forwardLead } from "@/lib/leads/forward";
 import {
   HONEYPOT_FIELD,
   TURNSTILE_FIELD,
@@ -10,12 +10,11 @@ import {
   parseLead,
   type LeadFormState,
 } from "@/lib/leads/schema";
-import { storeLead } from "@/lib/leads/store";
 import { verifyTurnstile } from "@/lib/leads/turnstile";
 
 const fallbackMessage = `Something went wrong on our side and your request was not sent. Please try again, or email us at ${site.email}.`;
 
-/** Design-partner application or walkthrough request. Validates, checks Turnstile, stores the lead and emails the team. */
+/** Design-partner application or walkthrough request. Validates, checks Turnstile, then hands the lead to the enquiries service (stored + emailed). */
 export async function submitLead(_prev: LeadFormState, formData: FormData): Promise<LeadFormState> {
   const raw = leadFromFormData(formData);
 
@@ -46,19 +45,10 @@ export async function submitLead(_prev: LeadFormState, formData: FormData): Prom
     };
   }
 
-  const [stored, emailed] = await Promise.allSettled([
-    storeLead(lead, { referrer: h.get("referer") ?? undefined, userAgent: h.get("user-agent") ?? undefined }),
-    notifyTeam(lead),
-  ]);
-  if (stored.status === "rejected") console.error("[leads] store failed", stored.reason);
-  if (emailed.status === "rejected") console.error("[leads] notify failed", emailed.reason);
-
-  // The lead is safe if it landed in at least one place, or if both sinks are unconfigured (preview).
-  const landed =
-    (stored.status === "fulfilled" && stored.value.status === "stored") ||
-    (emailed.status === "fulfilled" && emailed.value.status === "sent");
-  const anyConfigured = Boolean(process.env.DATABASE_URL || process.env.RESEND_API_KEY);
-  if (anyConfigured && !landed) {
+  try {
+    await forwardLead(lead, { referrer: h.get("referer") ?? undefined, userAgent: h.get("user-agent") ?? undefined, ip });
+  } catch (err) {
+    console.error("[leads] forward failed", err);
     return { status: "error", message: fallbackMessage };
   }
 

@@ -1,0 +1,26 @@
+[Unit]
+Description=EximFlow enquiries (website form -> SQLite + email)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/node --disable-warning=ExperimentalWarning /opt/eximflow-enquiries/server.mjs
+EnvironmentFile=/etc/eximflow-enquiries.env
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3020
+Environment=DB_PATH=/var/lib/eximflow-enquiries/enquiries.db
+Restart=always
+RestartSec=3
+
+# Runs as a throwaway user that can write only its own state directory.
+DynamicUser=yes
+StateDirectory=eximflow-enquiries
+StateDirectoryMode=0700
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
