@@ -10,19 +10,16 @@
 
 export const company = {
   brand: "EximFlow",
-  legalName: "[FILL: company legal name] Private Limited",
-  cin: "[FILL: CIN]",
-  registeredAddress: "[FILL: registered office address, India]",
-  /** Signs the DPA / SCCs for the company. */
-  signatory: "[FILL: name and title of authorised signatory]",
+  /** The company is named, nothing more: no registration numbers or address on the pages (owner, 2026-12-05). */
+  legalName: "KD AI LABS",
   country: "India",
   /** Courts with exclusive jurisdiction (Terms) and seat of arbitration. */
-  venueCity: "[FILL: city]",
+  venueCity: "Vadodara",
   website: "https://eximflow.online",
   /** Legal, privacy and data-protection contact (all legal pages). General contact stays site.email. */
   email: "legal@eximflow.online",
-  /** IT Rules 2021 / SPDI Rules / DPDP: a named Grievance Officer. */
-  grievanceOfficer: { name: "[FILL: Grievance Officer name]", email: "legal@eximflow.online" },
+  /** IT Rules 2021 / SPDI Rules / DPDP Grievance Officer, shown by role and email (no name, owner's choice). */
+  grievanceOfficer: { email: "legal@eximflow.online" },
   /** GDPR Art. 27 / UK GDPR Art. 27 representatives (named once we serve EU/UK customers). */
   euRepresentative: "[FILL: EU representative name and address]",
   ukRepresentative: "[FILL: UK representative name and address]",

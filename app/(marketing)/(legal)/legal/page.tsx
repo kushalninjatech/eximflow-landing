@@ -15,8 +15,6 @@ const groupId = (g: string) => `group-${g.toLowerCase()}`;
 
 const details = [
   { label: "Legal name", value: company.legalName },
-  { label: "CIN", value: company.cin },
-  { label: "Registered office", value: company.registeredAddress },
 ] as const;
 
 const linkClass = "font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink";

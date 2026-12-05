@@ -4,7 +4,7 @@ import { commitments, company, legalDocs } from "@/content/legal";
 export const metadata = {
   title: "Privacy contacts",
   description:
-    "How to reach EximFlow about privacy: our Grievance Officer and response times, our EU and UK representatives, our registered office, and the data protection authorities you can escalate to.",
+    "How to reach EximFlow about privacy: our Grievance Officer and response times, our EU and UK representatives, and the data protection authorities you can escalate to.",
   alternates: { canonical: "/privacy-contacts" },
 };
 
@@ -35,8 +35,6 @@ export function Mail({ to = company.email }) {
 
 EximFlow is a product of {company.legalName} (“EximFlow”, “we”, “us”).
 
-- **Registered office:** {company.registeredAddress}
-- **Corporate Identity Number (CIN):** {company.cin}
 - **Website:** {company.website}
 - **Email:** <Mail />
 
@@ -48,14 +46,12 @@ We respond within {commitments.rightsResponseDays} days. Our <Doc t="Privacy Pol
 
 ## 3. Grievance Officer
 
-- **Name:** {company.grievanceOfficer.name}
 - **Designation:** Grievance Officer
 - **Email:** <Mail to={company.grievanceOfficer.email} />
-- **Post:** {company.legalName}, {company.registeredAddress}
 
 We acknowledge every grievance within {commitments.grievanceAckHours} hours and resolve it within {commitments.grievanceResolveDays} days.
 
-The Grievance Officer handles complaints about how we process personal data, and complaints under India's Information Technology Act, 2000 and the rules made under it. The same person is our contact for privacy matters in other countries:
+The Grievance Officer handles complaints about how we process personal data, and complaints under India's Information Technology Act, 2000 and the rules made under it. The Grievance Officer is also our contact for privacy matters in other countries:
 
 - in India, the person who answers questions about the processing of personal data under the Digital Personal Data Protection Act, 2023;
 - in Brazil, our data protection officer (encarregado);
