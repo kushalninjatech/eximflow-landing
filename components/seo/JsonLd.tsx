@@ -1,4 +1,5 @@
 import type { Organization, SoftwareApplication, Thing, WithContext } from "schema-dts";
+import { company } from "@/content/legal";
 import { site } from "@/content/site";
 
 /** Renders structured data as a plain <script> (not next/script: it is data, not code). */
@@ -19,6 +20,7 @@ export const organizationJsonLd: WithContext<Organization> = {
   "@type": "Organization",
   "@id": orgId,
   name: site.name,
+  legalName: company.legalName,
   url: site.url,
   logo: `${site.url}/brand/icon-512.png`,
   email: site.email,
