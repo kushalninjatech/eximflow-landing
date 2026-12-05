@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { commitments, company, legalDocs, retention, subProcessors } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Google and Microsoft data",
   description:
     "Exactly what EximFlow accesses when you connect Gmail, Google Workspace or Microsoft 365, why, how AI features use it, what we never do with it, and how to revoke access. Includes our Google API Limited Use statement.",
-  alternates: { canonical: "/api-data-use" },
-};
+  path: "/api-data-use",
+});
 
 export function Doc({ t, children }) {
   const doc = legalDocs.find((d) => d.title === t);

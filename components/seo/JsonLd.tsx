@@ -1,4 +1,4 @@
-import type { Organization, SoftwareApplication, Thing, WithContext } from "schema-dts";
+import type { Organization, SoftwareApplication, Thing, WebSite, WithContext } from "schema-dts";
 import { company } from "@/content/legal";
 import { site } from "@/content/site";
 
@@ -25,12 +25,14 @@ export const organizationJsonLd: WithContext<Organization> = {
   logo: `${site.url}/brand/icon-512.png`,
   email: site.email,
   description: site.description,
+  areaServed: "Worldwide",
+  ...(site.sameAs.length ? { sameAs: [...site.sameAs] } : {}),
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
     email: site.email,
     url: `${site.url}/contact`,
-    availableLanguage: ["English", "Hindi"],
+    availableLanguage: ["English"],
   },
 };
 
@@ -44,11 +46,34 @@ export const softwareApplicationJsonLd: WithContext<SoftwareApplication> = {
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Export documentation and shipment management",
   operatingSystem: "Web",
+  featureList: [
+    "Export and import trade documents drafted and checked against each other and the letter of credit",
+    "Shipment, booking and cut-off tracking",
+    "Payment follow-up, receivables and export incentive claims",
+    "Country packs for customs ids, declarations, incentive schemes and dated rules",
+    "Reads email and WhatsApp Business; drafts wait for approval",
+    "Tally integration",
+  ],
   image: `${site.url}/opengraph-image`,
   publisher: { "@id": orgId },
   // `offers` (with a real price) and `aggregateRating` are what Google needs for a
   // software rich result. Add them once pricing is public; a priceless Offer is flagged as an error.
 };
+
+export const webSiteJsonLd: WithContext<WebSite> = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  inLanguage: "en",
+  publisher: { "@id": orgId },
+};
+
+export function WebSiteJsonLd() {
+  return <JsonLd data={webSiteJsonLd} />;
+}
 
 export function OrganizationJsonLd() {
   return <JsonLd data={organizationJsonLd} />;

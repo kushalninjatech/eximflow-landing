@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import { company, commitments } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Refunds and cancellation",
   description:
     "How EximFlow subscriptions, trials, renewals, e-mandates, cancellations and refunds work, and how the service is delivered.",
-  alternates: { canonical: "/refund-policy" },
-};
+  path: "/refund-policy",
+});
 
 export const Mail = ({ to = company.email }) => (
   <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">

@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { commitments, company, legalDocs } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Privacy contacts",
   description:
     "How to reach EximFlow about privacy: our Grievance Officer and response times, and the data protection authorities you can escalate to.",
-  alternates: { canonical: "/privacy-contacts" },
-};
+  path: "/privacy-contacts",
+});
 
 export function Doc({ t, children }) {
   const doc = legalDocs.find((d) => d.title === t);

@@ -17,7 +17,8 @@
     "frames:upload": "node scripts/upload-frames.mjs",
     "shots": "node scripts/product-shots.mjs",
     "lhci": "pnpm dlx @lhci/cli@0.16.1 autorun",
-    "ci": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm check:wording && pnpm check:budgets"
+    "ci": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm check:wording && pnpm check:budgets",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",

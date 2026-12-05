@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { commitments, company, legalDocs, retention, subProcessors } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How EximFlow collects, uses, shares and protects personal data, how AI features and connected Google, Microsoft and WhatsApp accounts are handled, and the rights you have in India, the EU, the UK, the US and other regions.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export function Doc({ t, children }) {
   const doc = legalDocs.find((d) => d.title === t);

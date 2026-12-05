@@ -4,14 +4,14 @@ import { DemoForm } from "@/components/forms/DemoForm";
 import { Chip } from "@/components/ui/Chip";
 import { site, type CtaIntent } from "@/content/site";
 import { isIntent } from "@/lib/leads/schema";
+import { pageMetadata } from "@/lib/seo";
 import { contactIntro, contactMeta, reassurance, type ReassuranceIcon } from "@/content/contact";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: contactMeta.title,
   description: contactMeta.description,
-  alternates: { canonical: "/contact" },
-  openGraph: { title: `${contactMeta.title} · ${site.name}`, description: contactMeta.description, url: "/contact" },
-};
+  path: "/contact",
+});
 
 type SearchParams = PageProps<"/contact">["searchParams"];
 
@@ -36,16 +36,18 @@ function KeepHyphenated({ text }: { text: string }) {
   );
 }
 
-function Intro({ intent }: { intent: CtaIntent }) {
+/** `heading={false}` for the Suspense fallback: the streamed version holds the page's only h1. */
+function Intro({ intent, heading = true }: { intent: CtaIntent; heading?: boolean }) {
   const copy = contactIntro[intent];
+  const Title = heading ? "h1" : "p";
   return (
     <div>
       <Chip tone="light" dot="cyan" className="text-ink/80">
         {copy.eyebrow}
       </Chip>
-      <h1 className="mt-5 text-balance text-[clamp(2.375rem,1.5rem+2.6vw,3.75rem)] font-bold leading-[1.02] tracking-display text-ink">
+      <Title className="mt-5 text-balance text-[clamp(2.375rem,1.5rem+2.6vw,3.75rem)] font-bold leading-[1.02] tracking-display text-ink">
         <KeepHyphenated text={copy.title} />
-      </h1>
+      </Title>
       <p className="mt-5 max-w-[42ch] text-pretty text-lede text-muted">{copy.lede}</p>
     </div>
   );
@@ -127,7 +129,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
       <Backdrop />
       <div className="container-x grid gap-10 pb-20 pt-[calc(var(--header-h)+40px)] sm:pt-[calc(var(--header-h)+64px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,580px)] lg:gap-16 lg:pb-28 xl:gap-24">
         <div className="lg:sticky lg:top-[calc(var(--header-h)+48px)] lg:self-start">
-          <Suspense fallback={<Intro intent="partner" />}>
+          <Suspense fallback={<Intro intent="partner" heading={false} />}>
             <IntroFor searchParams={searchParams} />
           </Suspense>
           <div className="mt-10 border-t border-ink/10 pt-8 lg:mt-12">

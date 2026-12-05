@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import { company, commitments } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "AI Addendum",
   description:
     "How AI features work in EximFlow, who processes your data, our commitment never to train AI models on it, human approval, accuracy and prohibited uses.",
-  alternates: { canonical: "/ai" },
-};
+  path: "/ai",
+});
 
 export const Mail = ({ to = company.email }) => (
   <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">

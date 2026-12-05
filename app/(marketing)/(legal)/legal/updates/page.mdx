@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { company, commitments, legalDates, legalDocs } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Legal updates",
   description:
     "Every change to EximFlow's legal documents, newest first, with plain-English summaries, and how we give notice of changes.",
-  alternates: { canonical: "/legal/updates" },
-};
+  path: "/legal/updates",
+});
 
 export const Mail = ({ subject }) => (
   <a

@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { company, legalDocs } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Cookies and analytics",
   description:
     "The cookies EximFlow uses (only strictly necessary ones), how our cookieless Plausible analytics work, how form spam protection works, and what we would do before adding anything else.",
-  alternates: { canonical: "/cookies" },
-};
+  path: "/cookies",
+});
 
 export function Doc({ t, children }) {
   const doc = legalDocs.find((d) => d.title === t);

@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import { company, commitments } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Acceptable Use Policy",
   description:
     "What EximFlow may and may not be used for: lawful trade only, consent-based messaging, safe use of AI features and respect for the security of the service.",
-  alternates: { canonical: "/acceptable-use" },
-};
+  path: "/acceptable-use",
+});
 
 export const Mail = ({ to = company.email }) => (
   <a href={`mailto:${to}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
