@@ -4,7 +4,7 @@ import { commitments, company, legalDocs } from "@/content/legal";
 export const metadata = {
   title: "Privacy contacts",
   description:
-    "How to reach EximFlow about privacy: our Grievance Officer and response times, our EU and UK representatives, and the data protection authorities you can escalate to.",
+    "How to reach EximFlow about privacy: our Grievance Officer and response times, and the data protection authorities you can escalate to.",
   alternates: { canonical: "/privacy-contacts" },
 };
 
@@ -26,8 +26,7 @@ export function Mail({ to = company.email }) {
 
 - Write to <Mail /> with any privacy question or request. We respond within {commitments.rightsResponseDays} days.
 - Our Grievance Officer acknowledges complaints within {commitments.grievanceAckHours} hours and resolves them within {commitments.grievanceResolveDays} days.
-- People in the EU and the UK can also contact our representatives there.
-- If you are not satisfied with our answer, you can complain to a data protection authority (section 6).
+- If you are not satisfied with our answer, you can complain to a data protection authority (section 5).
 
 </InShort>
 
@@ -73,14 +72,7 @@ What happens next:
 2. We investigate, and may ask you for more information or to confirm your identity.
 3. We send you our decision, with reasons, within {commitments.grievanceResolveDays} days of receiving your grievance.
 
-## 5. Representatives in the EU and the UK
-
-If you are in the European Economic Area or the United Kingdom, you can contact our representatives instead of us about any data protection matter. They will pass your message to us.
-
-- **European Union (Article 27 GDPR):** {company.euRepresentative}
-- **United Kingdom (Article 27 UK GDPR):** {company.ukRepresentative}
-
-## 6. If you are not satisfied
+## 5. If you are not satisfied
 
 Please contact our Grievance Officer first, so that we can put things right. If you are not satisfied with our response, you can contact the data protection authority where you live:
 
@@ -97,7 +89,7 @@ Please contact our Grievance Officer first, so that we can put things right. If 
 - **Saudi Arabia:** the Saudi Data and Artificial Intelligence Authority ([SDAIA](https://sdaia.gov.sa)).
 - **Kenya:** the [Office of the Data Protection Commissioner](https://www.odpc.go.ke).
 
-## 7. Other contacts
+## 6. Other contacts
 
 - **Data in another company's workspace.** If your data is in an EximFlow customer's workspace, for example because you emailed or messaged that company, the company decides how it is used. Please contact it first. If you write to us, we will pass your request on.
 - **Security vulnerabilities.** Our <Doc t="Security" /> page explains how to report a vulnerability.

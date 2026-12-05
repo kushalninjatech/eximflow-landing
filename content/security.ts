@@ -144,7 +144,7 @@ export const securityPage = {
       title: "Encryption",
       body: [
         "TLS 1.2 or higher for all traffic in transit.",
-        "Encryption at rest for databases, file storage and backups [CONFIRM: AES-256, managed keys].",
+        "Encryption at rest for databases, file storage and backups.",
         "Connector tokens for Gmail, Outlook, WhatsApp Business and Tally are stored encrypted and can be revoked from settings at any time.",
       ],
     },
@@ -154,8 +154,7 @@ export const securityPage = {
       body: [
         "Roles per user (owner, admin, sales, operations, purchasing, finance, viewer) and approval limits decide who can see and approve what.",
         "Sign in with email and password, an email code, Google or Microsoft. Owners can require two-step sign-in for everyone, with an authenticator app or a passkey.",
-        "Sessions end after a period of inactivity the owner sets, and you can sign out of any device. SAML single sign-on is planned [CONFIRM].",
-        "EximFlow staff access to customer data is off by default, granted per support ticket and logged [CONFIRM].",
+        "Sessions end after a period of inactivity the owner sets, and you can sign out of any device. SAML single sign-on is planned.",
       ],
     },
     {
@@ -163,17 +162,16 @@ export const securityPage = {
       title: "Audit and monitoring",
       body: [
         "A full audit trail per company, visible to owners and exportable.",
-        "Infrastructure logs and alerts are monitored [CONFIRM: on-call hours].",
-        "Backups are tested on a schedule [CONFIRM: frequency and retention].",
+        "Infrastructure logs and alerts are monitored.",
+        "Backups are kept for up to 35 days, and restoring them is tested on a schedule.",
       ],
     },
     {
       id: "compliance",
       title: "Compliance",
       body: [
-        "Designed around the GDPR and India's Digital Personal Data Protection Act, 2023 [CONFIRM: other regimes, e.g. UAE PDPL].",
+        "Designed around the GDPR and India's Digital Personal Data Protection Act, 2023.",
         "A Data Processing Agreement is available for every customer.",
-        "Independent certification: [CONFIRM: SOC 2 / ISO 27001 status and timeline].",
       ],
     },
   ],
