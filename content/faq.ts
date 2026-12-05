@@ -39,7 +39,7 @@ export const faq = {
     },
     {
       q: "What does early access involve?",
-      a: "Design partners use EximFlow on their own shipments before launch, with our team beside them. We set it up with you: your mailboxes and WhatsApp Business, the Tally bridge, open trades from Excel and your autonomy levels. Terms of early access [CONFIRM].",
+      a: "Design partners use EximFlow on their own shipments before launch, with our team beside them. We set it up with you: your mailboxes and WhatsApp Business, the Tally bridge, open trades from Excel and your autonomy levels.",
     },
   ] satisfies FaqItem[],
 } as const;

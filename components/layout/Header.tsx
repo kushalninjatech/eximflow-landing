@@ -152,14 +152,16 @@ export function Header() {
                 Skip film ↓
               </button>
             )}
-            <a
-              href={site.signInUrl}
-              className={`hidden rounded-full px-3 py-2 text-[0.9375rem] font-medium sm:block ${
-                onDark ? "text-white/80 hover:text-white" : "text-ink/75 hover:text-ink"
-              }`}
-            >
-              Sign in
-            </a>
+            {site.showSignIn && (
+              <a
+                href={site.signInUrl}
+                className={`hidden rounded-full px-3 py-2 text-[0.9375rem] font-medium sm:block ${
+                  onDark ? "text-white/80 hover:text-white" : "text-ink/75 hover:text-ink"
+                }`}
+              >
+                Sign in
+              </a>
+            )}
             <Button href={cta.primary.href} variant={onDark ? "light" : "primary"} trackAs="header" className="hidden sm:inline-flex">
               {cta.primary.label}
             </Button>
@@ -259,11 +261,13 @@ export function Header() {
                 </Link>
               </li>
             ))}
-            <li>
-              <a href={site.signInUrl} className="block py-3 text-3xl font-semibold tracking-[-0.03em] text-white/60">
-                Sign in
-              </a>
-            </li>
+            {site.showSignIn && (
+              <li>
+                <a href={site.signInUrl} className="block py-3 text-3xl font-semibold tracking-[-0.03em] text-white/60">
+                  Sign in
+                </a>
+              </li>
+            )}
           </ul>
           <div className="mt-8 grid gap-3">
             <Button href={cta.primary.href} variant="light" size="lg" trackAs="mobile-menu" onClick={() => setOpen(false)}>

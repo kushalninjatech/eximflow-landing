@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Runs with no lead env vars (no DATABASE_URL / RESEND_API_KEY / Turnstile keys),
+ * Runs with no lead env vars (no ENQUIRIES_URL / Turnstile keys),
  * so a valid submission takes the logged no-op path and must still show success.
  */
 

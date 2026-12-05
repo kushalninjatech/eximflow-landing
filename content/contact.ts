@@ -38,7 +38,7 @@ export const reassurance = [
   {
     icon: "doc",
     title: "Early access on your own trade",
-    body: "Design partners use EximFlow on real shipments before launch, with us beside them. [CONFIRM] terms",
+    body: "Design partners use EximFlow on real shipments before launch, with us beside them.",
   },
   {
     icon: "box",

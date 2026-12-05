@@ -7,6 +7,8 @@ export const site = {
     "The AI back office for exporters and importers. Reads email and WhatsApp, checks every trade document, watches cut-offs and chases payments. You approve.",
   email: "hello@eximflow.online",
   signInUrl: "https://app.eximflow.online",
+  /** Pre-launch: the app is not open yet, so Sign in links stay hidden. Flip to true at launch. */
+  showSignIn: false as boolean,
 } as const;
 
 /**

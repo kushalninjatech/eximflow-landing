@@ -73,7 +73,7 @@ The 12 source clips (`01-sunrise-16x9.mp4` … `06-arrival-9x16.mp4`) live outsi
 2. **Frames CDN**: frames are ~28 MB desktop + ~14 MB phone and are not in git. Either
    - run `pnpm frames && pnpm frames:upload` (Cloudflare R2 / any S3; set `FRAMES_BUCKET`, `FRAMES_ENDPOINT`, keys) and set `NEXT_PUBLIC_FRAMES_BASE` to the bucket's public URL; posters (`public/posters`, ~1.6 MB) can be committed or uploaded the same way; **or**
    - build locally with the frames present and deploy the prebuilt output (`vercel deploy --prebuilt`).
-3. **Leads**: `DATABASE_URL` (Neon), `RESEND_API_KEY` + `LEADS_TO_EMAIL` + `LEADS_FROM_EMAIL` (verified domain), Turnstile keys. Without them the form still succeeds and logs the lead server-side.
+3. **Leads**: run the enquiries service (`services/enquiries/README.md`) and set `ENQUIRIES_URL` + `ENQUIRIES_TOKEN`; add Turnstile keys. Without them the form still succeeds and logs the lead server-side.
 4. **Analytics**: `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=eximflow.online`. Events: `film_chapter`, `skip_film`, `cta_click` (with location), `form_start`, `form_submit`, `pricing_toggle`.
 5. Point `eximflow.online` at Vercel.
 

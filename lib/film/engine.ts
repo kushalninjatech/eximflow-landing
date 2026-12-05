@@ -63,8 +63,36 @@ type Countdown = { el: HTMLElement; start: number; elapsed: number; tin: number;
 type Prog = { el: HTMLElement; inP: number; outP: number; steps: { el: HTMLElement; at: number }[]; last: number };
 
 const BLEND = true;
+/**
+ * Playhead easing (ms time constant) when Lenis is off (touch devices). Native touch and momentum
+ * scroll reach the main thread in uneven steps; easing the film position toward the scroll position
+ * turns those steps into continuous motion, as Lenis does for the page on pointer devices.
+ */
+const EASE_MS = 80;
+/** Jumps larger than this share of the film (chapter links, restores) snap instead of easing. */
+const EASE_SNAP = 0.06;
 const INTERACTIONS = ["scroll", "wheel", "touchstart", "keydown", "pointerdown"] as const;
 const PHONE_TONE_CELLS = [0, 1];
+
+type Connection = { saveData?: boolean; effectiveType?: string };
+
+function connection(): Connection | undefined {
+  return (navigator as Navigator & { connection?: Connection }).connection;
+}
+
+function slowConnection() {
+  const conn = connection();
+  return !!conn?.saveData || /(^|-)2g|3g/.test(conn?.effectiveType ?? "");
+}
+
+/** Did the frames manifest arrive over HTTP/2 or HTTP/3? (Frames come from the same host.) */
+function multiplexed() {
+  const entry = performance
+    .getEntriesByType("resource")
+    .find((e) => e.name.includes("/manifest.json")) as PerformanceResourceTiming | undefined;
+  const proto = entry?.nextHopProtocol ?? "";
+  return proto === "h2" || proto.startsWith("h3");
+}
 
 export function pickSet(): SetName {
   return window.innerWidth <= 900 && window.innerHeight > window.innerWidth ? "phone" : "desktop";
@@ -101,6 +129,9 @@ export class FilmEngine {
   private ro: ResizeObserver | null = null;
   private abort = new AbortController();
   private onFocusIn = (e: FocusEvent) => this.focusIn(e);
+  private easedT = -1;
+  private easedAt = 0;
+  private debug: FilmDebug | null = null;
 
   constructor(
     private els: EngineElements,
@@ -129,6 +160,7 @@ export class FilmEngine {
 
     section.addEventListener("focusin", this.onFocusIn);
     filmBus.goTo = (shot) => this.goTo(shot);
+    if (/[?&]filmdebug\b/.test(location.search)) this.debug = new FilmDebug();
 
     loadManifest(this.abort.signal)
       .then((m) => {
@@ -136,17 +168,28 @@ export class FilmEngine {
         this.createStore();
         this.resize(true); // size the canvas backing store to the real frame set
         // Let the poster + H1 win LCP: warm up shot 1's keyframes when idle, load the rest once the
-        // visitor interacts (scroll, wheel, touch, key, pointer).
+        // visitor interacts (scroll, wheel, touch, key, pointer) or, on a normal connection, once the
+        // page has settled, so the film is already buffered when the first scroll arrives.
         const warm = () => this.store?.start("warm");
         if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 2500 });
         else setTimeout(warm, 1200);
         const full = () => {
+          if (this.interacted) return;
           this.interacted = true;
           this.store?.start("full");
           for (const ev of INTERACTIONS) window.removeEventListener(ev, full);
         };
         for (const ev of INTERACTIONS) window.addEventListener(ev, full, { passive: true, once: true, signal: this.abort.signal });
         if (window.scrollY > 0) full();
+        else if (!slowConnection()) {
+          const settled = () => {
+            if (this.abort.signal.aborted) return;
+            if ("requestIdleCallback" in window) requestIdleCallback(full, { timeout: 3000 });
+            else setTimeout(full, 1500);
+          };
+          if (document.readyState === "complete") settled();
+          else window.addEventListener("load", settled, { once: true, signal: this.abort.signal });
+        }
         this.dirty = true;
       })
       .catch((err) => {
@@ -162,6 +205,7 @@ export class FilmEngine {
     this.io?.disconnect();
     this.ro?.disconnect();
     this.store?.destroy();
+    this.debug?.destroy();
     this.els.section.removeEventListener("focusin", this.onFocusIn);
     if (filmBus.goTo) filmBus.goTo = null;
   }
@@ -177,13 +221,16 @@ export class FilmEngine {
   private createStore() {
     if (!this.manifest) return;
     this.store?.destroy();
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const slow = !!conn?.saveData || /(^|-)2g|3g/.test(conn?.effectiveType ?? "");
+    const conn = connection();
+    const slow = slowConnection();
     const phone = this.set === "phone";
     this.store = new FrameStore(this.manifest, this.set, {
-      maxBitmaps: phone ? 22 : 36,
-      maxFetches: slow ? 3 : 6,
-      maxDecodes: phone ? 3 : 4,
+      // A phone frame decodes to ~2.4 MB, so 30 is ~70 MB: enough to stay ahead of a flick.
+      maxBitmaps: phone ? 30 : 36,
+      // HTTP/1.1 caps a host at 6 connections; HTTP/2 and 3 multiplex, so more frames can be in
+      // flight at once, which is what hides a long round trip to the frames host.
+      maxFetches: slow ? 3 : multiplexed() ? (phone ? 10 : 16) : 6,
+      maxDecodes: 4,
       minStep: slow ? 2 : 1,
       lookahead: slow ? 1 : conn?.effectiveType === "4g" || !conn ? 2 : 1,
       keepRadius: phone ? 2 : Infinity,
@@ -303,11 +350,18 @@ export class FilmEngine {
   }
 
   private tick() {
+    if (!this.debug) return this.step();
+    const t0 = performance.now();
+    this.step();
+    this.debug.cost(performance.now() - t0, this.lastU);
+  }
+
+  private step() {
     const { section, stage } = this.els;
     if (stage.clientWidth !== this.cssW || stage.clientHeight !== this.cssH) this.resize();
     const rect = section.getBoundingClientRect();
     const travel = Math.max(1, section.offsetHeight - stage.offsetHeight);
-    const total01 = clamp(-rect.top / travel);
+    const total01 = this.ease(clamp(-rect.top / travel), travel);
     const { shot, p, u } = locate(this.layout, this.lengths, total01);
     const moved = Math.abs(u - this.lastU) > 1e-5;
     if (!moved && !this.dirty) {
@@ -346,6 +400,21 @@ export class FilmEngine {
     filmBus.set({ shot, p, total: total01, active: rect.top <= 1 && rect.bottom > 64 });
   }
 
+  /** Film position eased toward the scroll position (touch only; Lenis already smooths pointer scroll). */
+  private ease(target: number, travel: number) {
+    const now = performance.now();
+    const prev = this.easedT;
+    const dt = Math.min(64, now - this.easedAt);
+    this.easedAt = now;
+    let t = target;
+    if (!getLenis() && !this.debug?.noEase && prev >= 0 && dt > 0) {
+      const d = target - prev;
+      if (Math.abs(d) < EASE_SNAP && Math.abs(d) * travel > 0.5) t = prev + d * (1 - Math.exp(-dt / EASE_MS));
+    }
+    this.easedT = t;
+    return t;
+  }
+
   // ---------- canvas ----------
 
   private draw(shot: number, p: number, dir: number) {
@@ -381,13 +450,17 @@ export class FilmEngine {
     } else if (!b0) {
       // Missing exact frame: request it and show the nearest decoded one meanwhile.
       const got = store.get(shot, t > 0.5 ? i1 : i0);
-      if (!got) return;
+      if (!got) {
+        this.debug?.draw("none");
+        return;
+      }
       base = got.bitmap;
       keyIdx = got.index;
     } else if (i1 !== i0) {
       store.get(shot, i1);
     }
     if (!base) return;
+    this.debug?.draw(keyIdx === i0 || keyIdx === i1 ? "exact" : "near", store.progress(shot), shot, i0, set.frames);
 
     const key = `${shot}:${keyIdx}:${over ? i1 : -1}:${alpha.toFixed(3)}:${ctx.canvas.width}x${ctx.canvas.height}`;
     if (key === this.lastDraw) return;
@@ -398,7 +471,9 @@ export class FilmEngine {
     const c = coverFit(set.width, set.height, W, H);
     this.cover = c;
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
+    // Near 1:1 (phones, by design of resize()) "high" resampling costs raster time every frame and
+    // looks identical to bilinear; keep it for real down/up-scaling only.
+    ctx.imageSmoothingQuality = Math.abs(c.scale - 1) < 0.15 ? "low" : "high";
     ctx.globalAlpha = 1;
     ctx.drawImage(base, c.dx, c.dy, c.w, c.h);
     if (over && alpha > 0.004) {
@@ -549,4 +624,65 @@ export function applyStatic(layer: HTMLElement, p: number) {
     el.style.setProperty("--prog", "1");
     el.querySelectorAll<HTMLElement>("[data-at]").forEach((s) => (s.dataset.lit = "true"));
   });
+}
+
+/**
+ * `?filmdebug`: a small on-screen readout for checking smoothness on real devices — frame rate,
+ * long frames, and how often the exact film frame was ready when drawn.
+ */
+class FilmDebug {
+  private el = document.createElement("pre");
+  private frames: number[] = [];
+  private last = performance.now();
+  private counts = { exact: 0, near: 0, none: 0 };
+  private info = "";
+  private work: number[] = [];
+  /** `?filmdebug&noease`: compare against the raw scroll position on a device. */
+  readonly noEase = /[?&]noease\b/.test(location.search);
+  private raf = 0;
+
+  constructor() {
+    this.el.style.cssText =
+      "position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:6px 8px;border-radius:6px;" +
+      "background:rgb(0 0 0/.75);color:#9ef;font:11px/1.35 ui-monospace,monospace;pointer-events:none;white-space:pre";
+    document.body.appendChild(this.el);
+    const loop = (t: number) => {
+      this.frames.push(t - this.last);
+      this.last = t;
+      if (this.frames.length > 120) this.frames.shift();
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+    const paint = () => {
+      const f = [...this.frames].sort((a, b) => a - b);
+      const med = f[Math.floor(f.length / 2)] ?? 0;
+      const long = this.frames.filter((d) => d > 25).length;
+      const { exact, near, none } = this.counts;
+      const total = exact + near + none || 1;
+      this.el.textContent =
+        `fps ${med ? Math.round(1000 / med) : 0}  long ${long}/${this.frames.length}\n` +
+        `exact ${Math.round((exact / total) * 100)}%  near ${near}  none ${none}\n` +
+        `work avg ${(this.work.reduce((a, b) => a + b, 0) / (this.work.length || 1)).toFixed(1)}ms max ${Math.max(0, ...this.work).toFixed(1)}ms\n${this.info}`;
+    };
+    const id = window.setInterval(paint, 250);
+    this.destroy = () => {
+      cancelAnimationFrame(this.raf);
+      window.clearInterval(id);
+      this.el.remove();
+    };
+  }
+
+  /** Engine work per tick (ms) and the playhead, exposed for automated checks. */
+  cost(ms: number, u: number) {
+    this.work.push(ms);
+    if (this.work.length > 120) this.work.shift();
+    (window as unknown as { __film?: unknown }).__film = { u, ms };
+  }
+
+  draw(kind: "exact" | "near" | "none", loaded = 0, shot = 0, i = 0, frames = 0) {
+    this.counts[kind]++;
+    if (kind !== "none") this.info = `shot ${shot + 1} frame ${i + 1}/${frames} loaded ${Math.round(loaded * 100)}%`;
+  }
+
+  destroy() {}
 }

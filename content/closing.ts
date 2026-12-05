@@ -1,4 +1,5 @@
 /** The final call to action over the arrival shot, and the footer. */
+import { company } from "./legal";
 import { cta, site } from "./site";
 
 export const finalCta = {
@@ -34,7 +35,7 @@ export const footer = {
         { label: cta.primary.label, href: cta.primary.href },
         { label: "Contact", href: `mailto:${site.email}` },
         { label: "Security", href: "/security" },
-        { label: "Sign in", href: site.signInUrl },
+        ...(site.showSignIn ? [{ label: "Sign in", href: site.signInUrl }] : []),
       ],
     },
     {
@@ -53,7 +54,9 @@ export const footer = {
   domain: site.domain,
   domainHref: site.url,
   year: 2026,
-  legalName: "EximFlow",
+  /** The business behind the brand, shown on every page (Meta and payment-provider verification look for it). */
+  legalName: company.legalName,
+  productOf: `${site.name} is a product of ${company.legalName}.`,
   rights: "All rights reserved.",
 } as const;
 

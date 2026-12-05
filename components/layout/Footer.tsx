@@ -59,7 +59,7 @@ export function Footer() {
 
         <div className="mt-20 flex flex-col gap-2 text-[0.8125rem] text-white/60 sm:mt-24 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {f.year} {f.legalName}. {f.rights}
+            {f.productOf} © {f.year} {f.legalName}. {f.rights}
           </p>
           <a href={f.domainHref} className="transition-colors hover:text-white">
             {f.domain}
