@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { company, legalDocs, legalGroups } from "@/content/legal";
 import { Marked } from "@/components/sections/parts/Marked";
 import { DocDates } from "@/mdx-components";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Legal centre",
   description:
     "EximFlow's terms, Data Processing Agreement, AI Addendum, privacy policy, sub-processors and other legal documents in one place, with company details and contacts.",
-  alternates: { canonical: "/legal" },
-};
+  path: "/legal",
+});
 
 const groupId = (g: string) => `group-${g.toLowerCase()}`;
 

@@ -60,3 +60,31 @@ for (const path of routes) {
     expect(text).not.toMatch(/\b(revolutionary|seamless(ly)?|cutting[- ]edge)\b/i);
   });
 }
+
+test("llms.txt is plain text and names the product", async ({ request }) => {
+  const res = await request.get("/llms.txt");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("text/plain");
+  expect(await res.text()).toMatch(/^# EximFlow\n/);
+});
+
+test("unknown URLs get a 404 that is noindex, has no canonical and links back in", async ({ page }) => {
+  const res = await page.goto("/no-such-page", { waitUntil: "load" });
+  expect(res?.status()).toBe(404);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator('main a[href="/"]')).toHaveCount(1);
+});
+
+for (const path of routes) {
+  test(`${path} has its own og:url and og:title`, async ({ page }) => {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const ogUrl = await page.locator('meta[property="og:url"]').getAttribute("content");
+    expect(new URL(ogUrl!).pathname.replace(/\/$/, "") || "/").toBe(path);
+    if (path !== "/") {
+      const ogTitle = await page.locator('meta[property="og:title"]').getAttribute("content");
+      expect(ogTitle).toBe(await page.title());
+    }
+  });
+}

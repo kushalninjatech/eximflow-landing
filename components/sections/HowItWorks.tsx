@@ -31,7 +31,7 @@ export function HowItWorks() {
               id="how-title"
               className="text-[clamp(2.75rem,1rem+3.9vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.04em] [@media(min-width:1200px)_and_(max-height:820px)]:text-[clamp(2.75rem,0.5rem+4vw,4.5rem)]"
             >
-              <span className="text-gradient">{lead}.</span>
+              <span className="text-gradient">{lead}.</span>{" "}
               <br />
               {rest.join(". ")}
             </h2>

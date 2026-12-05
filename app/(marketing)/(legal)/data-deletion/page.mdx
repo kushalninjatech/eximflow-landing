@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { commitments, company, legalDocs, retention } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Delete your data",
   description:
     "How to disconnect Gmail, Microsoft 365 or WhatsApp from EximFlow, delete records, close a workspace, or ask us by email to delete your personal data, with timelines.",
-  alternates: { canonical: "/data-deletion" },
-};
+  path: "/data-deletion",
+});
 
 export function Doc({ t, children }) {
   const doc = legalDocs.find((d) => d.title === t);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import { security, securityPage } from "@/content/security";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Check } from "@/components/sections/parts/Icons";
@@ -7,11 +8,11 @@ import { Marked } from "@/components/sections/parts/Marked";
 import { proofs } from "@/components/sections/lower/SecurityProofs";
 import { Kicker, body, display, displaySm } from "@/components/sections/lower/Type";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: securityPage.meta.title,
   description: securityPage.meta.description,
-  alternates: { canonical: "/security" },
-};
+  path: "/security",
+});
 
 export default function SecurityPage() {
   const p = securityPage;

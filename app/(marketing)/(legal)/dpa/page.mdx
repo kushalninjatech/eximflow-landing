@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import { company, commitments, retention, subProcessors } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Data Processing Agreement",
   description:
     "EximFlow's Data Processing Agreement: how we process workspace data for customers, with the EU Standard Contractual Clauses, the UK Addendum, and schedules for India's DPDP Act, US state laws and other regions.",
-  alternates: { canonical: "/dpa" },
-};
+  path: "/dpa",
+});
 
 export const Mail = ({ subject }) => (
   <a

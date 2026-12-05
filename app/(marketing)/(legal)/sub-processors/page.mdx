@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import { company, commitments, retention, subProcessors } from "@/content/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Sub-processors",
   description:
     "The third parties that process personal data on EximFlow's behalf, including AI model providers: what each one does, the data involved and where it is processed.",
-  alternates: { canonical: "/sub-processors" },
-};
+  path: "/sub-processors",
+});
 
 export const row = (s) => [s.ai ? `${s.name} — AI model provider` : s.name, s.purpose, s.data, s.location];
 export const workspaceRows = subProcessors.filter((s) => !s.website).map(row);

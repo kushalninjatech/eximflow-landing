@@ -3,9 +3,16 @@ export const site = {
   url: "https://eximflow.online",
   domain: "eximflow.online",
   tagline: "Stop chasing documents, cut-offs and payments.",
+  /** Home page <title>: says what the product is, so it can rank for the category, not only the brand. */
+  title: "EximFlow — AI back office software for exporters and importers",
   description:
-    "The AI back office for exporters and importers. Reads email and WhatsApp, checks every trade document, watches cut-offs and chases payments. You approve.",
+    "AI back office for exporters and importers: export documents, LC checks, shipment cut-offs and payment follow-up in one place. Reads email and WhatsApp. You approve.",
   email: "hello@eximflow.online",
+  /**
+   * Official profiles (LinkedIn, YouTube, Crunchbase, G2, Capterra...). Feeds Organization `sameAs`,
+   * which tells search engines and AI tools these profiles are the same company. Add each URL once it exists.
+   */
+  sameAs: [] as readonly string[],
   signInUrl: "https://app.eximflow.online",
   /** Pre-launch: the app is not open yet, so Sign in links stay hidden. Flip to true at launch. */
   showSignIn: false as boolean,
